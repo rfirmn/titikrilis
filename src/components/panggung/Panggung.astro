@@ -63,11 +63,16 @@ const temuanAplikasi = [[43, 18, 16.5, 1.5], [91, 42, 46.5, 11.5], [103, 6, 66.5
           <div class="pg-k pg-status" style={kotak([66, 35, 224, 21], [50, 21, 230, 17])}><Teks isi={STATUS[a.id]} /></div>
           <div class="pg-k pg-bahan" style={kotak([12, 64, 276, 28], [9, 45, 272, 18])}>
             {["pg-bahan__dasar", "pg-bahan__terbaca"].map((kelas) =>
+              // Wadah luar memotong, isi di dalamnya digeser berlawanan arah saat terisi (hanya transform).
               a.id === "keamanan" ? (
-                <div class:list={["pg-k", "pg-berkas", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([-1.825, 0.5, 279.6, 26], [-2.783, -0.5, 277.565, 18])}></div>
+                <div class:list={["pg-k", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([-1.825, 0.5, 279.6, 26], [-2.783, -0.5, 277.565, 18])}>
+                  <div class="pg-bahan__isi pg-berkas"></div>
+                </div>
               ) : (
-                <div class:list={["pg-k", "pg-ruas", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([0, 9.5, 276, 7], [0, 6, 272, 6])}>
-                  {Array.from({ length: a.id === "pemindai" ? 12 : 4 }, () => <i />)}
+                <div class:list={["pg-k", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([0, 9.5, 276, 7], [0, 6, 272, 6])}>
+                  <div class="pg-bahan__isi pg-ruas">
+                    {Array.from({ length: a.id === "pemindai" ? 12 : 4 }, () => <i />)}
+                  </div>
                 </div>
               ),
             )}

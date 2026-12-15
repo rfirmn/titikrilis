@@ -164,8 +164,14 @@ import Cek from "../components/periksa/Cek.astro";
   .catatan { margin: 0; }
 
   /* Desktop: tiga kolom sama lebar, baris mengikuti desain (388/110/308/138/270 dengan celah 20). Kartu 1 dan 4 mengisi dua kolom. */
-  @media (min-width: 768px) {
-    .isi-kisi { gap: 28px; }
+  @media (min-width: 768px) { .isi-kisi { gap: 28px; } }
+  /* Di bawah 1280 px kartu bertumpuk satu kolom (tiga kolom terlalu sempit untuk cuplikan) */
+  @media (max-width: 1099.98px) {
+    #yang-diperiksa :global(.kepala-bagian--sebaris) { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
+    #yang-diperiksa :global(.kepala-bagian--sebaris .kepala-bagian__judul) { max-width: 760px; }
+    #yang-diperiksa :global(.kepala-bagian--sebaris .kepala-bagian__isi) { max-width: 560px; }
+  }
+  @media (min-width: 1280px) {
     .kisi {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,7 +1,7 @@
 /* Panggung orkestrasi. Semua ukuran = px desain x var(--u), jadi panggung menskala utuh mengikuti lebarnya.
    Bagian 1: bentuk. Bagian 2: keadaan per langkah (data-langkah) dan tata letak. */
 
-.pg-bingkai { container-type: inline-size; width: calc(100% - 48px); max-width: 1670px; margin-inline: auto; }
+.pg-bingkai { position: relative; container-type: inline-size; width: calc(100% - 48px); max-width: 1670px; margin-inline: auto; }
 .panggung {
   --u: calc(100cqw / 1392);
   position: relative;
@@ -15,6 +15,8 @@
 .panggung p { margin: 0; }
 .panggung code { font-family: var(--font-kode); font-size: calc(var(--u) * 12); }
 .pg-adegan { position: absolute; inset: 0; z-index: 0; }
+/* Salinan keadaan lama yang larut di atas panggung saat pindah langkah (dibuat panggung.ts) */
+.pg-bekas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
 
 /* Kotak berkoordinat */
 .pg-k {
@@ -99,10 +101,13 @@
 
 /* Agen: bahan yang dibaca dan cip temuan */
 .pg-bahan { opacity: var(--n-redup, 1); }
-.pg-ruas { display: flex; gap: calc(var(--u) * 4); color: var(--garis); }
+.pg-ruas { display: flex; gap: calc(var(--u) * 4); }
 .pg-ruas i { flex: 1; border-radius: calc(var(--u) * 2); background: currentColor; }
-.pg-berkas { color: var(--garis); background: radial-gradient(circle, currentColor calc(var(--u) * 2.3), transparent calc(var(--u) * 2.75)) 0 0 / calc(var(--u) * 11.65) calc(var(--u) * 13); }
+.pg-berkas { background: radial-gradient(circle, currentColor calc(var(--u) * 2.3), transparent calc(var(--u) * 2.75)) 0 0 / calc(var(--u) * 11.65) calc(var(--u) * 13); }
+.pg-bahan__isi { position: absolute; inset: 0; }
+.pg-bahan__dasar { color: var(--garis); }
 .pg-bahan__terbaca { color: var(--titik-terang); }
+.panggung[data-putar="ya"] .pg-bahan__terbaca { overflow: hidden; }
 .pg-ditandai { border-radius: calc(var(--u) * 2); background: var(--koral); }
 .pg-ditandai--bulat { border-radius: 50%; }
 .pg-cip {
@@ -233,6 +238,8 @@
 .panggung[data-langkah="6"] [data-simpul="rapor"] .pg-garis { background: var(--garis-terang); }
 .panggung[data-langkah="6"] [data-simpul="rapor"] :is(.pg-tanda__putus, .pg-tanda__strip) { stroke: var(--tinta); }
 .panggung[data-langkah="6"] [data-baris="4"] .pg-baris__status { color: var(--abu-di-krem); }
+
+.panggung[data-langkah="6"] .pg-tempat { border-color: var(--garis-terang); }
 
 /* Jalur: aktif, lalu pernah dilewati */
 .panggung[data-langkah="1"] [data-jalur="aplikasi-orkestrator"],

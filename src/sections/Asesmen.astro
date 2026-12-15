@@ -197,7 +197,7 @@ const tanggapan = [
     .sim__topik { margin: 0 0 16px; gap: 10px; }
     .sim__soal { font-size: 28px; line-height: 36px; letter-spacing: -0.025em; }
     .sim__opsi { gap: 10px; }
-    .opsi { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 35px 0 19px; }
+    .opsi { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 35px 8px 19px; }
     .opsi__bulat { margin-top: 0; flex: none; }
     .opsi__teks { flex: 1 1 0; }
     .opsi__isian { min-height: 31px; }
@@ -215,6 +215,7 @@ const tanggapan = [
     .sim__tanggapan { padding-inline: 24px; }
     .sim__soal { font-size: 24px; line-height: 31px; }
     .opsi { padding-right: 20px; }
+    .opsi__teks { text-wrap: balance; }
   }
   @media (max-width: 767.98px) {
     .sim__opsi { margin-top: 20px; }

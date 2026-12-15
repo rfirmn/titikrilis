@@ -26,6 +26,7 @@ const { latar = "gelap", class: kelas } = Astro.props;
     background: var(--permukaan);
     color: var(--krem);
   }
+  @media (min-width: 768px) { :global(.kepala-bagian--tengah) > .label-bagian { align-self: center; } }
   .label-bagian--krem { background: var(--krem-redup); border-color: var(--garis-terang); color: var(--tinta); }
   .label-bagian__teks { font-weight: 500; white-space: nowrap; }
   .label-bagian__tanda { flex: none; }

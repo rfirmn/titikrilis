@@ -250,6 +250,14 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
   @media (max-width: 1023.98px) {
     .hero__isi { padding: 96px 48px; }
   }
+  /* 1000-1159: daftar area (824 px) muat bila padding takik dirapatkan */
+  @media (min-width: 1000px) and (max-width: 1159.98px) {
+    .hero :global(.hero__takik-bawah .takik-tepi__badan) { padding: 0 24px; }
+  }
+  /* 768-999: terlalu sempit untuk tujuh area; pakai perlakuan ponsel (daftar memudar di tepi kanan) */
+  @media (min-width: 768px) and (max-width: 999.98px) {
+    .hero :global(.hero__takik-bawah .takik-tepi__badan) { padding: 0 24px; width: min(560px, calc(100vw - 120px)); justify-content: flex-start; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+  }
 
   @media (max-width: 767.98px) {
     .hero { padding: 12px; }

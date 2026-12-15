@@ -175,6 +175,15 @@ const langkah3 = [
   }
   .mini__ulang .t-mikro { color: var(--abu); }
 
+  /* 768-1099: kartu bertumpuk, miniatur di kiri dan teks di kanan */
+  @media (min-width: 768px) and (max-width: 1099.98px) {
+    .cara-kerja__daftar.kolom-3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .cara-kerja__daftar :global(.cara-kerja__kartu) { --kartu-tinggi: 0px; }
+    .langkah { flex-direction: row; align-items: center; gap: 32px; }
+    .langkah .mini { flex: 0 0 331px; width: 331px; }
+    .langkah__teks { flex: 1 1 0; min-width: 0; }
+  }
+
   @media (max-width: 767.98px) {
     .cara-kerja__daftar :global(.cara-kerja__kartu) { --kartu-tinggi: 0px; }
     .cara-kerja__catatan { margin-top: 24px; }

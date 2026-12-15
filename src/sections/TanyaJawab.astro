@@ -103,6 +103,10 @@ const faq = [
   .ik > :global(*) { grid-area: 1 / 1; }
   .butir.buka .ik :global(.plus), .butir:not(.buka) .ik :global(.minus) { display: none; }
   :global(html:not(.js)) .ik { display: none; }
+  @media (max-width: 1099.98px) {
+    .dua { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .cahaya { display: none; }
+  }
   @media (max-width: 767.98px) {
     .dua { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .cahaya { display: none; }

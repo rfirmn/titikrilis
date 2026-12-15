@@ -115,6 +115,54 @@ export const JALUR: Record<Tata, Record<NamaJalur, Jalur>> = {
   },
 };
 
+/**
+ * Titik awal dan akhir perjalanan, di balik kartu atau potret, supaya titik (halo 12 px) muncul dari simpul
+ * dan hilang di simpul. Di antaranya titik menyusuri `JALUR[tata][nama].d` apa adanya.
+ */
+type Ujung = readonly [dari: readonly [number, number], sampai: readonly [number, number]];
+const sembunyiKiri = (g: number) => ({
+  "aplikasi-orkestrator": [[150 + g, 239], [348 + g, 239]],
+  "orkestrator-pemindai": [[348 + g, 239], [530 + g, 123]],
+  "orkestrator-keamanan": [[348 + g, 239], [530 + g, 239]],
+  "orkestrator-aturan": [[348 + g, 239], [530 + g, 355]],
+  pertanyaan: [[646 + g, 355], [646 + g, 500]],
+  jawaban: [[670 + g, 500], [670 + g, 355]],
+}) as const;
+const SEMBUNYI: Record<Tata, Record<NamaJalur, Ujung>> = {
+  desktop: {
+    ...sembunyiKiri(0),
+    "pemindai-validasi": [[792, 123], [946, 239]],
+    "keamanan-validasi": [[792, 239], [946, 239]],
+    "aturan-validasi": [[792, 355], [946, 239]],
+    "validasi-rapor": [[946, 239], [1104, 239]],
+  },
+  tablet: {
+    ...sembunyiKiri(-8),
+    "pemindai-validasi": [[784, 123], [726, 685]],
+    "keamanan-validasi": [[784, 239], [726, 685]],
+    "aturan-validasi": [[784, 355], [726, 685]],
+    "validasi-rapor": [[726, 685], [400, 685]],
+  },
+  ponsel: {
+    "aplikasi-orkestrator": [[92, 247], [92, 322]],
+    "orkestrator-pemindai": [[92, 322], [60, 406]],
+    "orkestrator-keamanan": [[92, 322], [60, 480]],
+    "orkestrator-aturan": [[92, 322], [60, 554]],
+    "pemindai-validasi": [[310, 406], [290, 640]],
+    "keamanan-validasi": [[310, 480], [290, 640]],
+    "aturan-validasi": [[310, 554], [290, 640]],
+    "validasi-rapor": [[252, 650], [252, 730]],
+    pertanyaan: [[52, 554], [62, 644]],
+    jawaban: [[62, 644], [72, 554]],
+  },
+};
+
+/** Path perjalanan titik: simpul asal, jalur sebenarnya, simpul tujuan. */
+export function lintasan(tata: Tata, nama: NamaJalur): string {
+  const [dari, sampai] = SEMBUNYI[tata][nama];
+  return `M${dari.join(" ")}L${JALUR[tata][nama].d.slice(1)}L${sampai.join(" ")}`;
+}
+
 /* ---------- Titik: pusatnya pada keadaan diam Langkah 1 sampai 6 (banyak yang sengaja di balik kartu) ---------- */
 
 export type NamaTitik = "a" | "b" | "c" | "d" | "tanya";
