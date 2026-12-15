@@ -1,0 +1,71 @@
+---
+import "../styles/global.css";
+import Navigasi from "../sections/Navigasi.astro";
+import Footer from "../sections/Footer.astro";
+
+interface Props {
+  /** Judul halaman (title dan og:title). */
+  judul: string;
+  /** Deskripsi (meta description dan og:description). */
+  deskripsi: string;
+  /** og:title bila berbeda dari judul (landing: "Biar kami yang menemukan celahnya, bukan user Anda"). */
+  ogJudul?: string;
+  /** Path gambar OG relatif ke akar situs (mis. "/og.png"). Hanya dipasang bila SITE_URL terisi. */
+  ogGambar?: string;
+  /** Jangan diindeks (noindex). */
+  tanpaIndeks?: boolean;
+  /** Tanpa Navigasi dan Footer (tidak dipakai halaman biasa). */
+  tanpaKerangka?: boolean;
+}
+const { judul, deskripsi, ogJudul, ogGambar, tanpaIndeks = false, tanpaKerangka = false } = Astro.props;
+
+// SITE_URL kosong => tanpa URL kanonis, og:url, og:image.
+const situs = Astro.site;
+const kanonis = situs ? new URL(Astro.url.pathname, situs).href : undefined;
+const gambarOg = situs && ogGambar ? new URL(ogGambar, situs).href : undefined;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    {tanpaIndeks && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0E0E11" />
+    <meta name="color-scheme" content="dark" />
+    {kanonis && <link rel="canonical" href={kanonis} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="TitikRilis" />
+    <meta property="og:title" content={ogJudul ?? judul} />
+    <meta property="og:description" content={deskripsi} />
+    {kanonis && <meta property="og:url" content={kanonis} />}
+    {gambarOg && <meta property="og:image" content={gambarOg} />}
+    <meta name="twitter:card" content={gambarOg ? "summary_large_image" : "summary"} />
+
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {situs && <link rel="sitemap" href="/sitemap-index.xml" />}
+
+    <!-- Gaya "sembunyi dulu" hanya boleh aktif di bawah html.js; tanpa JavaScript semua isi tetap terlihat. -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <slot name="kepala" />
+  </head>
+  <body>
+    {/* Tautan lewati-ke-isi: teksnya belum ada di design/COPY.md, jadi sengaja belum dipasang. */}
+    {!tanpaKerangka && <Navigasi />}
+    <main id="utama" tabindex="-1">
+      <slot />
+    </main>
+    {!tanpaKerangka && <Footer />}
+    <script>
+      import "../scripts/cta";
+    </script>
+  </body>
+</html>

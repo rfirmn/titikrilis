@@ -1,0 +1,72 @@
+---
+export type StatusTemuan = "dugaan" | "terbukti" | "perlu-diverifikasi" | "diperbaiki" | "menunggu";
+
+interface Props {
+  status: StatusTemuan;
+  /** Varian Krem hanya di atas bidang krem. */
+  latar?: "gelap" | "krem";
+  class?: string;
+}
+const { status, latar = "gelap", class: kelas } = Astro.props;
+const teksBawaan: Record<StatusTemuan, string> = {
+  dugaan: "Dugaan",
+  terbukti: "Terbukti",
+  "perlu-diverifikasi": "Perlu diverifikasi",
+  diperbaiki: "Diperbaiki",
+  menunggu: "Menunggu",
+};
+const adaIsi = Astro.slots.has("default");
+---
+
+<span class:list={["label-status", `label-status--${status}`, `label-status--${latar}`, "t-mikro-tebal", kelas]}>
+  {
+    status === "diperbaiki" ? (
+      <svg class="label-status__centang" width="10" height="8" viewBox="0 0 10.6 7.8" fill="none" aria-hidden="true" focusable="false">
+        <path d="M0.8 4.2L3.7 7L9.8 0.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    ) : (
+      <span class="label-status__tanda" aria-hidden="true" />
+    )
+  }
+  <span>{adaIsi ? <slot /> : teksBawaan[status]}</span>
+</span>
+
+<style>
+  .label-status {
+    --w-tepi: var(--abu);
+    --w-teks: var(--krem);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px 0 9px;
+    border-radius: 13px;
+    white-space: nowrap;
+    color: var(--w-teks);
+  }
+  .label-status--krem { --w-tepi: var(--abu-di-krem); --w-teks: var(--tinta); }
+
+  .label-status__tanda { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+  .label-status__centang { flex: none; }
+
+  /* Dugaan: garis abu, cincin */
+  .label-status--dugaan { border: 1px solid var(--w-tepi); padding: 0 9px 0 8px; }
+  .label-status--dugaan .label-status__tanda { box-shadow: inset 0 0 0 1.5px var(--w-teks); }
+
+  /* Perlu diverifikasi: garis putus, cincin putus */
+  .label-status--perlu-diverifikasi { border: 1px dashed var(--w-tepi); padding: 0 9px 0 8px; }
+  .label-status--perlu-diverifikasi .label-status__tanda { border: 1.5px dotted var(--w-teks); }
+
+  /* Terbukti: koral, titik tinta */
+  .label-status--terbukti { background: var(--koral); color: var(--tinta); }
+  .label-status--terbukti .label-status__tanda { background: var(--tinta); }
+
+  /* Diperbaiki: krem (gelap) atau tinta (krem) */
+  .label-status--diperbaiki { background: var(--krem); color: var(--tinta); }
+  .label-status--krem.label-status--diperbaiki { background: var(--tinta); color: var(--krem); }
+
+  /* Menunggu: garis pendek */
+  .label-status--menunggu { background: var(--permukaan-sorot); color: var(--abu); }
+  .label-status--menunggu .label-status__tanda { width: 8px; height: 2px; border-radius: 1px; background: currentColor; }
+  .label-status--krem.label-status--menunggu { background: var(--krem-redup); color: var(--abu-di-krem); border: 1px solid var(--garis-terang); padding: 0 9px 0 8px; }
+</style>

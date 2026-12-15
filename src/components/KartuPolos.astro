@@ -1,0 +1,26 @@
+---
+interface Props {
+  latar?: "gelap" | "permukaan" | "krem";
+  class?: string;
+}
+const { latar = "gelap", class: kelas } = Astro.props;
+---
+
+<!-- 387x240 pada desain. Slot bawaan = Isi, padding 28, gap 8. -->
+<div class:list={["kartu-polos", `kartu-polos--${latar}`, { "latar-krem": latar === "krem" }, kelas]}>
+  <slot />
+</div>
+
+<style>
+  .kartu-polos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 28px;
+    border-radius: var(--radius-kartu);
+  }
+  .kartu-polos--gelap { background: var(--cahaya-kartu); }
+  .kartu-polos--permukaan { background: var(--permukaan); border: 1px solid var(--garis); }
+  .kartu-polos--krem { background: var(--krem-redup); border: 1px solid var(--garis-terang); color: var(--tinta); }
+</style>

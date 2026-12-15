@@ -1,0 +1,58 @@
+/* Gaya teks (S:1 sampai S:26). Satu kelas per gaya; ponsel < 768 px, desktop >= 768 px menyesuaikan lebar. */
+:root {
+  --t-h1: clamp(48px, 5vw, 72px);
+  --t-h2: clamp(36px, 3.3333vw, 48px);
+  --t-kalimat: clamp(40px, 3.8889vw, 56px);
+}
+
+.t-h1, .t-h2, .t-h3, .t-judul-kartu, .t-isi-besar, .t-isi, .t-isi-tebal, .t-kecil, .t-kecil-tebal,
+.t-mikro, .t-mikro-tebal, .t-tombol, .t-kalimat-besar, .t-harga, .t-judul-lajur {
+  font-family: var(--font-teks);
+}
+.t-kode, .t-kode-kecil, .t-kode-kolom { font-family: var(--font-kode); font-weight: 400; }
+
+/* Ponsel (default) */
+.t-h1 { font-size: 42px; line-height: 45px; font-weight: 600; letter-spacing: -0.04em; }            /* S:4 */
+.t-h2 { font-size: 32px; line-height: 37px; font-weight: 600; letter-spacing: -0.04em; }            /* S:5 */
+.t-h3 { font-size: 22px; line-height: 29px; font-weight: 600; letter-spacing: -0.02em; }            /* S:24 */
+.t-kalimat-besar { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em; } /* S:22 */
+
+/* Sama di kedua perangkat */
+.t-judul-kartu { font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; }   /* S:6 */
+.t-isi-besar { font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; }     /* S:7 */
+.t-isi { font-size: 16px; line-height: 25px; font-weight: 400; letter-spacing: -0.01em; }           /* S:8 */
+.t-isi-tebal { font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }     /* S:9 */
+.t-kecil { font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0; }               /* S:10 */
+.t-kecil-tebal { font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: 0; }         /* S:11 */
+.t-mikro { font-size: 12px; line-height: 17px; font-weight: 500; letter-spacing: 0; }               /* S:12 */
+.t-mikro-tebal { font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: 0; }         /* S:13 */
+.t-tombol { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; }        /* S:14 */
+.t-kode { font-size: 13px; line-height: 21px; }                                                     /* S:15 */
+.t-kode-kecil { font-size: 12px; line-height: 19px; }                                               /* S:16 */
+.t-kode-kolom { font-size: 15px; line-height: 24px; }                                               /* S:26 */
+.t-harga { font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -0.035em; }        /* S:23 */
+.t-judul-lajur { font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -0.03em; }   /* S:25, hanya desktop di desain */
+
+/* Desktop */
+@media (min-width: 768px) {
+  .t-h1 { font-size: var(--t-h1); line-height: 1.0278; }                    /* S:1 72/74 */
+  .t-h2 { font-size: var(--t-h2); line-height: 1.125; }                     /* S:2 48/54 */
+  .t-h3 { font-size: 24px; line-height: 31px; letter-spacing: -0.025em; }   /* S:3 */
+  .t-kalimat-besar { font-size: var(--t-kalimat); line-height: 1.0714; }    /* S:21 56/60 */
+}
+
+/* Warna teks */
+.w-krem { color: var(--krem); }
+.w-abu { color: var(--abu); }
+.w-tinta { color: var(--tinta); }
+.w-abu-krem { color: var(--abu-di-krem); }
+.w-koral { color: var(--koral); }
+
+/* Paragraf dua warna: **tebal** = krem tebal, sambungannya abu */
+.isi-abu { color: var(--abu); }
+.isi-abu strong, .isi-abu b { color: var(--krem); font-weight: 600; }
+.latar-krem .isi-abu { color: var(--abu-di-krem); }
+.latar-krem .isi-abu strong, .latar-krem .isi-abu b { color: var(--tinta); }
+
+.teks-seimbang { text-wrap: balance; }
+.teks-rapi { text-wrap: pretty; }

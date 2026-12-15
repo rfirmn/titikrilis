@@ -1,0 +1,50 @@
+---
+import LabelBagian from "./LabelBagian.astro";
+
+interface Props {
+  /** Teks Label Bagian di atas judul. Kosong = tanpa label (jarak ikut rapat). */
+  label?: string;
+  /** "kiri" (judul maks ±720, paragraf ±560), "tengah" (judul ±800), "sebaris" (judul kiri, pengantar kanan-bawah). */
+  rata?: "kiri" | "tengah" | "sebaris";
+  latar?: "gelap" | "krem";
+  /** 2 untuk H2 (bawaan). Hero memakai H1 sendiri, bukan komponen ini. */
+  tingkat?: 2 | 3;
+  /** Id elemen judul, untuk aria-labelledby pada <section>. */
+  idJudul?: string;
+  /** Pengantar 18/28 (bawaan 16/25). */
+  isiBesar?: boolean;
+  class?: string;
+}
+const { label, rata = "kiri", latar = "gelap", tingkat = 2, idJudul, isiBesar = false, class: kelas } = Astro.props;
+const Judul = `h${tingkat}` as "h2" | "h3";
+const adaIsi = Astro.slots.has("isi");
+---
+
+<div class:list={["kepala-bagian", `kepala-bagian--${rata}`, { "latar-krem": latar === "krem" }, kelas]}>
+  {label && <LabelBagian latar={latar}>{label}</LabelBagian>}
+  <Judul class:list={["kepala-bagian__judul", "t-h2", "teks-seimbang"]} id={idJudul}><slot /></Judul>
+  {adaIsi && <div class:list={["kepala-bagian__isi", "isi-abu", isiBesar ? "t-isi-besar" : "t-isi"]}><slot name="isi" /></div>}
+</div>
+
+<style>
+  .kepala-bagian { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+  .kepala-bagian--kiri .kepala-bagian__judul { max-width: 720px; }
+  .kepala-bagian--kiri .kepala-bagian__isi { max-width: 560px; }
+
+  .kepala-bagian--tengah { align-items: center; text-align: center; }
+  .kepala-bagian--tengah .kepala-bagian__judul { max-width: 800px; }
+  .kepala-bagian--tengah .kepala-bagian__isi { max-width: 560px; }
+
+  .kepala-bagian--sebaris { gap: 24px; }
+  .kepala-bagian__judul { color: var(--krem); }
+  .latar-krem .kepala-bagian__judul { color: var(--tinta); }
+
+  @media (min-width: 768px) {
+    .kepala-bagian--sebaris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 387px); column-gap: 48px; row-gap: 24px; align-items: end; }
+    .kepala-bagian--sebaris > :global(.label-bagian) { grid-column: 1 / -1; }
+    .kepala-bagian--sebaris .kepala-bagian__judul { max-width: 760px; }
+  }
+  @media (max-width: 767.98px) {
+    .kepala-bagian--tengah .kepala-bagian__judul, .kepala-bagian--kiri .kepala-bagian__judul { max-width: none; }
+  }
+</style>

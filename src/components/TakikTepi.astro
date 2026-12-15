@@ -1,0 +1,50 @@
+---
+interface Props {
+  /** "atas": badan menggantung dari tepi atas; "bawah": badan naik dari tepi bawah. */
+  arah?: "atas" | "bawah";
+  /** Warna takik (bawaan --latar). Ganti lewat variabel CSS --takik pada pembungkus bila perlu. */
+  class?: string;
+}
+const { arah = "atas", class: kelas } = Astro.props;
+const atas = arah === "atas";
+---
+
+<!-- Tinggi 48. Badan selebar isinya (atau lebar yang Anda beri), ditambah dua bahu 25 px. Badan: sudut 24 px sisi menghadap isi. -->
+<div class:list={["takik-tepi", `takik-tepi--${arah}`, kelas]}>
+  <svg class="takik-tepi__bahu" width="25" height="24" viewBox="0 0 25 24" fill="currentColor" aria-hidden="true" focusable="false">
+    {atas ? <path d="M0 0C13.255 0 24 10.745 24 24L25 24L25 0L0 0Z" /> : <path d="M0 24C13.255 24 24 13.255 24 0L25 0L25 24L0 24Z" />}
+  </svg>
+  <div class="takik-tepi__badan"><slot /></div>
+  <svg class="takik-tepi__bahu" width="25" height="24" viewBox="0 0 25 24" fill="currentColor" aria-hidden="true" focusable="false">
+    {atas ? <path d="M0 0L25 0C11.745 0 1 10.745 1 24L0 24L0 0Z" /> : <path d="M0 0L1 0C1 13.255 11.745 24 25 24L0 24L0 0Z" />}
+  </svg>
+</div>
+
+<style>
+  .takik-tepi {
+    --takik: var(--latar);
+    display: flex;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    height: 48px;
+    color: var(--takik);
+  }
+  .takik-tepi--atas { align-items: flex-start; }
+  .takik-tepi--bawah { align-items: flex-end; }
+  .takik-tepi__bahu { flex: none; }
+  .takik-tepi__bahu:first-child { margin-right: -1px; }
+  .takik-tepi__bahu:last-child { margin-left: -1px; }
+  .takik-tepi__badan {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: var(--takik);
+  }
+  .takik-tepi--atas .takik-tepi__badan { border-radius: 0 0 24px 24px; }
+  .takik-tepi--bawah .takik-tepi__badan { border-radius: 24px 24px 0 0; }
+</style>

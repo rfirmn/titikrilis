@@ -1,0 +1,39 @@
+---
+import TakikLabel from "./TakikLabel.astro";
+
+interface Props {
+  /** Teks pada takik ("Langkah 1"). */
+  label: string;
+  /** Warna di belakang kartu: latar halaman (bawaan), tinta, atau krem. */
+  latar?: "latar" | "tinta" | "krem";
+  class?: string;
+}
+const { label, latar = "latar", class: kelas } = Astro.props;
+---
+
+<!-- 387x460 pada desain. Tinggi minimum lewat --kartu-tinggi (bawaan 460 px). Slot bawaan = Isi (padding 64/28/28/28, rata bawah). -->
+<div class:list={["kartu-takik", kelas]}>
+  <TakikLabel latar={latar}>{label}</TakikLabel>
+  <div class="kartu-takik__isi"><slot /></div>
+</div>
+
+<style>
+  .kartu-takik {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--kartu-tinggi, 460px);
+    background: var(--cahaya-kartu);
+    border-radius: 0 var(--radius-kartu) var(--radius-kartu) var(--radius-kartu);
+    isolation: isolate;
+  }
+  .kartu-takik__isi {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 64px 28px 28px;
+  }
+</style>

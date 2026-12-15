@@ -1,0 +1,73 @@
+/* Pembungkus bagian, fokus terlihat, dan utilitas. */
+html { background: var(--latar); }
+body {
+  background: var(--latar);
+  color: var(--krem);
+  font-family: var(--font-teks);
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-width: 320px;
+}
+
+/* Fokus papan tik terlihat: cincin 2 px krem (tinta di atas krem), mengikuti sudut elemen */
+:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+.latar-krem { --fokus: var(--tinta); }
+::selection { background: var(--koral); color: var(--tinta); }
+
+/* Pembungkus bagian: latar penuh lebar, isi maks 1200 px di tengah.
+   Padding-x 120 px pada 1440 (menyesuaikan 768-1439, 20 px di ponsel); di atas 1440 isi tetap 1200. */
+.bagian {
+  --pad-x: max(var(--bagian-pad-x), calc((100% - var(--lebar-isi)) / 2));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bagian-gap);
+  padding: var(--bagian-pad-y) var(--pad-x);
+  background: var(--latar);
+  scroll-margin-top: var(--jangkar-offset);
+}
+.bagian--krem {
+  background: var(--krem);
+  color: var(--tinta);
+  border-radius: var(--radius-bingkai);
+  --fokus: var(--tinta);
+}
+/* Isi bila bagian memakai padding sendiri (hero, penutup, footer) */
+.bagian--bebas { padding: 0; gap: 0; }
+.isi { width: 100%; max-width: var(--lebar-isi); margin-inline: auto; }
+.bagian > .isi { margin-inline: 0; max-width: none; }
+
+/* Kepala bagian rata tengah */
+.rata-tengah { align-items: center; text-align: center; }
+
+/* Grid kolom: 3 x 387 gap 20 pada desktop, satu kolom di ponsel */
+.kolom-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 767.98px) {
+  .kolom-3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
+/* Jangkar: semua [id] bagian memberi ruang untuk navigasi tetap */
+section[id], footer[id], [data-jangkar] { scroll-margin-top: var(--jangkar-offset); }
+
+/* Hanya untuk pembaca layar */
+.sr-saja {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-saja-fokus:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Tanpa JavaScript, isi tetap tampil. Gaya "sembunyi dulu" hanya di bawah html.js. */
+/* Contoh (dipakai agen motion): html.js [data-muncul] { opacity: 0; transform: translateY(28px); } */

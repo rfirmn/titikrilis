@@ -1,0 +1,32 @@
+---
+interface Props {
+  latar?: "gelap" | "krem";
+  class?: string;
+}
+const { latar = "gelap", class: kelas } = Astro.props;
+---
+
+<p class:list={["label-bagian", `label-bagian--${latar}`, kelas]}>
+  <svg class="label-bagian__tanda" width="10" height="10" viewBox="0 0 10.003 10.003" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M10.003 0.003C10.003 5.526 5.526 10.003 0.003 10.003C-0.061 7.332 0.972 4.751 2.862 2.862C4.751 0.972 7.332 -0.061 10.003 0.003Z"></path>
+  </svg>
+  <span class="t-kecil label-bagian__teks"><slot /></span>
+</p>
+
+<style>
+  .label-bagian {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    height: 32px;
+    padding: 0 13px 0 11px;
+    border-radius: 16px;
+    border: 1px solid var(--garis);
+    background: var(--permukaan);
+    color: var(--krem);
+  }
+  .label-bagian--krem { background: var(--krem-redup); border-color: var(--garis-terang); color: var(--tinta); }
+  .label-bagian__teks { font-weight: 500; white-space: nowrap; }
+  .label-bagian__tanda { flex: none; }
+</style>

@@ -1,0 +1,36 @@
+---
+import { IKON, type NamaIkon } from "./ikon-data";
+
+interface Props {
+  nama: NamaIkon;
+  /** Sisi dalam px (desain 20; di dalam tombol 18). */
+  ukuran?: number;
+  /** Kosong = dekoratif (aria-hidden). Isi bila ikon berdiri sendiri. */
+  label?: string;
+  class?: string;
+}
+const { nama, ukuran = 20, label, class: kelas } = Astro.props;
+const ikon = IKON[nama];
+---
+
+<svg
+  class:list={["ikon", kelas]}
+  width={ukuran}
+  height={ukuran}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+>
+  <path transform={`translate(${ikon.x} ${ikon.y})`} d={ikon.d}></path>
+</svg>
+
+<style>
+  .ikon { flex: none; }
+</style>

@@ -1,0 +1,70 @@
+/* Token TitikRilis. Sumber: design/KONTRAK_KOMPONEN.md bagian 4 dan 5. Hanya fondasi yang mengubah berkas ini. */
+:root {
+  /* Warna (VariableID:n) */
+  --latar: #0e0e11; /* 1 latar halaman, isi takik */
+  --tinta: #17171b; /* 2 bidang gelap, teks di atas koral dan krem */
+  --permukaan: #202026; /* 3 kartu */
+  --garis: #2e2e36; /* 4 garis 1 px */
+  --krem: #f7f4ee; /* 5 teks utama di gelap, bidang krem */
+  --abu: #a8a49c; /* 6 teks sekunder di gelap */
+  --koral: #ff4b33; /* 7 temuan, CTA */
+  --koral-sorot: #ff6b55; /* 8 hover koral */
+  --permukaan-sorot: #2a2a32; /* 9 hover kartu/tombol */
+  --titik: #5c5c69; /* 10 titik redup */
+  --krem-redup: #ede8dd; /* 11 bidang di atas krem */
+  --garis-terang: #d9d3c6; /* 12 garis di atas krem */
+  --abu-di-krem: #645f57; /* 13 teks sekunder di krem */
+  --titik-terang: #9a9aa8; /* 25 titik terang */
+
+  /* Sudut */
+  --radius-kecil: 12px;
+  --radius-kartu: 28px;
+  --radius-bingkai: 32px;
+  --radius-pil: 999px;
+
+  /* Jarak */
+  --jarak-1: 8px;
+  --jarak-2: 16px;
+  --jarak-3: 24px;
+  --jarak-4: 32px;
+  --jarak-5: 40px;
+  --jarak-6: 48px;
+  --jarak-8: 64px;
+
+  /* Cahaya (gaya paint S:17-S:20) */
+  --cahaya-kartu: radial-gradient(85% 75% at 50% -15%, #2a2a32 0%, #202026 45%, #17171b 100%);
+  --cahaya-bingkai:
+    radial-gradient(55% 85% at 80% -5%, rgb(247 244 238 / 0.169) 0%, rgb(247 244 238 / 0.071) 35%, rgb(247 244 238 / 0) 100%),
+    linear-gradient(to bottom, #2a2a32 0%, #121215 40%, #17171b 62%, #202026 100%);
+  --cahaya-garis: linear-gradient(to bottom, rgb(247 244 238 / 0.349) 0%, rgb(247 244 238 / 0.141) 30%, rgb(247 244 238 / 0.031) 85%);
+  --cahaya-pudar-bawah: linear-gradient(to bottom, rgb(23 23 27 / 0) 0%, #17171b 100%);
+
+  /* Fokus: krem di atas gelap, tinta di atas krem (varian Fokus desain) */
+  --fokus: var(--krem);
+
+  /* Tata letak, mode desktop (>= 768 px) */
+  --lebar-isi: 1200px;
+  --lebar-maks: 1440px;
+  --bagian-pad-y: 140px;
+  --bagian-pad-x: clamp(24px, 8.3333vw, 120px); /* 120 px pada 1440; menyesuaikan 768-1439 */
+  --bagian-gap: 64px;
+  --jangkar-offset: 72px; /* scroll-margin-top */
+  --nav-tinggi: 72px;
+
+  /* Gerak */
+  --ease-singkap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Famili */
+  --font-teks: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-kode: Menlo, "Menlo TitikRilis", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --bagian-pad-y: 80px;
+    --bagian-pad-x: 20px;
+    --bagian-gap: 40px;
+    --jangkar-offset: 60px;
+    --nav-tinggi: 60px;
+  }
+}

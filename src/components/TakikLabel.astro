@@ -1,0 +1,46 @@
+---
+interface Props {
+  /** Warna di belakang kartu (varian Latar 120 / Tinta 252 / Krem 258). */
+  latar?: "latar" | "tinta" | "krem";
+  class?: string;
+}
+const { latar = "latar", class: kelas } = Astro.props;
+---
+
+<!-- Pojok kiri atas kartu: badan 40 px (sudut kanan-bawah 20) + bahu kanan 21x20 + bahu bawah 28x28. Lebar mengikuti teks. -->
+<div class:list={["takik-label", `takik-label--${latar}`, kelas]}>
+  <span class="takik-label__badan t-tombol"><slot /></span>
+  <svg class="takik-label__bahu-kanan" width="21" height="20" viewBox="0 0 21 20" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M0 0L21 0C9.954 0 1 8.954 1 20L0 20L0 0Z"></path>
+  </svg>
+  <svg class="takik-label__bahu-bawah" width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M0 0L28 0C12.536 0 0 12.536 0 28L0 0Z"></path>
+  </svg>
+</div>
+
+<style>
+  .takik-label {
+    --takik: var(--latar);
+    --takik-teks: var(--krem);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    color: var(--takik);
+  }
+  .takik-label--tinta { --takik: var(--tinta); }
+  .takik-label--krem { --takik: var(--krem); --takik-teks: var(--tinta); }
+
+  .takik-label__badan {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 20px 4px 0;
+    background: var(--takik);
+    color: var(--takik-teks);
+    border-radius: 0 0 20px 0;
+    white-space: nowrap;
+  }
+  .takik-label__bahu-kanan { position: absolute; top: 0; left: 100%; margin-left: -1px; }
+  .takik-label__bahu-bawah { position: absolute; top: 39px; left: 0; }
+</style>
