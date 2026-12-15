@@ -1,0 +1,27 @@
+---
+// Jendela mini rekaan pada kartu bagian 05 ("Miniatur" di desain): kepala 48 px + garis + isi.
+interface Props { judul?: string; class?: string; }
+const { judul, class: kelas } = Astro.props;
+---
+
+<div class:list={["jendela", kelas]}>
+  {(judul || Astro.slots.has("judul")) && <p class="jendela__judul">{judul}<slot name="judul" /></p>}
+  <div class="jendela__isi"><slot /></div>
+</div>
+
+<style>
+  .jendela {
+    border: 1px solid transparent;
+    border-radius: 16px;
+    color: var(--krem);
+    background-color: #202026;
+    background-image:
+      linear-gradient(180deg, #26262d 0%, #202026 45%, #1b1b20 100%),
+      linear-gradient(180deg, rgb(247 244 238 / 0.349) 0%, rgb(247 244 238 / 0.141) 30%, rgb(247 244 238 / 0.031) 85%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  .jendela__judul { margin: 0 17px; padding: 13px 0; border-bottom: 1px solid var(--garis); font-size: 14px; line-height: 21px; font-weight: 600; }
+  .jendela__judul :global(code) { font-family: var(--font-kode); font-size: 13px; line-height: 1; font-weight: 700; }
+  .jendela__isi { padding: 4px 17px 13px; }
+</style>

@@ -1,0 +1,8 @@
+---
+// Teks status yang berganti per langkah; potongan `...` memakai font kode.
+import type { Status } from "./data";
+interface Props { isi: Status }
+const { isi } = Astro.props;
+---
+
+{isi.map(([pada, teks]) => <span class="pg-teks" data-pada={pada}>{teks.split("`").map((t, i) => (i % 2 ? <code>{t}</code> : t))}</span>)}

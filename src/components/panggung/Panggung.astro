@@ -1,0 +1,187 @@
+---
+// Panggung orkestrasi. Satu DOM untuk enam langkah; keadaan dipilih lewat data-langkah (lihat src/scripts/panggung.ts).
+import Ikon from "../Ikon.astro";
+import Jalur from "./Jalur.astro";
+import Tanda from "./Tanda.astro";
+import Teks from "./Teks.astro";
+import { BARIS_RAPOR, BINGKAI, LANGKAH, REL_PONSEL, STATUS, TANYA, UKURAN, kotak, type Tata } from "./data";
+import "./panggung.css";
+
+const semuaTata = Object.keys(UKURAN) as Tata[];
+const agen = [
+  { id: "pemindai", nama: "Pemindai", ikon: "Pemindai", y: 72, yp: 372, cip: [180, 178] },
+  { id: "keamanan", nama: "Agen keamanan", ikon: "Perisai", y: 188, yp: 446, cip: [160, 158] },
+  { id: "aturan", nama: "Agen aturan bisnis", ikon: "Aturan", y: 304, yp: 520, cip: [280, 276] },
+] as const;
+const temuanAplikasi = [[43, 18, 16.5, 1.5], [91, 42, 46.5, 11.5], [103, 6, 66.5, 1.5], [67, 54, 36.5, 21.5]];
+---
+
+<div class="pg-bingkai">
+  <div class="panggung" data-panggung data-langkah="6" data-putar="tidak">
+    <div class="pg-adegan" role="img" aria-label="Aplikasi diteruskan ke Orkestrator, lalu diperiksa oleh Pemindai, Agen keamanan, dan Agen aturan bisnis. Pemilik menjawab pertanyaan aturan, Agen validasi mengulang temuan, kemudian rapor terbit.">
+      <div class="pg-k pg-medan" style={kotak([12, 14, 1368, 600], [3, 214, 360, 672], [8, 14, 864, 744])}></div>
+      <div class="pg-k pg-cahaya pg-cahaya--orkestrator" style={kotak([-82, -91, 860, 660], [-138, 102, 460, 440], [-90, -91, 860, 660])}></div>
+      <div class="pg-k pg-cahaya pg-cahaya--rapor" data-pada="6" style={kotak([878, -21, 660, 520], [-47, 585, 460, 400], [-26, 320, 660, 520])}></div>
+
+      <Jalur lapisan="utama" />
+
+      <div class="pg-k pg-simpul" data-simpul="aplikasi" style={kotak([40, 183, 144, 170], [38, 224, 290, 46], [32, 183, 144, 170])}>
+        <div class="pg-k pg-kartu" style={kotak([0, 0, 144, 112], [0, 0, 290, 46])}></div>
+        <div class="pg-k pg-alamat" style={kotak([0, 7, 144, 17], [170, 6, 110, 17])}>tokorasa.example</div>
+        <div class="pg-k pg-garis pg-garis--alamat" style={kotak([1, 30, 142, 1], [0, 0, 0, 0])}></div>
+        <div class="pg-k pg-bagian" style={kotak([1, 31, 142, 80], [8, 8, 80, 30])}>
+          <div class="pg-k pg-bagian__titik" style={kotak([5, 4, 132, 72], [5, 0, 70, 30])}></div>
+          <div class="pg-k pg-sapuan" data-pada="2" style={kotak([70, 0, 36, 80], [40, 0, 24, 30])}></div>
+          {temuanAplikasi.map(([x, y, xp, yp], i) => (
+            <div class="pg-k pg-temuan" data-temuan={i + 1} data-pada="3 4 5 6" style={kotak([x, y, 8, 8], [xp, yp, 7, 7])}></div>
+          ))}
+        </div>
+        <div class="pg-k pg-nama" style={kotak([-20, 122, 184, 25], [98, 4, 80, 21])}>Aplikasi</div>
+        <div class="pg-k pg-status" style={kotak([-20, 147, 184, 21], [98, 24, 180, 17])}><Teks isi={STATUS.aplikasi} /></div>
+      </div>
+
+      <div class="pg-k pg-simpul" data-simpul="orkestrator" style={kotak([254, 145, 188, 188], [46, 276, 92, 92], [246, 145, 188, 188])}>
+        <svg class="pg-k pg-lengkung" style={kotak([0, 0, 188, 188], [-1, -1, 94, 94])} viewBox="0 0 188 188" fill="none" aria-hidden="true" focusable="false">
+          <path data-lengkung="1" d="M175.5 114.32C167.99 144.46 144.46 167.99 114.32 175.5" />
+          <path data-lengkung="2" d="M73.68 175.5C43.54 167.99 20.01 144.46 12.5 114.32" />
+          <path data-lengkung="3" d="M12.5 73.68C20.01 43.54 43.54 20.01 73.68 12.5" />
+          <path data-lengkung="4" d="M114.32 12.5C144.46 20.01 167.99 43.54 175.5 73.68" />
+        </svg>
+        <svg class="pg-k pg-merek" style={kotak([42, 42, 104, 104], [15, 15, 62, 62])} viewBox="0 0 104 104" aria-hidden="true" focusable="false">
+          <path class="pg-merek__kelopak" transform="translate(36.38 36.38)" d="M67.62 .02C67.62 37.35 37.35 67.62 .02 67.62C-.41 49.56 6.57 32.11 19.34 19.34C32.11 6.57 49.56-.41 67.62 .02Z" />
+          <path class="pg-merek__badan" d="M19.76 0H84.24C95.15 0 104 8.85 104 19.76V36.4C66.67 36.4 36.4 66.67 36.4 104H19.76C8.85 104 0 95.15 0 84.24V19.76C0 8.85 8.85 0 19.76 0Z" />
+        </svg>
+        <div class="pg-k pg-nama" style={kotak([-10, 190, 208, 25], [106, 20, 190, 25])}>Orkestrator</div>
+        <div class="pg-k pg-status" style={kotak([-10, 215, 208, 21], [106, 45, 200, 21])}><Teks isi={STATUS.orkestrator} /></div>
+      </div>
+
+      {agen.map((a) => (
+        <div class="pg-k pg-simpul pg-agen" data-simpul={a.id} style={kotak([508, a.y, 300, 102], [38, a.yp, 290, 68], [500, a.y, 300, 102])}>
+          <div class="pg-k pg-kartu" style={kotak([0, 0, 300, 102], [0, 0, 290, 68])}></div>
+          <div class="pg-k pg-petak" style={kotak([12, 12, 42, 42], [8, 7, 32, 32])}><Ikon nama={a.ikon} ukuran={22} /></div>
+          <div class="pg-k pg-nama" style={kotak([66, 11, 224, 25], [50, 2, 230, 21])}>{a.nama}</div>
+          <div class="pg-k pg-status" style={kotak([66, 35, 224, 21], [50, 21, 230, 17])}><Teks isi={STATUS[a.id]} /></div>
+          <div class="pg-k pg-bahan" style={kotak([12, 64, 276, 28], [9, 45, 272, 18])}>
+            {["pg-bahan__dasar", "pg-bahan__terbaca"].map((kelas) =>
+              a.id === "keamanan" ? (
+                <div class:list={["pg-k", "pg-berkas", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([-1.825, 0.5, 279.6, 26], [-2.783, -0.5, 277.565, 18])}></div>
+              ) : (
+                <div class:list={["pg-k", "pg-ruas", kelas]} data-pada={kelas === "pg-bahan__terbaca" ? "2 3 4 5 6" : undefined} style={kotak([0, 9.5, 276, 7], [0, 6, 272, 6])}>
+                  {Array.from({ length: a.id === "pemindai" ? 12 : 4 }, () => <i />)}
+                </div>
+              ),
+            )}
+            {a.id === "pemindai" && <div class="pg-k pg-ditandai" data-pada="4 5 6" style={kotak([163.33, 9.5, 19.33, 7], [161, 6, 19, 6])}></div>}
+            {a.id === "aturan" && <div class="pg-k pg-ditandai" data-pada="4 5 6" style={kotak([210, 9.5, 66, 7], [207, 6, 65, 6])}></div>}
+            {a.id === "keamanan" && (
+              <Fragment>
+                <div class="pg-k pg-ditandai pg-ditandai--bulat" data-pada="4 5 6" style={kotak([69.9, 3, 8, 8], [68.89, 0.5, 7, 7])}></div>
+                <div class="pg-k pg-ditandai pg-ditandai--bulat" data-pada="4 5 6" style={kotak([198.05, 16, 8, 8], [196.11, 9.5, 7, 7])}></div>
+              </Fragment>
+            )}
+          </div>
+          <div class="pg-k pg-cip" data-pada="3" style={kotak([12, 64, a.cip[0], 25], [9, 41, a.cip[1], 19])}>
+            {a.id === "pemindai" && <span>Paket dengan kerentanan</span>}
+            {a.id === "keamanan" && <span>Tabel <code>users</code> tanpa RLS</span>}
+            {a.id === "aturan" && <Fragment><span>Pengembalian dana tanpa manajer</span><span class="pg-cip__dugaan">Dugaan</span></Fragment>}
+          </div>
+        </div>
+      ))}
+
+      <div class="pg-k pg-simpul" data-simpul="validasi" style={kotak([872, 164, 148, 150], [176, 604, 152, 72], [652, 610, 148, 150])}>
+        <div class="pg-k pg-kartu" style={kotak([0, 0, 148, 150], [0, 0, 152, 72])}></div>
+        <div class="pg-k pg-petak" style={kotak([53, 14, 42, 42], [121, 7, 24, 24])}><Ikon nama="Ulang" ukuran={22} /></div>
+        <div class="pg-k pg-nama" style={kotak([0, 62, 148, 25], [12, 6, 108, 21])}>Agen validasi</div>
+        <div class="pg-k pg-status" style={kotak([0, 86, 148, 21], [12, 28, 134, 17])}><Teks isi={STATUS.validasi} /></div>
+        {[0, 1, 2, 3].map((i) => (
+          <Tanda class="pg-k pg-ulangan" hasil={i < 3 ? "terulang" : "tidak"} pada="5 6" wadah="1 2 3 4" style={kotak([27 + 26 * i, 119, 16, 16], [12 + 24 * i, 50, 15, 15])} />
+        ))}
+      </div>
+
+      <div class="pg-k pg-simpul" data-simpul="rapor" style={kotak([1064, 89, 288, 300], [14, 700, 338, 170], [160, 430, 288, 300])}>
+        <div class="pg-k pg-kartu" style={kotak([0, 0, 288, 300], [0, 0, 338, 170])}></div>
+        <div class="pg-k pg-nama" style={kotak([16, 13, 256, 25], [12, 8, 170, 21])}>Rapor Toko Rasa</div>
+        <div class="pg-k pg-status" style={kotak([16, 37, 256, 21], [176, 10, 150, 17])}><Teks isi={STATUS.rapor} /></div>
+        <div class="pg-k pg-garis" style={kotak([1, 69, 286, 1], [1, 35.5, 336, 1])}></div>
+        {BARIS_RAPOR.map(([temuan, status], i) => (
+          <Fragment>
+            {i > 0 && <div class="pg-k pg-garis" style={kotak([40, 69.5 + 46 * i, 232, 1], [36, 35.5 + 26 * i, 290, 1])}></div>}
+            <div class="pg-k pg-tempat" data-pada="1 2 3 4 5" style={kotak([16, 85 + 46 * i, 16, 16], [12, 42 + 26 * i, 14, 14])}></div>
+            <div class="pg-k pg-baris" data-baris={i + 1} data-pada="6" style={kotak([0, 70 + 46 * i, 288, 46], [0, 36 + 26 * i, 338, 26])}>
+              <Tanda class="pg-k" hasil={i < 3 ? "terulang" : "tidak"} pada="6" style={kotak([16, 15, 16, 16], [12, 6, 14, 14])} />
+              <div class="pg-k pg-baris__temuan" style={kotak([42, 4, 240, 21], [36, 4.5, 204, 17])}>{temuan}</div>
+              <div class="pg-k pg-baris__status" style={kotak([42, 24, 200, 17], [216, 4.5, 110, 17])}>{status}</div>
+            </div>
+          </Fragment>
+        ))}
+        <div class="pg-k pg-kosong" data-pada="1 2 3 4" style={kotak([42, 82, 236, 21], [36, 40.5, 236, 17])}>Temuan akan muncul di sini</div>
+        <div class="pg-k pg-kosong pg-kosong--menunggu" data-pada="5" style={kotak([42, 82, 236, 21], [36, 40.5, 236, 17])}>Menyusun hasil validasi</div>
+        <div class="pg-k pg-garis" style={kotak([1, 254, 286, 1], [1, 139.5, 336, 1])}></div>
+        <div class="pg-k pg-kaki" data-pada="6" style={kotak([16, 266, 256, 21], [12, 146, 300, 17])}>3 Terbukti, 1 Perlu diverifikasi</div>
+      </div>
+
+      <div class="pg-k pg-tabir" style={kotak([0, 0, 1392, 604], [0, 212, 366, 672], [0, 0, 880, 770])}></div>
+      <Jalur lapisan="tanya" />
+
+      <div class="pg-k pg-simpul" data-simpul="pemilik" style={kotak([626, 468, 64, 64], [42, 624, 40, 40], [618, 468, 64, 64])}>
+        <div class="pg-k pg-potret__cincin" style={kotak([-7, -7, 78, 78], [-5, -5, 50, 50])}></div>
+        <div class="pg-k pg-potret" style={kotak([0, 0, 64, 64], [0, 0, 40, 40])}><Ikon nama="Orang" ukuran={30} /></div>
+        <div class="pg-k pg-nama" style={kotak([-70, 74, 204, 25], [54, -9, 70, 21])}>Pemilik</div>
+        <div class="pg-k pg-status" style={kotak([-70, 98, 204, 21], [54, 12, 76, 34])}><Teks isi={STATUS.pemilik} /></div>
+      </div>
+
+      <div class="pg-k pg-gelembung pg-gelembung--tanya" data-pada="4" style={kotak([196, 424, 372, 132], [14, 700, 338, 96], [188, 424, 372, 132])}>
+        <div class="pg-k pg-gelembung__judul" style={kotak([18, 15, 336, 21], [16, 11, 300, 17])}>{TANYA.judul}</div>
+        <div class="pg-k pg-gelembung__isi" style={kotak([18, 40, 338, 75], [16, 32, 308, 42])}>
+          <span class="pg-bukan-ponsel">{TANYA.isi}</span><span class="pg-hanya-ponsel">{TANYA.isiPonsel}</span>
+        </div>
+      </div>
+      <div class="pg-k pg-gelembung pg-gelembung--jawab" data-pada="4" style={kotak([748, 451, 268, 84], [74, 802, 278, 68], [292, 568, 268, 84])}>
+        <div class="pg-k pg-gelembung__judul" style={kotak([20, 15, 230, 21], [16, 11, 240, 17])}>{TANYA.penjawab}</div>
+        <div class="pg-k pg-gelembung__isi" style={kotak([20, 39, 238, 25], [16, 31, 250, 25])}>{TANYA.jawaban}</div>
+      </div>
+    </div>
+
+    <div class="pg-takik">
+      {semuaTata.map((t) => (
+        <svg class="pg-tepi" data-tata={t} viewBox={`0 0 ${UKURAN[t].join(" ")}`} fill="none" aria-hidden="true" focusable="false">
+          <path d={BINGKAI[t].takik} fill="var(--latar)" />
+          <path class="pg-tepi__garis" d={BINGKAI[t].tepi} stroke="var(--garis)" />
+        </svg>
+      ))}
+      <p class="pg-label"><span class="pg-label__nama">Simulasi</span> <span class="pg-label__ket">Toko Rasa, aplikasi rekaan</span></p>
+    </div>
+
+    <button type="button" class="pg-k pg-tombol" data-tombol-putar style={kotak([1250, 20, 102, 44], [260, 9, 94, 44], [738, 20, 102, 44])}>
+      <span class="pg-tombol__isi" data-saat="putar"><Ikon nama="Jeda" ukuran={18} />Jeda</span>
+      <span class="pg-tombol__isi" data-saat="jeda"><Ikon nama="Putar" ukuran={18} />Putar</span>
+    </button>
+
+    <div class="pg-k pg-bilah" style={kotak([0, 604, 1392, 136], [0, 0, 366, 212], [0, 770, 880, 190])}>
+      <div class="pg-penjelasan" data-penjelasan>
+        {LANGKAH.map((l, i) => (
+          <div class="pg-k pg-keadaan" data-pada={i + 1} style={kotak([40, 24, l.lebar, 88], [14, 108, 344, 94], [40, 24, 800, 88])}>
+            <p class="pg-keadaan__judul">{l.judul}</p>
+            <p class="pg-keadaan__isi">{l.isi}</p>
+            {i === 3 && (
+              <noscript>
+                <p class="pg-keadaan__isi">{TANYA.judul}: {TANYA.isi}</p>
+                <p class="pg-keadaan__isi">{TANYA.penjawab}: {TANYA.jawaban}</p>
+              </noscript>
+            )}
+          </div>
+        ))}
+      </div>
+      <ol class="pg-rel">
+        {LANGKAH.map((l, i) => (
+          <li>
+            <button type="button" class="pg-k pg-rel__tombol" data-ke={i + 1} aria-current={i === 5 ? "step" : undefined} style={kotak([620 + 124 * i, 30, 124, 72], [REL_PONSEL[i][0], 58, REL_PONSEL[i][1], 44], [40 + 135.2 * i, 112, 135.2, 64])}>
+              <span class="pg-rel__garis"></span>
+              <span class="pg-rel__nama"><span class="pg-rel__nomor">{i + 1}</span> {l.rel}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>

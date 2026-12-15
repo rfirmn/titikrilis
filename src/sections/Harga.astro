@@ -1,7 +1,164 @@
 ---
-// 09 Harga
-// Milik: agen bagian ini. Id jangkar `harga` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 09 Harga. Nilai dari frame 433 (desktop) dan 447 (ponsel).
+import KepalaBagian from "../components/KepalaBagian.astro";
+import Tombol from "../components/Tombol.astro";
+import Ikon from "../components/Ikon.astro";
+import Logo from "../components/Logo.astro";
+
+const paket = [
+  { kunci: "surface", nama: "Audit Surface", harga: "Gratis", satuan: "untuk rapor ringkas", cocok: "Anda yang ingin tahu dulu apa yang terlihat dari luar.", isi: ["Cukup alamat web", "Pengaturan dan data yang terlihat dari luar", "Rapor ringkas di web", "Kode Anda tidak dibaca", "Berjalan otomatis tanpa agen AI"], catatan: "Rincian rapor terbuka setelah kepemilikan aplikasi diverifikasi.", tombol: "Coba Audit Surface gratis", utama: true },
+  { kunci: "medium", nama: "Audit Medium", harga: "Rp3,5 juta", satuan: "per audit", cocok: "Aplikasi yang mengelola transaksi atau data user.", isi: ["Semua isi Audit Surface", "Kode, komponen luar, dan kunci rahasia", "Login, hak akses, dan indikasi UU PDP", "Asesmen aturan usaha oleh pemilik", "Rapor lengkap dan rencana perbaikan", "Satu kali audit ulang"], catatan: "Saat ini untuk Next.js dan Supabase dengan kode di GitHub." },
+  { kunci: "mendalam", nama: "Audit Mendalam", harga: "Rp7,5 juta", satuan: "per audit", cocok: "Aplikasi yang juga perlu dicoba diserang di lingkungan uji.", isi: ["Semua isi Audit Medium", "Uji serangan di lingkungan uji", "Uji pelanggaran aturan usaha", "Usulan perbaikan kode dari AI", "Perbaikan diterapkan setelah Anda setuju"], catatan: "Kami ukur dulu ketepatan ujinya selama masa pilot.", tebal: "Belum dibuka." },
+];
+const langganan = { nama: "Langganan 90 hari", harga: "Rp9,9 juta", satuan: "per 90 hari", cocok: "Agensi atau tim yang aplikasinya sering berubah.", isi: ["Paling banyak tiga Audit Medium", "Untuk rilis atau aplikasi berbeda", "Asesmen pemilik pada setiap audit", "Rapor lengkap pada setiap audit", "Aturan yang sudah dijawab tetap tersimpan"], catatan: "Setara Rp3,3 juta per audit bila ketiganya dipakai." };
+const mailto = (n: string) => `mailto:firmanrio59@gmail.com?subject=${encodeURIComponent(n)}`;
 ---
 
-<section id="harga" class="bagian">
+<section id="harga" class="bagian" aria-labelledby="harga-judul">
+  <KepalaBagian rata="sebaris" idJudul="harga-judul">
+    Mulai gratis, lanjut ke <br class="desk" />audit kode saat Anda siap
+    <Fragment slot="isi">Harga ini untuk aplikasi web skala kecil selama masa pilot dan masih bisa berubah. Aplikasi yang lebih besar mendapat penawaran tersendiri.</Fragment>
+  </KepalaBagian>
+  <div class="pilihan">
+    <div class="tiga">
+      {paket.map((p) => (
+        <article class={`kartu kartu--${p.kunci}`}>
+          <div class="kepala">
+            <h3 class="t-judul-kartu w-krem">{p.nama}</h3>
+            <p class="harga"><span class="t-harga w-krem">{p.harga}</span><span class="t-isi w-abu">{p.satuan}</span></p>
+            <p class="cocok t-isi w-abu">{p.cocok}</p>
+          </div>
+          <div class="wadah-tombol">
+            {p.utama
+              ? <Tombol cta penuh>{p.tombol}</Tombol>
+              : <Tombol jenis="kedua" penuh href={mailto(p.nama)} class={p.kunci === "medium" ? "tombol-medium" : undefined}>Tanyakan ketersediaan</Tombol>}
+          </div>
+          <ul class="daftar">{p.isi.map((i) => <li class="t-isi w-krem"><span class="centang"><Ikon nama="Centang" ukuran={18} /></span><span>{i}</span></li>)}</ul>
+          <div class="kaki"><p class="catatan t-kecil w-abu">{p.tebal && <strong class="t-kecil-tebal w-krem">{p.tebal} </strong>}{p.catatan}</p></div>
+          {p.kunci === "medium" && (
+            <>
+              <svg class="takik" width="72" height="76" viewBox="0 0 72 76" aria-hidden="true" focusable="false"><path d="M0 0C11.046 0 20 8.954 20 20L20 28C20 39.046 28.954 48 40 48L44 48C59.464 48 72 60.536 72 76L72 0L0 0Z" fill="currentColor" /></svg>
+              <span class="merek" aria-hidden="true"><Logo jenis="ikon" tinggi={28} /></span>
+            </>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <article class="kartu kartu--langganan">
+      <div class="kepala">
+        <h3 class="t-judul-kartu w-krem">{langganan.nama}</h3>
+        <p class="harga"><span class="t-harga w-krem">{langganan.harga}</span><span class="t-isi w-abu">{langganan.satuan}</span></p>
+        <p class="cocok t-isi w-abu">{langganan.cocok}</p>
+      </div>
+      <ul class="daftar">{langganan.isi.map((i) => <li class="t-isi w-krem"><span class="centang"><Ikon nama="Centang" ukuran={18} /></span><span>{i}</span></li>)}</ul>
+      <div class="sisi">
+        <svg class="tiga-audit" viewBox="0 0 331 28" width="331" height="28" aria-hidden="true" focusable="false">
+          <path transform="translate(4 14)" d="M0 0L312.5 0" fill="none" stroke="#5C5C69" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 24" />
+          {[28, 148, 268].map((x) => (
+            <>
+              <circle cx={x} cy="14" r="9.25" fill="#17171B" stroke="#F7F4EE" stroke-width="1.5" />
+              <circle cx={x} cy="14" r="4" fill="#F7F4EE" />
+            </>
+          ))}
+        </svg>
+        <p class="catatan-pita t-kecil w-abu">{langganan.catatan}</p>
+        <div class="wadah-tombol"><Tombol jenis="kedua" penuh href={mailto(langganan.nama)}>Tanyakan ketersediaan</Tombol></div>
+      </div>
+    </article>
+  </div>
 </section>
+
+<style>
+  .pilihan { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .tiga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: 0 20px; }
+
+  .kartu {
+    --kartu-fon: #17171b;
+    --kartu-cahaya: radial-gradient(ellipse 94% 62% at 104% 104%, rgb(247 244 238 / 0.22) 0%, rgb(247 244 238 / 0.078) 45%, rgb(247 244 238 / 0) 100%);
+    --kartu-garis: radial-gradient(ellipse 94% 62% at 104% 104%, rgb(247 244 238 / 0.8) 0%, rgb(247 244 238 / 0.302) 45%, rgb(247 244 238 / 0.078) 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-kartu);
+    padding: 28px;
+    background: var(--kartu-cahaya), var(--kartu-fon);
+    isolation: isolate;
+  }
+  /* Garis tepi 1 px bergradasi radial, seperti stroke desain */
+  .kartu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--kartu-garis);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .kartu--mendalam {
+    --kartu-cahaya: radial-gradient(ellipse 94% 62% at -4% 104%, rgb(247 244 238 / 0.22) 0%, rgb(247 244 238 / 0.078) 45%, rgb(247 244 238 / 0) 100%);
+    --kartu-garis: radial-gradient(ellipse 94% 62% at -4% 104%, rgb(247 244 238 / 0.8) 0%, rgb(247 244 238 / 0.302) 45%, rgb(247 244 238 / 0.078) 100%);
+  }
+  .kartu--medium {
+    --kartu-fon: #1c1c21;
+    --kartu-cahaya: radial-gradient(ellipse 85% 74% at 50% 110%, rgb(247 244 238 / 0.259) 0%, rgb(247 244 238 / 0.102) 45%, rgb(247 244 238 / 0) 100%);
+    --kartu-garis: radial-gradient(ellipse 85% 74% at 50% 110%, rgb(247 244 238 / 0.949) 0%, rgb(247 244 238 / 0.451) 50%, rgb(247 244 238 / 0.122) 86%, rgb(247 244 238 / 0) 90%);
+    border-top-right-radius: 0;
+  }
+  .kartu--langganan {
+    --kartu-cahaya: radial-gradient(ellipse 32% 100% at 50% -10%, rgb(247 244 238 / 0.188) 0%, rgb(247 244 238 / 0.059) 50%, rgb(247 244 238 / 0) 100%);
+    --kartu-garis: radial-gradient(ellipse 40% 110% at 50% -10%, rgb(247 244 238 / 0.702) 0%, rgb(247 244 238 / 0.251) 50%, rgb(247 244 238 / 0.078) 100%);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 76px;
+  }
+
+  /* Tiga kartu berbagi baris (kepala, tombol, daftar, kaki) supaya tombol dan catatan sejajar */
+  .tiga > .kartu { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 24px; align-content: start; }
+  .kartu p, .kartu h3 { margin: 0; }
+  .kepala { display: flex; flex-direction: column; gap: 12px; align-content: start; }
+  .harga { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+  .cocok { max-width: 296px; text-wrap: balance; }
+  .wadah-tombol { display: flex; }
+  .wadah-tombol > :global(.tombol) { width: 100%; }
+  .kartu :global(.tombol-medium) { background: var(--permukaan-sorot); border-color: var(--krem); }
+  .kartu :global(.tombol-medium:hover) { border-color: var(--krem); }
+  .daftar { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .daftar li { text-wrap: pretty; display: flex; gap: 12px; align-items: flex-start; }
+  .centang { flex: none; display: flex; align-items: center; justify-content: center; width: 18px; height: 25px; }
+  .kaki { padding-top: 4px; }
+  .catatan { text-wrap: balance; padding-top: 20px; box-shadow: inset 0 1px 0 rgb(247 244 238 / 0.14); }
+  .kartu--medium .catatan { color: var(--garis-terang); }
+
+  .takik { position: absolute; top: 0; right: 0; z-index: 3; color: var(--latar); pointer-events: none; }
+  .merek { position: absolute; top: 6px; right: 0; z-index: 4; display: flex; }
+
+  .sisi { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; }
+  .tiga-audit { display: block; width: 100%; height: auto; max-width: 331px; }
+  .catatan-pita { margin: auto 0 0; text-wrap: balance; }
+  .kartu--langganan .kepala, .kartu--langganan .daftar { align-self: start; }
+  .kartu--langganan .daftar { padding-top: 0; }
+
+  /* Di bawah 1100 px kartu ditumpuk (susunan ponsel), supaya harga dan tombol tidak terpotong */
+  @media (max-width: 1099.98px) {
+    .tiga { display: flex; flex-direction: column; gap: 16px; }
+    .tiga > .kartu { display: flex; flex-direction: column; gap: 24px; grid-row: auto; }
+    .tiga > .kartu .kaki { margin-top: auto; }
+    .pilihan { gap: 16px; }
+    .kartu--langganan { display: flex; flex-direction: column; gap: 24px; }
+    .kartu--langganan .sisi { display: contents; }
+    .kartu--langganan .kepala { order: 1; }
+    .kartu--langganan .wadah-tombol { order: 2; }
+    .kartu--langganan .daftar { order: 3; padding-top: 8px; }
+    .kartu--langganan .catatan-pita { order: 4; margin: 0; padding-top: 20px; box-shadow: inset 0 1px 0 rgb(247 244 238 / 0.14); }
+    .tiga-audit { display: none; }
+  }
+  @media (max-width: 767.98px) {
+    .desk { display: none; }
+    #harga :global(.kepala-bagian) { gap: 16px; }
+    #harga :global(.kepala-bagian__isi) { text-wrap: balance; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// Kerangka bersama Kebijakan privasi dan Ketentuan layanan: satu definisi gaya.
+// Memakai Dasar (Navigasi dan Footer ikut), token, dan skala teks yang sama dengan landing.
+import Dasar from "../../layouts/Dasar.astro";
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+}
+const { judul, deskripsi } = Astro.props;
+---
+
+<Dasar judul={judul} deskripsi={deskripsi}>
+  <article class="ketentuan"><slot /></article>
+</Dasar>
+
+<style is:global>
+  /* Judul selalu di bawah navigasi tetap (tinggi nav + ruang napas) */
+  .ketentuan {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: calc(var(--nav-tinggi) + 88px) 20px 96px;
+    color: var(--abu);
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: -0.01em;
+  }
+  .ketentuan h1 { margin: 0 0 16px; color: var(--krem); font-size: clamp(36px, 5vw, 48px); line-height: 1.125; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance; }
+  .ketentuan h2 { margin: 48px 0 12px; color: var(--krem); font-size: 24px; line-height: 31px; font-weight: 600; letter-spacing: -0.025em; }
+  .ketentuan h3 { margin: 32px 0 8px; color: var(--krem); font-size: 18px; line-height: 28px; font-weight: 600; }
+  .ketentuan p, .ketentuan ul, .ketentuan ol { margin: 0 0 16px; }
+  .ketentuan ul, .ketentuan ol { padding-left: 24px; }
+  .ketentuan li + li { margin-top: 8px; }
+  .ketentuan strong { color: var(--krem); font-weight: 600; }
+  .ketentuan a { color: var(--krem); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .ketentuan a:hover { text-decoration-color: var(--koral); }
+  @media (max-width: 767.98px) {
+    .ketentuan { padding-bottom: 72px; }
+    .ketentuan h1 { font-size: 36px; line-height: 40px; }
+    .ketentuan h2 { margin-top: 40px; font-size: 22px; line-height: 29px; }
+  }
+</style>

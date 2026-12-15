@@ -1,0 +1,10 @@
+---
+import HalamanKetentuan from "../components/penutup/HalamanKetentuan.astro";
+import { Content } from "../../konten/kebijakan-privasi.md";
+import { rawSeo } from "../seo-konten";
+const seo = rawSeo["kebijakan-privasi"];
+---
+
+<HalamanKetentuan judul={seo.judul} deskripsi={seo.deskripsi}>
+  <Content />
+</HalamanKetentuan>

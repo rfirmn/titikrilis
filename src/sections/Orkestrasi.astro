@@ -1,7 +1,36 @@
 ---
-// 04 Orkestrasi (panggung). Desain: padding 140/24, gap 56, isi rata tengah.
-// Milik: agen bagian ini. Id jangkar `orkestrasi` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 04 Orkestrasi (panggung). Desain: padding 140/24, gap 56.
+// Panggung: src/components/panggung/*, skrip src/scripts/panggung.ts.
+import KepalaBagian from "../components/KepalaBagian.astro";
+import Panggung from "../components/panggung/Panggung.astro";
 ---
 
-<section id="orkestrasi" class="bagian">
+<section id="orkestrasi" class="bagian bagian--bebas orkestrasi" aria-labelledby="orkestrasi-judul">
+  <div class="orkestrasi__isi">
+    <KepalaBagian label="Audit Medium dengan AI" rata="sebaris" idJudul="orkestrasi-judul">
+      Beberapa agen AI bekerja, satu rapor untuk Anda
+      <p slot="isi">Kami membagi tugas ke agen AI yang berbeda untuk mencari celah, membaca aturan usaha, dan menguji ulang temuannya. Kalau ada aturan yang meragukan, kami bertanya kepada Anda.</p>
+    </KepalaBagian>
+  </div>
+  <Panggung />
+  <div class="orkestrasi__isi orkestrasi__catatan">
+    <p class="t-kecil w-abu">Simulasi ini menggambarkan Audit Medium ke atas. Audit Surface berjalan otomatis tanpa agen AI.</p>
+  </div>
 </section>
+
+<script>
+  import "../scripts/panggung";
+</script>
+
+<style>
+  .orkestrasi.bagian--bebas { padding-block: var(--bagian-pad-y); }
+  .orkestrasi__isi { padding-inline: max(var(--bagian-pad-x), calc((100% - var(--lebar-isi)) / 2)); margin-bottom: 56px; }
+  .orkestrasi__isi p { margin: 0; }
+  .orkestrasi__catatan { margin: 24px 0 0; }
+  @media (max-width: 767.98px) {
+    .orkestrasi__isi { margin-bottom: 40px; }
+    .orkestrasi__isi :global(.kepala-bagian) { gap: 20px; }
+    .orkestrasi__isi :global(.kepala-bagian__judul) { text-wrap: wrap; max-width: 300px; }
+    .orkestrasi__catatan { margin-bottom: 0; }
+  }
+</style>

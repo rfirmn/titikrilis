@@ -1,7 +1,182 @@
 ---
-// 03 Cara kerja
-// Milik: agen bagian ini. Id jangkar `cara-kerja` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 03 Cara kerja: H2, tiga kartu takik dengan miniatur (Toko Rasa), catatan kecil. Keadaan akhir tanpa motion.
+// Id jangkar `cara-kerja` tetap (tautan navigasi "Cara kerja").
+import KepalaBagian from "../components/KepalaBagian.astro";
+import KartuTakik from "../components/KartuTakik.astro";
+import LabelStatus from "../components/LabelStatus.astro";
+import Ikon from "../components/Ikon.astro";
+
+const langkah1 = [
+  { label: "Alamat web", nilai: "tokorasa.example", status: "Terisi", kode: true },
+  { label: "Kepemilikan", nilai: "Rekaman DNS", status: "Terverifikasi" },
+  { label: "Repositori", nilai: "tokorasa/web-toko", status: "Akses baca", kode: true },
+  { label: "Teknologi", nilai: "Next.js dan Supabase", status: "Didukung" },
+  { label: "Cakupan", nilai: "Audit Medium", status: "Disetujui" },
+];
+const langkah2 = [
+  { q: "Pengembalian dana oleh semua staf", a: "Tidak, harus disetujui manajer", sorot: true },
+  { q: "Diskon kasir paling tinggi 10 persen", a: "Ya, sesuai aturan kami" },
+  { q: "Harga hanya diubah oleh pemilik", a: "Ya, sesuai aturan kami" },
+  { q: "Pesanan batal hanya sebelum dikirim", a: "Ya, sesuai aturan kami" },
+];
+const langkah3 = [
+  { t: "Data user terbuka", s: "terbukti" as const },
+  { t: "Pengembalian dana tanpa manajer", s: "terbukti" as const, sempit: true },
+  { t: "Paket dengan kerentanan", s: "terbukti" as const },
+  { t: "Akses struk user lain", s: "perlu-diverifikasi" as const },
+];
 ---
 
-<section id="cara-kerja" class="bagian">
+<section id="cara-kerja" class="bagian cara-kerja" aria-labelledby="cara-kerja-judul">
+  <KepalaBagian rata="kiri" idJudul="cara-kerja-judul">
+    <span class="cara-kerja__baris">Anda hubungkan aplikasinya,</span> <span class="cara-kerja__baris">kami kerjakan auditnya</span>
+  </KepalaBagian>
+
+  <div class="isi">
+    <ol class="kolom-3 cara-kerja__daftar">
+      <li>
+        <KartuTakik label="Langkah 1" class="cara-kerja__kartu">
+          <div class="langkah">
+            <div class="mini" role="group" aria-label="Contoh tampilan: Hubungkan aplikasi">
+              <div class="mini__kepala"><p class="t-kecil-tebal">Hubungkan aplikasi</p><p class="t-mikro">Toko Rasa</p></div>
+              <div class="mini__isi">
+                {
+                  langkah1.map((b) => (
+                    <div class="mini__baris">
+                      <div>
+                        <p class="t-mikro mini__label">{b.label}</p>
+                        <p class:list={["mini__nilai", b.kode ? "t-kode" : "t-kecil"]}>{b.nilai}</p>
+                      </div>
+                      <p class="mini__status t-mikro"><Ikon nama="Centang" ukuran={12} />{b.status}</p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="langkah__teks">
+              <h3 class="t-judul-kartu">Hubungkan aplikasi</h3>
+              <p class="t-isi isi-abu">Masukkan alamat web untuk audit gratis. Untuk audit kode, beri kami akses baca ke GitHub.</p>
+            </div>
+          </div>
+        </KartuTakik>
+      </li>
+
+      <li>
+        <KartuTakik label="Langkah 2" class="cara-kerja__kartu">
+          <div class="langkah">
+            <div class="mini" role="group" aria-label="Contoh tampilan: Asesmen aturan bisnis">
+              <div class="mini__kepala"><p class="t-kecil-tebal">Asesmen aturan bisnis</p><p class="t-mikro">4 dari 4 pertanyaan terjawab</p></div>
+              <div class="mini__isi mini__isi--obrolan">
+                {
+                  langkah2.map((b) => (
+                    <div class="mini__tanya">
+                      <p class="t-mikro mini__label">{b.q}</p>
+                      <p class:list={["mini__jawab", "t-kecil", { "mini__jawab--sorot": b.sorot }]}>{b.a}</p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="langkah__teks">
+              <h3 class="t-judul-kartu">Jawab pertanyaan kami</h3>
+              <p class="t-isi isi-abu">Kami menanyakan aturan usaha Anda dengan bahasa sehari-hari, sementara pemeriksaan keamanan tetap berjalan.</p>
+            </div>
+          </div>
+        </KartuTakik>
+      </li>
+
+      <li>
+        <KartuTakik label="Langkah 3" class="cara-kerja__kartu">
+          <div class="langkah">
+            <div class="mini" role="group" aria-label="Contoh tampilan: Rapor Toko Rasa">
+              <div class="mini__kepala"><p class="t-kecil-tebal">Rapor Toko Rasa</p><p class="t-mikro">4 temuan pada versi <span class="t-kode-kecil">a41f9c2</span></p></div>
+              <div class="mini__isi mini__isi--rapor">
+                <div class="mini__temuan">
+                  {
+                    langkah3.map((b) => (
+                      <div class="mini__baris mini__baris--temuan">
+                        <p class:list={["t-kecil", "mini__judul", { "mini__judul--sempit": b.sempit }]}>{b.t}</p>
+                        <LabelStatus status={b.s} />
+                      </div>
+                    ))
+                  }
+                </div>
+                <div class="mini__ulang"><span class="t-mikro">Audit ulang</span><span class="t-kecil-tebal">1 kali tersedia</span></div>
+              </div>
+            </div>
+            <div class="langkah__teks">
+              <h3 class="t-judul-kartu">Terima rapornya</h3>
+              <p class="t-isi isi-abu">Kami tunjukkan temuan, bukti, dan saran perbaikannya. Setelah dibenahi, versi barunya bisa kami audit ulang.</p>
+            </div>
+          </div>
+        </KartuTakik>
+      </li>
+    </ol>
+    <p class="cara-kerja__catatan t-kecil isi-abu">Contoh memakai Toko Rasa, aplikasi rekaan. Langkah 2 tersedia mulai Audit Medium.</p>
+  </div>
 </section>
+
+<style>
+  .cara-kerja__baris { display: block; }
+  .cara-kerja__daftar { list-style: none; margin: 0; padding: 0; }
+  .cara-kerja__daftar > li { display: flex; min-width: 0; }
+  .cara-kerja__daftar :global(.cara-kerja__kartu) { --kartu-tinggi: 594px; width: 100%; }
+  .cara-kerja__catatan { margin: 28px 0 0; }
+
+  .langkah { width: 100%; display: flex; flex-direction: column; gap: 24px; }
+  .langkah__teks { display: flex; flex-direction: column; gap: 8px; }
+  .langkah__teks h3 { margin: 0; color: var(--krem); }
+  .langkah__teks p { margin: 0; }
+
+  /* Miniatur 331 px: kepala, garis, isi */
+  .mini {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(to bottom, #262630 0%, #202026 45%, #1b1b20 100%) padding-box,
+      linear-gradient(to bottom, rgb(247 244 238 / 0.35) 0%, rgb(247 244 238 / 0.14) 30%, rgb(247 244 238 / 0.03) 85%) border-box;
+    color: var(--krem);
+    overflow: hidden;
+  }
+  .mini__kepala { padding: 14px 18px 13px; border-bottom: 1px solid var(--garis); margin: 0; }
+  .mini__kepala p { margin: 0; }
+  .mini__kepala .t-mikro { color: var(--abu); margin-top: 2px; }
+  .mini__isi { padding: 4px 18px 14px; min-height: 308px; }
+  .mini__baris { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; border-bottom: 1px solid var(--garis); padding: 0; }
+  .mini__baris:last-child { border-bottom: 0; }
+  .mini__label { margin: 0; color: var(--abu); }
+  .mini__nilai { margin: 0; color: var(--krem); }
+  .mini__status { margin: 0; display: inline-flex; align-items: center; gap: 4px; color: var(--krem); white-space: nowrap; }
+
+  .mini__isi--obrolan { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+  .mini__tanya { display: flex; flex-direction: column; gap: 6px; }
+  .mini__tanya p { margin: 0; }
+  .mini__jawab {
+    align-self: flex-end;
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: var(--permukaan-sorot);
+    color: var(--krem);
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 500;
+  }
+  .mini__jawab--sorot { background: var(--krem); color: var(--tinta); }
+
+  .mini__isi--rapor { display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
+  .mini__baris--temuan { min-height: 50px; }
+  .mini__baris--temuan:last-child { border-bottom: 0; }
+  .mini__judul { margin: 0; color: var(--krem); }
+  .mini__judul--sempit { max-width: 150px; }
+  .mini__ulang {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; height: 46px; border-radius: 10px; background: var(--permukaan-sorot);
+  }
+  .mini__ulang .t-mikro { color: var(--abu); }
+
+  @media (max-width: 767.98px) {
+    .cara-kerja__daftar :global(.cara-kerja__kartu) { --kartu-tinggi: 0px; }
+    .cara-kerja__catatan { margin-top: 24px; }
+  }
+</style>

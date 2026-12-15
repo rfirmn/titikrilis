@@ -1,7 +1,92 @@
 ---
-// 02 Masalah
-// Milik: agen bagian ini. Id jangkar `masalah` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 02 Masalah. Angka samar 182/200, kalimat besar, 200 titik (182 koral, 18 kosong), keterangan dan sumber.
+// Keadaan akhir tanpa motion. Lapisan untuk motion: .masalah__titik > span (urut 1..200), .masalah__titik [data-kosong].
+// Id jangkar `masalah` tetap.
+const titik = Array.from({ length: 200 }, (_, i) => i >= 182);
 ---
 
-<section id="masalah" class="bagian">
+<section id="masalah" class="bagian masalah" aria-labelledby="masalah-judul">
+  <div class="masalah__kepala">
+    <p class="masalah__samar" aria-hidden="true"><span>182</span><span>/200</span></p>
+    <h2 id="masalah-judul" class="t-kalimat-besar masalah__kalimat">
+      <span class="masalah__baris">Dari 200 aplikasi buatan AI dalam satu studi,</span> <span class="masalah__baris">182 punya celah keamanan.</span>
+    </h2>
+  </div>
+
+  <div class="masalah__titik-wadah">
+    <div class="masalah__titik" role="img" aria-label="182 dari 200 titik berwarna koral, 18 titik kosong">
+      {titik.map((kosong) => <span data-kosong={kosong ? "" : undefined}></span>)}
+    </div>
+  </div>
+
+  <div class="masalah__bawah">
+    <p class="masalah__keterangan t-isi-besar">
+      AI membuat aplikasi lebih cepat jadi, tetapi belum tentu sudah diperiksa. Kami memeriksanya, baik sebelum rilis maupun saat aplikasi sudah dipakai.
+    </p>
+    <p class="masalah__sumber t-kecil">
+      <a href="https://arxiv.org/abs/2606.23130" target="_blank" rel="noopener">
+        <span class="hanya-desk">Sumber: Deng, Fan, dan Meng (2026), studi pracetak "Understanding the (In)Security of Vibe-Coded Applications", arXiv 2606.23130. Angka berlaku untuk 200 aplikasi yang diteliti.</span>
+        <span class="hanya-pons">Sumber: Deng, Fan, dan Meng (2026), studi pracetak, arXiv 2606.23130. Berlaku untuk 200 aplikasi yang diteliti.</span>
+      </a>
+    </p>
+  </div>
 </section>
+
+<style>
+  .masalah { overflow: clip; }
+  .hanya-pons { display: none; }
+
+  .masalah__kepala { position: relative; container-type: inline-size; width: 100%; }
+  .masalah__samar {
+    position: absolute;
+    left: -8.333cqw; /* -100 / 1200 */
+    top: -0.667cqw;
+    width: 117.6cqw;
+    margin: 0;
+    font-size: 31cqw; /* 372 / 1200 */
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(to bottom, rgb(247 244 238 / 0.22) 12%, rgb(247 244 238 / 0) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+    pointer-events: none;
+  }
+  .masalah__kalimat { position: relative; margin: 16.333cqw 0 0; text-align: center; color: var(--krem); text-wrap: balance; }
+  .masalah__baris { display: block; }
+
+  /* 200 titik: 40 x 5 (desktop), 20 x 10 (ponsel). Jarak baris = jarak kolom. */
+  .masalah__titik-wadah { container-type: inline-size; width: 100%; }
+  .masalah__titik {
+    --kol: 40;
+    --dia: 8px;
+    display: grid;
+    grid-template-columns: repeat(var(--kol), var(--dia));
+    justify-content: space-between;
+    row-gap: calc((100cqw - var(--dia)) / (var(--kol) - 1) - var(--dia));
+  }
+  .masalah__titik span { width: var(--dia); height: var(--dia); border-radius: 50%; background: var(--koral); }
+  .masalah__titik span[data-kosong] { background: var(--latar); box-shadow: inset 0 0 0 1.5px var(--titik-terang); }
+
+  .masalah__bawah { display: flex; justify-content: space-between; align-items: baseline; gap: 48px; }
+  .masalah__keterangan { max-width: 560px; margin: 0; color: var(--krem); }
+  .masalah__sumber { max-width: 460px; margin: 0; color: var(--abu); }
+  .masalah__sumber a { color: inherit; text-decoration: underline; text-decoration-color: var(--titik); text-underline-offset: 3px; border-radius: 4px; }
+  .masalah__sumber a:hover { color: var(--krem); text-decoration-color: currentColor; }
+
+  @media (max-width: 767.98px) {
+    .hanya-desk { display: none; }
+    .hanya-pons { display: inline; }
+    .masalah__samar { left: -1.429cqw; top: 2.286cqw; width: 110cqw; font-size: 42.857cqw; line-height: 0.84; white-space: normal; }
+    .masalah__samar span { display: block; }
+    .masalah__kalimat { margin-top: 42.286cqw; text-align: left; text-wrap: wrap; }
+    .masalah__baris { display: inline; }
+    .masalah__titik { --kol: 20; --dia: 6px; }
+    .masalah__titik span[data-kosong] { box-shadow: inset 0 0 0 1.25px var(--titik-terang); }
+    .masalah__bawah { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .masalah__keterangan { font-size: 16px; line-height: 25px; }
+  }
+</style>

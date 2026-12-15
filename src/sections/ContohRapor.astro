@@ -1,7 +1,379 @@
 ---
-// 07 Contoh rapor. Latar krem, sudut 32.
-// Milik: agen bagian ini. Id jangkar `contoh-rapor` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 07 Contoh rapor (latar krem)
+import KepalaBagian from "../components/KepalaBagian.astro";
+import LabelStatus from "../components/LabelStatus.astro";
+import Cek from "../components/periksa/Cek.astro";
+
+// "jalur" tampil dalam font kode, "baris" dalam font teks (sesuai desain).
+const temuan = [
+  { id: "T-01", sev: "Kritis", status: "terbukti" as const, judul: "Data user dapat dibaca tanpa login", ket: "Tabel <code>users</code> tidak memakai RLS. Indikasi terkait UU PDP Pasal 39.", jalur: "supabase/migrations/20260914093000_users.sql", jalurPonsel: "20260914093000_users.sql", baris: ", baris 1" },
+  { id: "T-02", sev: "Tinggi", status: "terbukti" as const, judul: "Staf dapat menyetujui pengembalian dana tanpa manajer", jalur: "app/api/pengembalian/[id]/setujui/route.ts", jalurPonsel: "setujui/route.ts", baris: ", baris 15-18", terpilih: true },
+  { id: "T-03", sev: "Sedang", status: "terbukti" as const, judul: "Satu paket punya kerentanan yang sudah tercatat", ket: "<code>contoh-olah-gambar</code> versi 1.4.2, nama paket rekaan.", jalur: "package.json", jalurPonsel: "package.json", baris: ", baris 21" },
+  { id: "T-04", sev: "Sedang", status: "perlu-diverifikasi" as const, judul: "Struk mungkin dapat dibuka user lain", ket: "Muncul sekali, lalu tidak terulang pada dua percobaan berikutnya.", jalur: "app/struk/[id]/page.tsx", jalurPonsel: "app/struk/[id]/page.tsx", baris: ", baris 9-16" },
+];
+const sudah = [
+  ["Hak akses data", "1 temuan", "titik"],
+  ["Aturan bisnis", "1 temuan", "titik"],
+  ["Dependensi", "1 temuan", "titik"],
+  ["Login dan kontrol akses", "1 perlu diverifikasi", "cincin"],
+  ["Rahasia digital", "Tidak ada temuan tercatat", "centang"],
+  ["Validasi masukan", "Tidak ada temuan tercatat", "centang"],
+  ["Indikasi UU PDP", "Terkait T-01", "titik"],
+];
+const belum = [
+  ["Uji serangan", "Bagian dari Audit Mendalam"],
+  ["Aplikasi seluler", "Di luar cakupan"],
+  ["Pengujian jaringan", "Di luar cakupan"],
+];
+const langkah = [
+  "Masuk memakai akun staf uji.",
+  "Pilih pengembalian dana uji nomor 1042 senilai Rp750.000 yang belum disetujui.",
+  "Kirim <code>POST /api/pengembalian/1042/setujui</code>.",
+  "Periksa statusnya. Pengembalian sudah disetujui, padahal tidak ada persetujuan manajer.",
+];
+const daun = "M110.031 0.031C110.031 60.782 60.782 110.031 0.031 110.031C-0.672 80.647 10.692 52.258 31.475 31.475C52.258 10.692 80.647 -0.672 110.031 0.031Z";
 ---
 
-<section id="contoh-rapor" class="bagian bagian--krem latar-krem">
+<section id="contoh-rapor" class="bagian bagian--krem" aria-labelledby="contoh-rapor-judul">
+  <KepalaBagian rata="sebaris" latar="krem" label="Contoh ilustrasi" idJudul="contoh-rapor-judul">
+    Kami jelaskan temuannya, <br class="br-desktop" />lengkap dengan buktinya
+    <Fragment slot="isi">Anda membaca dampaknya bagi usaha, pengembang mendapat lokasi kode dan saran perbaikannya. Contoh ini memakai Toko Rasa, aplikasi rekaan, dengan jawaban “harus disetujui manajer” pada simulasi di atas.</Fragment>
+  </KepalaBagian>
+
+  <article class="rapor" aria-label="Contoh rapor Toko Rasa">
+    <!-- Kertas rapor: takik label kiri atas dan potongan lengkung kanan bawah mengikuti desain. -->
+    <div class="papan" aria-hidden="true">
+      <svg class="papan__takik papan__takik--d" width="200" height="68" viewBox="0 0 200 68" fill="none">
+        <path d="M0.5 68.5C0.5 53.036 13.036 40.5 28.5 40.5L130.5 40.5C141.546 40.5 150.5 31.546 150.5 20.5C150.5 9.454 159.454 0.5 170.5 0.5L200 0.5L200 68.5Z" fill="#fffefb"></path>
+        <path d="M0.5 68.5C0.5 53.036 13.036 40.5 28.5 40.5L130.5 40.5C141.546 40.5 150.5 31.546 150.5 20.5C150.5 9.454 159.454 0.5 170.5 0.5L200 0.5" stroke="#d9d3c6"></path>
+      </svg>
+      <svg class="papan__takik papan__takik--m" width="200" height="68" viewBox="0 0 200 68" fill="none">
+        <path d="M0.5 68.5C0.5 53.036 13.036 40.5 28.5 40.5L114.5 40.5C125.546 40.5 134.5 31.546 134.5 20.5C134.5 9.454 143.454 0.5 154.5 0.5L200 0.5L200 68.5Z" fill="#fffefb"></path>
+        <path d="M0.5 68.5C0.5 53.036 13.036 40.5 28.5 40.5L114.5 40.5C125.546 40.5 134.5 31.546 134.5 20.5C134.5 9.454 143.454 0.5 154.5 0.5L200 0.5" stroke="#d9d3c6"></path>
+      </svg>
+      <div class="papan__atas"></div>
+      <div class="papan__badan"></div>
+      <svg class="papan__busur" viewBox="0 0 120 120" fill="none"><path d="M0.5 120C0.5 53.726 54.226 0.5 120 0.5" stroke="#d9d3c6"></path></svg>
+      <svg class="papan__daun" viewBox="0 0 110 110" fill="none"><path d={daun} fill="#ff4b33"></path></svg>
+    </div>
+
+    <p class="rapor__penanda t-tombol">Contoh ilustrasi</p>
+
+    <header class="rapor__kepala">
+      <div class="rapor__identitas">
+        <h3 class="rapor__judul">Rapor Toko Rasa</h3>
+        <p class="rapor__alamat"><code>tokorasa.example</code></p>
+      </div>
+      <dl class="meta">
+        <div><dt>Versi kode</dt><dd class="meta__kode"><code>a41f9c2</code></dd></div>
+        <div><dt>Paket</dt><dd>Audit Medium</dd></div>
+        <div><dt>Tanggal</dt><dd>15 Desember 2026</dd></div>
+      </dl>
+    </header>
+
+    <div class="ringkas">
+      <div class="ringkas__judul">
+        <p class="titik-baris" aria-hidden="true"><i></i><i></i><i></i><svg class="cincin" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.1" stroke="#17171b" stroke-width="1.8" stroke-dasharray="4.5 4.5"></circle></svg></p>
+        <h4>4 temuan</h4>
+      </div>
+      <dl class="angka">
+        <div><dt>Terbukti</dt><dd>3</dd></div>
+        <div><dt>Perlu diverifikasi</dt><dd>1</dd></div>
+        <div class="desk nol"><dt>Dugaan</dt><dd>0</dd></div>
+        <div class="desk nol"><dt>Diperbaiki</dt><dd>0</dd></div>
+        <div class="desk nol"><dt>Disanggah</dt><dd>0</dd></div>
+        <div class="lain"><dt>Status lain: 0</dt></div>
+      </dl>
+    </div>
+
+    <div class="badan">
+      <nav class="daftar" aria-label="Daftar temuan">
+        <h4 class="daftar__judul">Daftar temuan</h4>
+        <ol class="daftar__list">
+          {temuan.map((t) => (
+            <li class:list={["item", { "item--pilih": t.terpilih }]} aria-current={t.terpilih ? "true" : undefined}>
+              <p class="item__kepala">
+                <span class="item__id">{t.id}</span>
+                <span class="sev">{t.sev}</span>
+                <LabelStatus status={t.status} latar="krem" />
+              </p>
+              <p class="item__judul">{t.judul}</p>
+              {t.ket && <p class="item__ket" set:html={t.ket} />}
+              <p class="item__lokasi"><code class="desk">{t.jalur}</code><code class="mob">{t.jalurPonsel}</code><span>{t.baris}</span></p>
+              {t.terpilih && (
+                <>
+                  <svg class="bahu bahu--atas" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M20 0L20 20L0 20C11.046 20 20 11.046 20 0Z" fill="#fffefb"></path></svg>
+                  <svg class="bahu bahu--bawah" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M0 0L20 0L20 20C20 8.954 11.046 0 0 0Z" fill="#fffefb"></path></svg>
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="detail">
+        <div class="detail__atas">
+          <p class="detail__id">
+            <span class="detail__kode">T-02</span>
+            <span class="sev">Tinggi</span>
+            <LabelStatus status="terbukti" latar="krem" />
+          </p>
+          <span class="tombol-hiasan t-tombol desk-saja" aria-hidden="true">Ajukan sanggahan</span>
+        </div>
+        <h4 class="detail__judul">Staf dapat menyetujui pengembalian dana tanpa manajer</h4>
+
+        <div class="aturan-bungkus">
+          <div class="aturan">
+            <p class="aturan__label">Aturan yang dikonfirmasi pemilik</p>
+            <p class="aturan__isi">Setiap pengembalian dana harus disetujui manajer.</p>
+            <p class="aturan__jawab">Dijawab Pemilik Toko Rasa, 15 Desember 2026, pukul 10.24. Aturan versi 1.</p>
+          </div>
+        </div>
+
+        <dl class="baris">
+          <div class="baris__b"><dt>Bukti</dt><dd class="isi">Akun staf tanpa peran manajer berhasil mengubah status menjadi "disetujui". Hasilnya sama pada tiga percobaan.</dd></div>
+          <div class="baris__b"><dt>Lokasi kode</dt><dd><code class="chip"><span class="desk">app/api/pengembalian/[id]/setujui/route.ts</span><span class="mob">setujui/route.ts</span><span class="chip__baris">, baris 15-18</span></code></dd></div>
+          <div class="baris__b"><dt>Langkah pengulangan</dt>
+            <dd>
+              <ol class="langkah">
+                {langkah.map((l, i) => <li><span class="langkah__no" aria-hidden="true">{i + 1}</span><span class="isi" set:html={l} /></li>)}
+              </ol>
+            </dd>
+          </div>
+          <div class="baris__b"><dt>Dampak usaha</dt><dd class="isi isi--tebal">Dana toko dapat keluar tanpa sepengetahuan manajer, berapa pun nilainya.</dd></div>
+          <div class="baris__b"><dt>Saran perbaikan</dt><dd class="isi">Periksa peran manajer di server sebelum status berubah. Batasi juga izin UPDATE pada tabel <code>pengembalian_dana</code> untuk manajer.</dd></div>
+        </dl>
+        <span class="tombol-hiasan tombol-hiasan--penuh t-tombol mob-saja" aria-hidden="true">Ajukan sanggahan</span>
+      </div>
+    </div>
+
+    <div class="area">
+      <section class="area__kol area__kol--sudah" aria-labelledby="sudah-judul">
+        <h4 class="area__judul" id="sudah-judul">Sudah diperiksa</h4>
+        <ul class="area__list">
+          {sudah.map(([a, h, j]) => (
+            <li class="area__b">
+              <span>{a}</span>
+              <span class:list={["area__hasil", { "area__hasil--redup": j === "centang" }]}>
+                {j === "titik" && <i class="titik" aria-hidden="true"></i>}
+                {j === "cincin" && <svg class="cincin-kecil" viewBox="0 0 9 9" fill="none" aria-hidden="true"><circle cx="4.5" cy="4.5" r="3.9" stroke="#17171b" stroke-width="1.2" stroke-dasharray="2.25 2.25"></circle></svg>}
+                {j === "centang" && <Cek />}
+                {h}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="area__kol area__kol--belum" aria-labelledby="belum-judul">
+        <h4 class="area__judul" id="belum-judul">Belum diperiksa</h4>
+        <ul class="area__list">
+          {belum.map(([a, h]) => (
+            <li class="area__b"><span>{a}</span><span class="area__hasil area__hasil--redup">{h}</span></li>
+          ))}
+        </ul>
+        <p class="batas">Rapor ini berlaku untuk versi <code>a41f9c2</code> dan tidak menyatakan aplikasi bebas celah.</p>
+      </section>
+    </div>
+  </article>
 </section>
+
+<style>
+  .br-desktop { display: none; }
+  @media (min-width: 768px) { .br-desktop { display: inline; } }
+  code { font-family: var(--font-kode); line-height: 0; }
+  .rapor :global(code) { font-family: var(--font-kode); line-height: 0; letter-spacing: 0; }
+  .rapor :global(.chip) { line-height: 21px; }
+  .item__ket :global(code) { font-size: 13px; }
+  .mob { display: none; }
+
+  /* Kepala bagian: pengantar sejajar dengan label + judul (kepala 164 px di desain). */
+  #contoh-rapor :global(.kepala-bagian__judul) { text-wrap: wrap; }
+  @media (min-width: 768px) {
+    #contoh-rapor :global(.kepala-bagian--sebaris) { grid-template-rows: auto auto; }
+    #contoh-rapor :global(.kepala-bagian--sebaris > .label-bagian) { grid-row: 1; }
+    #contoh-rapor :global(.kepala-bagian--sebaris .kepala-bagian__judul) { grid-row: 2; grid-column: 1; }
+    #contoh-rapor :global(.kepala-bagian--sebaris .kepala-bagian__isi) { grid-row: 1 / 3; grid-column: 2; align-self: end; }
+  }
+
+  /* ---------- Kertas rapor ---------- */
+  .rapor {
+    --potong: 120px; --sisip: 10px; --notch: 150px;
+    position: relative;
+    color: var(--tinta);
+    filter: drop-shadow(0 24px 28px rgb(23 23 27 / 0.051));
+  }
+  .papan { position: absolute; inset: 0; pointer-events: none; }
+  .papan__takik { position: absolute; top: 0; left: 0; overflow: visible; }
+  .papan__takik--m { display: none; }
+  .papan__atas { position: absolute; top: 0; left: 200px; right: 0; height: 68px; background: #fffefb; border: 1px solid var(--garis-terang); border-bottom: 0; border-left: 0; border-radius: 0 28px 0 0; }
+  .papan__badan {
+    position: absolute; top: 68px; left: 0; right: 0; bottom: 0; background: #fffefb;
+    border: 1px solid var(--garis-terang); border-top: 0; border-radius: 0 0 0 28px;
+    -webkit-mask-image: radial-gradient(circle var(--potong) at 100% 100%, transparent calc(var(--potong) - 0.5px), #000 var(--potong));
+    mask-image: radial-gradient(circle var(--potong) at 100% 100%, transparent calc(var(--potong) - 0.5px), #000 var(--potong));
+  }
+  .papan__busur { position: absolute; right: 0; bottom: 0; width: var(--potong); height: var(--potong); overflow: visible; }
+  .papan__daun { position: absolute; right: 0; bottom: 0; width: calc(var(--potong) - var(--sisip)); height: calc(var(--potong) - var(--sisip)); }
+
+  .rapor > :not(.papan) { position: relative; }
+  .rapor__penanda { position: absolute !important; top: 8px; left: 0; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: -0.01em; }
+
+  /* Kepala rapor */
+  .rapor__kepala { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 84px 44px 40px; }
+  .rapor__identitas { display: flex; flex-direction: column; gap: 8px; }
+  .rapor__judul { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; }
+  .rapor__alamat { margin: 0; font-size: 15px; line-height: 21px; color: var(--abu-di-krem); }
+  .meta { display: flex; gap: 44px; margin: 0; padding-bottom: 2px; }
+  .meta > div { display: flex; flex-direction: column; gap: 4px; }
+  .meta dt { margin: 0; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu-di-krem); }
+  .meta dd { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+  .meta dd.meta__kode { font-size: 13px; font-weight: 400; }
+
+  /* Ringkasan */
+  .ringkas { display: flex; padding: 22px 44px; border-top: 1px solid var(--garis-terang); }
+  .ringkas__judul { display: flex; flex-direction: column; justify-content: space-between; flex: none; width: 432px; }
+  .ringkas__judul h4 { margin: 0; font-size: 24px; line-height: 31px; font-weight: 600; letter-spacing: -0.025em; }
+  .titik-baris { display: flex; gap: 8px; margin: 20px 0 0; }
+  .titik-baris i { width: 18px; height: 18px; border-radius: 50%; background: var(--koral); }
+  .titik-baris .cincin { width: 18px; height: 18px; }
+  .angka { display: flex; margin: 0; flex: 1; }
+  .angka > div { display: flex; flex-direction: column-reverse; gap: 2px; flex: 0 0 136px; }
+  .angka dd { margin: 0; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.04em; }
+  .angka dt { margin: 0; font-size: 14px; line-height: 21px; }
+  .angka > .lain { display: none; }
+  .angka > .nol { color: var(--abu-di-krem); }
+
+  /* Isi rapor */
+  .badan { display: grid; grid-template-columns: 432px minmax(0, 1fr); }
+  .daftar { background: var(--krem); border-block: 1px solid var(--garis-terang); padding: 0 0 16px 20px; }
+  .daftar__judul { margin: 0; padding: 26px 24px 12px; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--abu-di-krem); }
+  .daftar__list { list-style: none; margin: 0; padding: 0; }
+  .item { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 40px 10px 40px 24px; }
+  .item p { margin: 0; }
+  .item__kepala { display: flex; align-items: center; gap: 10px; }
+  .item__id { font-family: var(--font-kode); font-size: 12px; line-height: 19px; color: var(--abu-di-krem); }
+  .item__judul { font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .item__ket { font-size: 14px; line-height: 21px; color: var(--abu-di-krem); text-wrap: balance; }
+  .item__lokasi { font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu-di-krem); overflow-wrap: anywhere; }
+  .item__lokasi code { font-size: 12px; font-weight: 400; }
+  .item--pilih { background: #fffefb; border-radius: 20px 0 0 20px; }
+  .item--pilih .item__id { color: var(--tinta); }
+  .item--pilih::before { content: ""; position: absolute; left: 0; top: 24px; width: 4px; height: 40px; border-radius: 2px; background: var(--koral); }
+  .bahu { position: absolute; right: 0; }
+  .bahu--atas { top: -20px; }
+  .bahu--bawah { top: 100%; }
+  .sev { display: inline-flex; align-items: center; height: 27px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--garis-terang); border-radius: 13px; font-size: 12px; line-height: 17px; font-weight: 600; }
+
+  .detail { display: flex; flex-direction: column; gap: 20px; padding: 32px 44px 20px; border-block: 1px solid var(--garis-terang); min-width: 0; }
+  .detail__atas { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .detail__id { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .detail__kode { font-family: var(--font-kode); font-size: 13px; line-height: 21px; }
+  .detail__judul { margin: 0; font-size: 32px; line-height: 37px; font-weight: 600; letter-spacing: -0.04em; }
+  .tombol-hiasan { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: var(--radius-pil); background: var(--krem-redup); color: var(--tinta); }
+  .tombol-hiasan.mob-saja { display: none; }
+  .tombol-hiasan--penuh { width: 100%; box-sizing: border-box; }
+  .aturan-bungkus { padding-bottom: 24px; margin-bottom: -20px; }
+  .aturan { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px; border-radius: 16px; background: var(--krem); }
+  .aturan p { margin: 0; }
+  .aturan__label { font-size: 12px; line-height: 17px; font-weight: 600; color: var(--abu-di-krem); }
+  .aturan__isi { font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; }
+  .aturan__jawab { font-size: 14px; line-height: 21px; color: var(--abu-di-krem); }
+  .baris { display: flex; flex-direction: column; margin: 0; }
+  .baris__b { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--garis-terang); align-items: start; }
+  .baris__b dt { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .baris__b dd { margin: 0; min-width: 0; }
+  .isi { font-size: 16px; line-height: 25px; letter-spacing: -0.01em; }
+  .isi--tebal { font-weight: 600; text-wrap: balance; }
+  .isi :global(code) { font-size: 14px; }
+  @media (min-width: 1101px) { .baris__b:last-child dd.isi { max-width: 490px; } }
+  .chip { display: inline-block; padding: 10px 16px; border-radius: 10px; background: var(--tinta); color: var(--krem); font-size: 13px; line-height: 21px; overflow-wrap: anywhere; }
+  .chip__baris { color: var(--abu); }
+  .langkah { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .langkah li { display: flex; gap: 14px; align-items: flex-start; }
+  .langkah li:nth-child(2) .isi { text-wrap: balance; }
+  .langkah__no { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--tinta); color: var(--krem); font-size: 12px; line-height: 17px; font-weight: 600; }
+
+  /* Area pemeriksaan */
+  .area { display: flex; gap: 64px; padding: 36px 44px 40px; }
+  .area__kol--sudah { flex: 0 0 584px; }
+  .area__kol--belum { flex: 1 1 0; min-width: 0; }
+  .area__judul { margin: 0; padding-bottom: 8px; font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }
+  .area__list { list-style: none; margin: 0; padding: 0; }
+  .area__b { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--garis-terang); font-size: 14px; line-height: 21px; }
+  .area__list .area__b:last-child { border-bottom: 0; }
+  .area__kol--belum .area__list .area__b:nth-child(3) { border-bottom: 0; }
+  .area__hasil { display: inline-flex; align-items: center; gap: 8px; text-align: right; }
+  .area__hasil--redup { color: var(--abu-di-krem); }
+  .titik { width: 8px; height: 8px; border-radius: 50%; background: var(--koral); }
+  .cincin-kecil { flex: none; width: 9px; height: 9px; }
+  .batas { margin: 0; padding-top: 36px; width: 340px; max-width: 100%; font-size: 14px; line-height: 21px; color: var(--abu-di-krem); }
+  .batas code { font-size: 13px; }
+
+  @media (max-width: 1100px) and (min-width: 768px) {
+    .badan { grid-template-columns: 320px minmax(0, 1fr); }
+    .ringkas__judul { width: 200px; }
+    .angka > div { flex-basis: 110px; }
+    .detail { padding-inline: 28px; }
+    .baris__b { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; }
+    .rapor__kepala, .ringkas, .area { padding-inline: 28px; }
+    .area { gap: 32px; }
+    .area__kol--sudah { flex-basis: 50%; }
+  }
+
+  @media (max-width: 767.98px) {
+    #contoh-rapor :global(.kepala-bagian) { gap: 20px; }
+    .desk, .desk-saja { display: none !important; }
+    .mob { display: inline; }
+    .tombol-hiasan.mob-saja { display: inline-flex; }
+    .rapor { --potong: 76px; --sisip: 8px; filter: drop-shadow(0 16px 16px rgb(23 23 27 / 0.051)); }
+    .papan__takik--d { display: none; }
+    .papan__takik--m { display: block; }
+    .papan__atas { border-radius: 0 28px 0 0; }
+
+    .rapor__kepala { flex-direction: column; align-items: stretch; gap: 16px; padding: 68px 20px 14px; }
+    .rapor__identitas { gap: 4px; }
+    .rapor__judul { font-size: 34px; line-height: 40px; letter-spacing: -0.03em; white-space: normal; }
+    .rapor__alamat { font-size: 13px; }
+    .meta { flex-direction: column; gap: 0; padding: 0; }
+    .meta > div { flex-direction: row; justify-content: space-between; align-items: center; gap: 0; padding: 8px 0; }
+    .meta > div:not(:last-child) { border-bottom: 1px solid var(--garis-terang); }
+    .meta dt { font-size: 14px; line-height: 21px; font-weight: 400; }
+
+    .ringkas { flex-direction: column; gap: 14px; padding: 22px 20px; border-bottom: 1px solid var(--garis-terang); }
+    .ringkas__judul { width: auto; flex-direction: row-reverse; align-items: center; }
+    .titik-baris { gap: 7px; margin: 0; }
+    .titik-baris i { width: 14px; height: 14px; }
+    .titik-baris .cincin { width: 14px; height: 14px; }
+    .angka { flex-wrap: wrap; gap: 14px 16px; }
+    .angka > div:not(.lain) { flex: 1 1 0; }
+    .angka > .lain { display: block; flex: 0 0 100%; }
+    .angka > .lain dt { color: var(--abu-di-krem); }
+
+    .badan { grid-template-columns: minmax(0, 1fr); }
+    .daftar { border-block: 0; padding: 0 20px 4px; }
+    .daftar__judul { padding: 22px 0 2px; }
+    .item { padding: 20px 0; border-bottom: 1px solid var(--garis-terang); }
+    .item:last-child { border-bottom: 0; }
+    .item--pilih { background: none; border-radius: 0; }
+    .item--pilih::before, .bahu { display: none; }
+    .item--pilih .item__id { color: var(--tinta); }
+
+    .detail { gap: 18px; padding: 26px 20px; }
+    .detail__atas { justify-content: flex-start; }
+    .detail__judul { font-size: 22px; line-height: 29px; letter-spacing: -0.02em; margin-top: -6px; text-wrap: balance; }
+    .aturan-bungkus { padding: 0; margin: 0; }
+    .aturan { padding: 18px; }
+    .baris { margin: 0; }
+    .baris__b { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; }
+    .baris__b dd .chip { padding-block: 10px; }
+    .baris__b:last-child dd.isi { text-wrap: balance; }
+
+    .area { flex-direction: column; gap: 26px; padding: 26px 20px 30px; }
+    .area__kol--sudah { flex: none; }
+    .area__judul { padding-bottom: 6px; }
+    .area__hasil { font-size: 12px; line-height: 17px; }
+    .area__hasil :global(.cek) { width: 12px; height: 9px; }
+    .area__hasil--redup { color: var(--abu-di-krem); }
+    .batas { padding-top: 26px; width: 232px; }
+  }
+</style>

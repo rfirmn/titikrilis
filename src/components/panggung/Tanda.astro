@@ -1,0 +1,22 @@
+---
+// Tanda hasil ulangan 16 px: wadah kosong, lalu centang koral (terulang) atau garis putus (tidak terulang).
+interface Props { hasil: "terulang" | "tidak"; pada: string; wadah?: string; class?: string; style?: string }
+const { hasil, pada, wadah, class: kelas, style } = Astro.props;
+---
+
+<svg class:list={["pg-tanda", kelas]} style={style} data-hasil={hasil} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+  {wadah && <circle class="pg-tanda__wadah" data-pada={wadah} cx="8" cy="8" r="7.25" />}
+  <g class="pg-tanda__hasil" data-pada={pada}>
+    {hasil === "terulang" ? (
+      <Fragment>
+        <circle class="pg-tanda__bulat" cx="8" cy="8" r="8" />
+        <path class="pg-tanda__centang" d="M4.48 8.32L7.04 10.88L11.68 5.6" />
+      </Fragment>
+    ) : (
+      <Fragment>
+        <circle class="pg-tanda__putus" cx="8" cy="8" r="7.25" />
+        <path class="pg-tanda__strip" d="M5.12 8H10.88" />
+      </Fragment>
+    )}
+  </g>
+</svg>

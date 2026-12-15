@@ -1,7 +1,83 @@
 ---
-// 13 Footer. Padding 64/120 (ponsel 48/20). Dipakai juga oleh halaman ketentuan lewat Dasar.astro.
-// Milik: agen bagian ini. Id jangkar `footer` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 13 Footer. Nilai dari frame 437 (desktop) dan 451 (ponsel).
+import Logo from "../components/Logo.astro";
+import TakikTepi from "../components/TakikTepi.astro";
+const grup = [
+  ["Layanan", [["Cara kerja", "/#cara-kerja"], ["Yang diperiksa", "/#yang-diperiksa"], ["Contoh rapor", "/#contoh-rapor"], ["Harga", "/#harga"]]],
+  ["Pelajari", [["Asesmen pemilik", "/#asesmen"], ["Untuk siapa", "/#untuk-siapa"], ["Perbandingan", "/#perbandingan"], ["Tanya jawab", "/#tanya-jawab"]]],
+  ["Ketentuan", [["Kebijakan privasi", "/kebijakan-privasi/"], ["Ketentuan layanan", "/ketentuan-layanan/"]]],
+] as const;
 ---
 
-<footer id="footer" class="bagian bagian--bebas">
+<footer id="footer" class="bagian bagian--bebas footer">
+  <div class="bingkai">
+    <div class="takik"><TakikTepi arah="atas"><Logo jenis="lengkap" latar="gelap" tinggi={28} /></TakikTepi></div>
+    <div class="atas">
+      <p class="deskripsi">Kami mengaudit keamanan dan aturan usaha aplikasi web, lalu menyusun temuannya dalam rapor berisi bukti.</p>
+      <nav class="grup" aria-label="Footer">
+        {grup.map(([j, t], i) => (
+          <div class:list={["kelompok", `kelompok--${i + 1}`]}>
+            <h2 class="t-isi-tebal w-krem">{j}</h2>
+            <ul>{t.map(([n, h]) => <li><a href={h} class="t-isi w-abu">{n}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="bawah t-kecil w-abu">
+      <p class="batas">Rapor TitikRilis tidak menyatakan aplikasi bebas celah dan tidak menggantikan pendapat ahli hukum.</p>
+      <p>© 2026 TitikRilis</p>
+    </div>
+  </div>
 </footer>
+
+<style>
+  .footer { padding: 0 24px 24px; }
+  .bingkai {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding: 112px 96px 36px;
+    border-radius: var(--radius-bingkai);
+    background: radial-gradient(ellipse 38% 85% at 50% -5%, rgb(247 244 238 / 0.141) 0%, rgb(247 244 238 / 0.051) 50%, rgb(247 244 238 / 0) 100%), #17171b;
+  }
+  .takik { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+  .takik :global(.takik-tepi) { width: 264px; }
+  .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+  .deskripsi { margin: 0; max-width: 440px; font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; color: var(--krem); }
+  .grup { display: flex; gap: 80px; flex: none; }
+  .kelompok { display: flex; flex-direction: column; gap: 4px; min-width: 130px; }
+  .kelompok--3 { min-width: 140px; }
+  .kelompok h2 { margin: 0; }
+  .kelompok ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .kelompok a { display: flex; align-items: center; height: 36px; }
+  .kelompok a:hover { color: var(--krem); }
+  .bawah { display: flex; justify-content: space-between; gap: 24px; padding-top: 28px; box-shadow: inset 0 1px 0 var(--garis); }
+  .bawah p { margin: 0; }
+
+  @media (max-width: 1099.98px) {
+    .bingkai { padding-inline: 48px; }
+    .atas { flex-direction: column; gap: 40px; }
+  }
+  @media (max-width: 767.98px) {
+    .footer { padding: 0 12px 12px; }
+    .bingkai {
+      gap: 36px;
+      padding: 88px 20px 28px;
+      background: radial-gradient(ellipse 80% 48% at 50% -3%, rgb(247 244 238 / 0.141) 0%, rgb(247 244 238 / 0.051) 50%, rgb(247 244 238 / 0) 100%), #17171b;
+    }
+    .takik :global(.takik-tepi) { width: 228px; }
+    .atas { gap: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+    .deskripsi { grid-column: 1 / -1; max-width: none; font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; }
+    .grup { display: contents; }
+    .kelompok { min-width: 0; gap: 0; }
+    .kelompok--1, .kelompok--2 { grid-row: 2; }
+    .kelompok--3 { grid-column: 1 / -1; grid-row: 3; }
+    .kelompok ul { gap: 0; }
+    .kelompok--3 ul { flex-direction: row; gap: 16px; }
+    .kelompok--3 li { flex: 1 1 0; }
+    .kelompok a { height: 44px; }
+    .bawah { flex-direction: column; gap: 16px; padding-top: 24px; }
+    .batas { text-wrap: pretty; }
+  }
+</style>

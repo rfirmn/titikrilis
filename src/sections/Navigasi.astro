@@ -1,7 +1,148 @@
 ---
 // Navigasi tetap di atas (desktop 72 px, ponsel 60 px). Dipakai juga oleh halaman ketentuan lewat Dasar.astro; tautan jangkar memakai /#id agar kembali ke landing.
-// Milik: agen bagian ini. Id jangkar `navigasi` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// Keadaan akhir tanpa transisi: tertutup = badan takik berisi logo + tombol; terbuka = tautan dan CTA tampil. Perilaku di src/scripts/navigasi.ts.
+// Tanpa JavaScript: menu langsung terbuka dan semua tautan terjangkau.
+import Logo from "../components/Logo.astro";
+import Ikon from "../components/Ikon.astro";
+import Tombol from "../components/Tombol.astro";
+import TakikTepi from "../components/TakikTepi.astro";
+
+const tautan = [
+  { teks: "Cara kerja", href: "/#cara-kerja" },
+  { teks: "Yang diperiksa", href: "/#yang-diperiksa" },
+  { teks: "Contoh rapor", href: "/#contoh-rapor" },
+  { teks: "Harga", href: "/#harga" },
+  { teks: "Tanya jawab", href: "/#tanya-jawab" },
+];
 ---
 
-<header id="navigasi">
+<header id="navigasi" class="navigasi" data-navigasi>
+  <TakikTepi class="navigasi__tepi">
+    <a class="navigasi__logo" href="/"><Logo jenis="lengkap" latar="gelap" tinggi={28} /></a>
+    <button
+      class="navigasi__tombol"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-utama"
+      data-teks-buka="Menu"
+      data-teks-tutup="Tutup"
+    >
+      <Ikon nama="Menu" ukuran={20} class="navigasi__ikon-buka" />
+      <Ikon nama="Silang" ukuran={20} class="navigasi__ikon-tutup" />
+      <span class="navigasi__tombol-teks t-mikro" data-label-tombol>Menu</span>
+    </button>
+    <nav class="navigasi__menu" id="menu-utama" aria-label="Utama">
+      <ul class="navigasi__daftar">
+        {tautan.map((t) => <li><a class="navigasi__tautan" href={t.href}>{t.teks}</a></li>)}
+      </ul>
+      <Tombol cta class="navigasi__cta">Coba Audit Surface gratis</Tombol>
+    </nav>
+  </TakikTepi>
 </header>
+
+<style>
+  .navigasi {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--nav-tinggi);
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-top: 24px;
+    pointer-events: none;
+  }
+  .navigasi :global(.navigasi__tepi) {
+    pointer-events: auto;
+    --takik: var(--latar);
+  }
+  .navigasi :global(.navigasi__tepi .takik-tepi__badan) {
+    min-width: 220px;
+    padding: 0 16px;
+    justify-content: center;
+    gap: 24px;
+  }
+  .navigasi__logo { display: inline-flex; flex: none; border-radius: 6px; }
+  .navigasi__tombol {
+    order: 3;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: var(--krem);
+    cursor: pointer;
+  }
+  .navigasi__tombol:hover { background: var(--permukaan); }
+  .navigasi__tombol-teks {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .navigasi :global(.navigasi__ikon-tutup) { display: none; }
+  .navigasi[data-terbuka] :global(.navigasi__ikon-buka) { display: none; }
+  .navigasi[data-terbuka] :global(.navigasi__ikon-tutup) { display: block; }
+
+  .navigasi__menu { order: 2; display: flex; align-items: center; gap: 24px; }
+  .navigasi__daftar { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .navigasi__tautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 2px;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 500;
+    color: var(--krem);
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .navigasi__tautan:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .navigasi :global(.navigasi__cta) { height: 40px; }
+
+  /* Tertutup (dengan JavaScript): hanya logo dan tombol. Menu tidak tampil, jadi tidak bisa difokus. */
+  :global(html.js) .navigasi:not([data-terbuka]) .navigasi__menu { display: none; }
+  /* Tanpa JavaScript tombol tidak berfungsi, jadi disembunyikan. */
+  :global(html:not(.js)) .navigasi__tombol { display: none; }
+
+  /* Ponsel */
+  @media (max-width: 767.98px) {
+    .navigasi { padding-top: 12px; }
+    .navigasi :global(.navigasi__tepi .takik-tepi__badan) { padding: 0 12px 0 16px; gap: 16px; }
+    .navigasi__tombol-teks { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
+    .navigasi:not([data-terbuka]) .navigasi__tombol-teks {
+      position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%);
+    }
+    .navigasi[data-terbuka] .navigasi__tombol { width: auto; padding: 0 12px; }
+    .navigasi__tombol { order: 2; }
+    .navigasi__menu { order: 3; }
+
+    /* Terbuka: panel selebar layar dari tepi atas */
+    .navigasi[data-terbuka] { padding-top: 0; }
+    .navigasi[data-terbuka] :global(.navigasi__tepi) { width: 100%; height: auto; }
+    .navigasi[data-terbuka] :global(.navigasi__tepi .takik-tepi__bahu) { display: none; }
+    .navigasi[data-terbuka] :global(.navigasi__tepi .takik-tepi__badan) {
+      height: auto;
+      min-width: 0;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      row-gap: 0;
+      padding: 8px 20px 20px;
+      border-radius: 0 0 28px 28px;
+    }
+    .navigasi[data-terbuka] .navigasi__logo { margin-right: auto; height: 44px; align-items: center; }
+    .navigasi[data-terbuka] .navigasi__menu { flex-direction: column; align-items: stretch; width: 100%; gap: 20px; margin-top: 4px; }
+    .navigasi[data-terbuka] .navigasi__daftar { flex-direction: column; align-items: stretch; gap: 0; }
+    .navigasi[data-terbuka] .navigasi__daftar li { border-bottom: 1px solid var(--garis); }
+    .navigasi[data-terbuka] .navigasi__daftar li:last-child { border-bottom: 0; }
+    .navigasi[data-terbuka] .navigasi__tautan { width: 100%; min-height: 55px; font-size: 18px; line-height: 28px; padding: 0; }
+    .navigasi[data-terbuka] :global(.navigasi__cta) { height: 48px; width: 100%; }
+
+    /* Tanpa JavaScript: panel ikut aliran halaman */
+    :global(html:not(.js)) .navigasi { position: relative; height: auto; padding-top: 0; }
+  }
+</style>
+
+<script>
+  import "../scripts/navigasi";
+</script>

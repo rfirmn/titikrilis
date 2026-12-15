@@ -1,7 +1,149 @@
 ---
-// 10 Perbandingan. Desain: gap 56.
-// Milik: agen bagian ini. Id jangkar `perbandingan` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 10 Perbandingan. Nilai dari frame 434 (desktop) dan 448 (ponsel).
+import KepalaBagian from "../components/KepalaBagian.astro";
+const baris: [string, string, string][] = [
+  ["Waktu pakai", "Bisa jalan otomatis setiap kode berubah", "Satu versi per audit, misalnya sebelum rilis atau setelah perubahan besar"],
+  ["Celah umum", "Kuat untuk komponen luar, kunci rahasia, dan pola kode", "Memakai pemindai, ditambah agen AI untuk login dan hak akses"],
+  ["Aturan usaha", "Sebagian alat bisa menduganya dari kode", "AI menduga dari kode, lalu Anda memastikan benar atau tidak"],
+  ["Hasil", "Peringatan teknis untuk pengembang", "Rapor berisi bukti, dampak bagi usaha, dan lokasi kode"],
+  ["Teknologi", "Banyak alat mendukung beragam bahasa pemrograman", "Baru Next.js dan Supabase dengan kode di GitHub"],
+  ["Biaya", "Beberapa alat tersedia gratis", "Rp3,5 juta per audit, termasuk satu audit ulang"],
+];
+const SOROT = 2; // "Aturan usaha": baris yang disorot di desain
 ---
 
-<section id="perbandingan" class="bagian">
+<section id="perbandingan" class="bagian" aria-labelledby="perbandingan-judul">
+  <KepalaBagian rata="tengah" idJudul="perbandingan-judul" isiBesar>
+    Pemindai membaca kode. <br class="desk" />Kami juga bertanya kepada Anda.
+    <Fragment slot="isi">Punya tim teknis dan hanya butuh pemeriksaan rutin? Pemindai kode bisa jadi sudah cukup.</Fragment>
+  </KepalaBagian>
+  <div class="tabel">
+    <span class="panel panel--pemindai" aria-hidden="true"></span>
+    <span class="panel panel--titikrilis" aria-hidden="true"></span>
+    <span class="garis-tengah" aria-hidden="true"></span>
+    <table>
+      <colgroup><col class="k1" /><col class="k2" /><col class="k3" /></colgroup>
+      <thead>
+        <tr><td></td><th scope="col" class="t-judul-kartu w-abu">Pemindai kode</th><th scope="col" class="t-judul-kartu w-krem">TitikRilis (Audit Medium)</th></tr>
+      </thead>
+      <tbody>
+        {baris.map(([a, b, c], i) => (
+          <tr class:list={{ sorot: i === SOROT }}>
+            <th scope="row" class="t-isi-tebal w-krem">{a}</th>
+            <td class="t-isi w-abu" data-label="Pemindai kode">{b}</td>
+            <td class:list={["t-isi", i === SOROT ? "t-isi-tebal" : null, "w-krem"]} data-label="TitikRilis (Audit Medium)">{c}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="catatan t-kecil w-abu">Kemampuan tiap pemindai berbeda. Tabel ini menggambarkan kategorinya secara umum, per Desember 2026.</p>
 </section>
+
+<style>
+  #perbandingan { gap: 56px; }
+  #perbandingan :global(.kepala-bagian--tengah .kepala-bagian__isi) { max-width: 480px; text-wrap: pretty; }
+  .catatan { margin: 0; text-align: center; text-wrap: pretty; }
+
+  .tabel { position: relative; width: 100%; }
+  table { position: relative; z-index: 1; width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .k1 { width: 16.6667%; }
+  .k2 { width: 40%; }
+  .k3 { width: 43.3333%; }
+  th, td { text-align: left; vertical-align: middle; padding: 0; }
+  thead th, thead td { height: 80px; }
+  thead th { font-weight: 600; padding: 0 28px; }
+  thead th:nth-child(3) { padding-left: 68px; }
+  tbody th { height: 94px; padding: 22px 16px 22px 0; text-wrap: balance; }
+  tbody td { position: relative; height: 94px; padding: 22px 32px 22px 28px; text-wrap: balance; box-shadow: inset 0 1px 0 rgb(247 244 238 / 0.09); }
+  tbody td:nth-child(3) { padding-left: 68px; }
+  /* Simpul di jalur tengah */
+  tbody td:nth-child(3)::before {
+    content: "";
+    position: absolute;
+    left: 16.5px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: #9a9aa8;
+    box-shadow: 0 0 0 3px var(--latar);
+  }
+  tr.sorot td:nth-child(3) { background: rgb(247 244 238 / 0.07); }
+  tr.sorot td:nth-child(3)::before { left: 14.5px; width: 11px; height: 11px; margin-top: -5.5px; background: var(--krem); }
+
+  .panel { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-kartu); pointer-events: none; isolation: isolate; }
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--garis-panel);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .panel--pemindai {
+    left: 16.6667%;
+    width: 40%;
+    background: radial-gradient(ellipse 82% 75% at 102% 0%, rgb(247 244 238 / 0.2) 0%, rgb(247 244 238 / 0.0706) 45%, rgb(247 244 238 / 0) 100%), #121216;
+    --garis-panel: radial-gradient(ellipse 102% 100% at 102% 0%, rgb(247 244 238 / 0.702) 0%, rgb(247 244 238 / 0.251) 50%, rgb(247 244 238 / 0.0706) 100%);
+  }
+  .panel--titikrilis {
+    left: calc(56.6667% + 40px);
+    width: calc(43.3333% - 40px);
+    background: radial-gradient(ellipse 97% 85% at -2% 0%, rgb(247 244 238 / 0.259) 0%, rgb(247 244 238 / 0.09) 45%, rgb(247 244 238 / 0) 100%), #1a1a1f;
+    --garis-panel: radial-gradient(ellipse 107% 100% at -2% 0%, rgb(247 244 238 / 0.949) 0%, rgb(247 244 238 / 0.4) 50%, rgb(247 244 238 / 0.1216) 100%);
+  }
+  .garis-tengah { position: absolute; top: 0; bottom: 0; left: calc(56.6667% + 19.5px); width: 1px; background: linear-gradient(to bottom, rgb(247 244 238 / 0.702), rgb(247 244 238 / 0.102)); }
+
+  /* Ponsel: tiap kriteria jadi judul dengan satu kartu berisi dua jawaban */
+  @media (max-width: 767.98px) {
+    #perbandingan { gap: 40px; }
+    #perbandingan :global(.kepala-bagian--tengah) { align-items: flex-start; text-align: left; gap: 16px; }
+    #perbandingan :global(.kepala-bagian--tengah .kepala-bagian__isi) { max-width: none; font-size: 16px; line-height: 25px; }
+    .catatan { text-align: left; }
+    .panel, .garis-tengah, colgroup, thead { display: none; }
+    table, tbody { display: block; }
+    tbody { display: flex; flex-direction: column; gap: 32px; }
+    tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+    tr::before {
+      content: "";
+      grid-row: 2 / 4;
+      grid-column: 1;
+      border-radius: 20px;
+      background: #121216;
+    }
+    tr::after {
+      content: "";
+      grid-row: 2 / 4;
+      grid-column: 1;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(to bottom, rgb(247 244 238 / 0.0784), rgb(247 244 238 / 0.4) 50%, rgb(247 244 238 / 0.1216));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      pointer-events: none;
+    }
+    tbody th { display: block; grid-row: 1; grid-column: 1; height: auto; padding: 0 0 14px; font-size: 22px; line-height: 29px; letter-spacing: -0.025em; }
+    tbody td { display: block; grid-column: 1; position: relative; z-index: 1; height: auto; padding: 16px 20px 18px; box-shadow: none; text-wrap: balance; font-weight: 400; }
+    tbody td:nth-child(2) { grid-row: 2; }
+    tbody td:nth-child(3) {
+      padding: 17px 20px 18px;
+      grid-row: 3;
+      border-radius: 0 0 20px 20px;
+      background: radial-gradient(ellipse 80% 130% at 0% 0%, rgb(247 244 238 / 0.2) 0%, rgb(247 244 238 / 0.0706) 50%, rgb(247 244 238 / 0) 100%), #1a1a1f;
+      box-shadow: inset 0 1px 0 rgb(247 244 238 / 0.302);
+    }
+    tbody td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: 0; }
+    tbody td:nth-child(2)::before { position: static; width: auto; height: auto; margin-top: 0; border-radius: 0; background: none; box-shadow: none; color: var(--abu); font-weight: 500; }
+    tbody td:nth-child(3)::before { content: attr(data-label); display: block; position: static; width: auto; height: auto; margin-top: 0; border-radius: 0; background: none; box-shadow: none; color: var(--krem); }
+    tr.sorot td:nth-child(3) { background: radial-gradient(ellipse 80% 130% at 0% 0%, rgb(247 244 238 / 0.2) 0%, rgb(247 244 238 / 0.0706) 50%, rgb(247 244 238 / 0) 100%), #1a1a1f; }
+    tr.sorot td:nth-child(3) { font-weight: 400; }
+    tr.sorot td:nth-child(3)::before { content: attr(data-label); left: auto; width: auto; height: auto; margin-top: 0; background: none; }
+    .desk { display: none; }
+  }
+</style>

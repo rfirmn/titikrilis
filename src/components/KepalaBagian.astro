@@ -41,7 +41,7 @@ const adaIsi = Astro.slots.has("isi");
 
   @media (min-width: 768px) {
     .kepala-bagian--sebaris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 387px); column-gap: 48px; row-gap: 24px; align-items: end; }
-    .kepala-bagian--sebaris > :global(.label-bagian) { grid-column: 1 / -1; }
+    .kepala-bagian--sebaris > :global(.label-bagian) { grid-column: 1 / -1; justify-self: start; }
     .kepala-bagian--sebaris .kepala-bagian__judul { max-width: 760px; }
   }
   @media (max-width: 767.98px) {

@@ -1,7 +1,232 @@
 ---
-// 06 Asesmen
-// Milik: agen bagian ini. Id jangkar `asesmen` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 06 Asesmen. Interaksi jawaban: src/scripts/asesmen.ts. Tanpa JavaScript semua tanggapan tampil berurutan.
+import KepalaBagian from "../components/KepalaBagian.astro";
+import TakikLabel from "../components/TakikLabel.astro";
+import Ikon from "../components/Ikon.astro";
+import LabelStatus from "../components/LabelStatus.astro";
+
+const pilihan = [
+  { nilai: "1", teks: "Ya, sesuai aturan kami" },
+  { nilai: "2", teks: "Tidak, harus disetujui manajer" },
+  { nilai: "3", teks: "Tidak, hanya di atas nilai tertentu", isian: "Rp500.000" },
+  { nilai: "4", teks: "Saya tidak yakin, tanyakan kepada orang lain" },
+];
+
+const tanggapan = [
+  { k: "0", judul: "Pilih satu jawaban", isi: "Tindak lanjut sistem akan muncul di sini. Anda tidak perlu membaca kodenya untuk menjawab.", label: "Status saat ini", status: "dugaan" as const },
+  { k: "1", judul: "Dugaan ditutup", isi: "Aturan ini disimpan untuk audit berikutnya. Pengembalian dana oleh staf tidak dilaporkan sebagai pelanggaran.", label: "Status setelah jawaban", keterangan: "Ditutup, tidak menjadi temuan" },
+  { k: "2", judul: "Aplikasi melanggar aturan Anda", isi: "Dugaan diuji dengan akun staf. Pada contoh ini, pengembalian dana tetap disetujui tanpa manajer.", label: "Status setelah pengujian", status: "terbukti" as const },
+  { k: "3", judul: "Batas nilai ikut diuji", isi: "Aturan tersimpan: di atas Rp500.000 perlu manajer. Pada contoh ini, staf tetap dapat menyetujui Rp750.000.", label: "Status setelah pengujian", status: "terbukti" as const },
+  { k: "4", judul: "Pertanyaan dapat diteruskan", isi: "Anda dapat meneruskannya kepada orang yang tahu. Rapor tetap bisa terbit dengan bagian ini menunggu konfirmasi.", label: "Status setelah jawaban", status: "dugaan" as const },
+];
 ---
 
-<section id="asesmen" class="bagian">
+<section id="asesmen" class="bagian" aria-labelledby="asesmen-judul">
+  <KepalaBagian rata="tengah" label="Asesmen pemilik" idJudul="asesmen-judul" isiBesar>
+    Kami membaca kodenya, <br class="br-desktop" />Anda menentukan aturannya
+    <Fragment slot="isi">AI bisa membaca apa yang dilakukan aplikasi, tetapi hanya Anda yang tahu apakah itu benar. Jadi, kami bertanya dulu sebelum menyebutnya pelanggaran. Coba jawab satu contoh ini.</Fragment>
+  </KepalaBagian>
+
+  <div class="sim-poin">
+  <div class="sim" data-asesmen data-keadaan="0">
+    <TakikLabel>Simulasi</TakikLabel>
+
+    <form class="sim__tanya" onsubmit="return false">
+      <p class="sim__topik"><Ikon nama="Pengembalian" ukuran={20} />Pengembalian dana</p>
+      <fieldset class="sim__set">
+        <legend class="sim__soal">Saat ini semua staf dapat menyetujui pengembalian dana berapa pun nilainya. Apakah memang demikian aturannya?</legend>
+        <div class="sim__opsi">
+          {pilihan.map((p) => (
+            <label class="opsi">
+              <input class="opsi__radio" type="radio" name="aturan" value={p.nilai} data-opsi />
+              <span class="opsi__bulat" aria-hidden="true"></span>
+              <span class="opsi__teks">{p.teks}</span>
+              {p.isian && <span class="opsi__isian">{p.isian}</span>}
+              <svg class="opsi__takik" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M26 0C11.641 0 0 11.641 0 26L26 26L26 0Z" fill="#17171b"></path><path d="M26.007 0.007C26.007 14.367 14.367 26.007 0.007 26.007C-0.159 19.062 2.527 12.352 7.439 7.439C12.352 2.527 19.062 -0.159 26.007 0.007Z" fill="#a8a49c"></path></svg>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="sim__tanggapan">
+      <div class="tanggapan-wadah">
+        {tanggapan.map((t) => (
+          <div class="tanggapan" data-tanggapan={t.k} data-aktif={t.k === "0" ? "" : undefined}>
+            <div class="tanggapan__badan">
+              <h3 class="tanggapan__judul">{t.judul}</h3>
+              <p class="tanggapan__isi">{t.isi}</p>
+            </div>
+            <div class="tanggapan__kaki">
+              <div class="tanggapan__status">
+                <span class="t-mikro w-abu">{t.label}</span>
+                {t.status ? <LabelStatus status={t.status} /> : <span class="keterangan t-mikro-tebal"><Ikon nama="Centang" ukuran={14} />{t.keterangan}</span>}
+              </div>
+              {t.k !== "0" && <button type="button" class="ulang" data-ulang>Ubah jawaban</button>}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="sr-saja" role="status" aria-live="polite" aria-atomic="true" data-pengumuman></p>
+    </div>
+
+    <div class="sim__kode">
+      <h3 class="sim__kode-judul">Asal dugaan</h3>
+      <p class="sim__lokasi"><code>app/api/pengembalian/[id]/setujui/route.ts</code>, baris 12-18</p>
+      <pre class="kode" aria-label="Kode baris 12 sampai 18"><code><span class="b b--luar"><i>12</i>const &#123; data: &#123; user &#125; &#125; = await supabase.auth.getUser()</span><span class="b b--luar"><i>13</i>if (!user) return new Response(null, &#123; status: 401 &#125;)</span><span class="b b--luar"><i>14</i></span><span class="b b--sorot"><i>15</i>await supabase</span><span class="b b--sorot"><i>16</i>  .from('pengembalian_dana')</span><span class="b b--sorot"><i>17</i>  .update(&#123; status: 'disetujui' &#125;)</span><span class="b b--sorot"><i>18</i>  .eq('id', id)</span></code></pre>
+      <p class="sim__ket">Kode memeriksa login, tetapi tidak memeriksa peran manajer.</p>
+    </div>
+  </div>
+
+  <ul class="poin">
+    {["Jawaban Anda dicatat bersama nama penjawab, waktu, dan versi aturannya.", "Audit berikutnya hanya menanyakan aturan yang baru atau berubah.", "Selama belum dijawab, dugaan aturan tidak ditulis sebagai Terbukti."].map((t) => (
+      <li class="poin__item">
+        <svg width="12" height="12" viewBox="0 0 10.003 10.003" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.003 0.003C10.003 5.526 5.526 10.003 0.003 10.003C-0.061 7.332 0.972 4.751 2.862 2.862C4.751 0.972 7.332 -0.061 10.003 0.003Z"></path></svg>
+        <span>{t}</span>
+      </li>
+    ))}
+  </ul>
+  </div>
 </section>
+
+<script>
+  import "../scripts/asesmen.ts";
+</script>
+
+<style>
+  .br-desktop { display: none; }
+  @media (min-width: 768px) { .br-desktop { display: inline; } }
+  #asesmen :global(.kepala-bagian) { gap: 20px; }
+  @media (min-width: 768px) { #asesmen :global(.kepala-bagian) { gap: 24px; } #asesmen :global(.kepala-bagian__isi) { max-width: 640px; } }
+  #asesmen :global(.kepala-bagian__judul) { text-wrap: wrap; }
+  @media (max-width: 767.98px) { #asesmen :global(.kepala-bagian) { align-items: flex-start; text-align: left; } #asesmen :global(.kepala-bagian__isi) { font-size: 16px; line-height: 25px; } }
+
+  .sim-poin { display: flex; flex-direction: column; gap: 40px; }
+
+  /* Panel simulasi: #17171b + cahaya radial kiri atas, garis gradien digambar di ::after supaya takik menutupinya */
+  .sim {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--tinta);
+    background-image: radial-gradient(50% 95% at 30% -10%, rgb(247 244 238 / 0.129) 0%, rgb(247 244 238 / 0.051) 45%, rgb(247 244 238 / 0) 100%);
+    border-radius: 28px;
+    padding: 64px 18px 24px;
+    gap: 20px;
+    isolation: isolate;
+  }
+  .sim::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    border-radius: inherit; padding: 1px;
+    background: linear-gradient(175deg, rgb(247 244 238 / 0.4) 0%, rgb(247 244 238 / 0.122) 35%, rgb(247 244 238 / 0.051) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .sim__tanya, .sim__tanggapan, .sim__kode { grid-column: 1; min-width: 0; }
+
+  .sim__topik { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; color: var(--abu); }
+  .sim__set { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .sim__soal { padding: 0; font-size: 22px; line-height: 29px; font-weight: 600; letter-spacing: -0.02em; color: var(--krem); }
+  .sim__opsi { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+
+  /* Pilihan (ponsel: radio kiri, teks, nilai batas di baris sendiri) */
+  .opsi { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: start; padding: 14px 12px 14px 15px; background: var(--permukaan); border: 1px solid var(--titik); border-radius: 16px; cursor: pointer; color: var(--krem); overflow: hidden; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+  .opsi:hover { background: var(--permukaan-sorot); }
+  .opsi__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .opsi__bulat { position: relative; box-sizing: border-box; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--abu); }
+  .opsi__teks { grid-column: 2; font-size: 16px; line-height: 25px; font-weight: 400; letter-spacing: -0.01em; }
+  .opsi__isian { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; box-sizing: border-box; border: 1px solid var(--titik); border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--abu); }
+  .opsi__takik { position: absolute; right: -1px; bottom: -1px; opacity: 0; pointer-events: none; }
+  .opsi:has(:checked) { background: var(--krem); border-color: var(--krem); color: var(--tinta); }
+  .opsi:has(:checked) .opsi__teks { font-weight: 600; }
+  .opsi:has(:checked) .opsi__bulat { border-color: var(--tinta); }
+  .opsi:has(:checked) .opsi__bulat::after { content: ""; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--tinta); }
+  .opsi:has(:checked) .opsi__isian { background: var(--krem-redup); border-color: var(--abu-di-krem); color: var(--tinta); }
+  .opsi:has(:checked) .opsi__takik { opacity: 1; }
+  .opsi:has(:focus-visible) { outline: 2px solid var(--fokus); outline-offset: 2px; }
+
+  /* Tanggapan: semua keadaan bertumpuk di satu sel, jadi tinggi panel tetap = yang tertinggi */
+  .tanggapan-wadah { display: grid; }
+  .tanggapan { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 304px; box-sizing: border-box; padding: 19px 17px; border: 1px solid var(--titik); border-radius: 18px; background: var(--permukaan); }
+  .tanggapan__badan { display: flex; flex-direction: column; gap: 6px; }
+  .tanggapan__judul { margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; color: var(--krem); }
+  .tanggapan__isi { margin: 0; font-size: 14px; line-height: 21px; color: var(--abu); }
+  .tanggapan__kaki { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .tanggapan__status { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tanggapan__status > span:first-child { font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu); }
+  .keterangan { display: inline-flex; align-items: center; gap: 8px; height: 26px; font-size: 12px; line-height: 17px; font-weight: 600; color: var(--krem); }
+  .ulang { height: 48px; padding: 0 23px; border: 1px solid var(--abu); border-radius: var(--radius-pil); background: var(--permukaan); color: var(--krem); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: background-color 0.2s; }
+  .ulang:hover { background: var(--permukaan-sorot); }
+
+  /* Warna sorot menurut keadaan */
+  .tanggapan[data-tanggapan="0"] { border-style: dashed; background: var(--tinta); }
+  .tanggapan[data-tanggapan="2"], .tanggapan[data-tanggapan="3"] { border: 1.5px solid var(--koral); padding: 18.5px 16.5px; }
+  .tanggapan[data-tanggapan="4"] { border-color: var(--abu); }
+
+  /* Dengan skrip: hanya satu tanggapan tampil, sisanya disembunyikan dari semua orang */
+  :global(html.js) .tanggapan:not([data-aktif]) { visibility: hidden; }
+  /* Tanpa skrip: tanggapan ditumpuk jadi daftar dan tombol ulang tidak berguna */
+  :global(html:not(.js)) .tanggapan-wadah { display: flex; flex-direction: column; gap: 12px; }
+  :global(html:not(.js)) .tanggapan { min-height: 0; }
+  :global(html:not(.js)) .ulang { display: none; }
+
+  /* Asal dugaan */
+  .sim__kode { display: flex; flex-direction: column; gap: 10px; padding: 20px 0 0; border-top: 1px solid var(--garis); }
+  .sim__kode-judul { margin: 0; font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; color: var(--krem); }
+  .sim__lokasi { margin: 0; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu); overflow-wrap: anywhere; }
+  .sim__lokasi code { font-family: var(--font-kode); line-height: 1; }
+  .kode { margin: 0; padding: 4px 0; box-sizing: border-box; font-family: var(--font-kode); font-size: 12px; line-height: 19px; background: var(--tinta); border: 1px solid var(--garis); border-radius: 14px; overflow-x: auto; color: var(--krem); }
+  .kode code { display: block; width: max-content; min-width: 100%; font-family: inherit; }
+  .b { display: flex; gap: 8px; box-sizing: border-box; padding: 1px 12px 1px 14px; white-space: pre; border-left: 2px solid transparent; margin-left: -1px; padding-left: 13px; }
+  .b i { flex: none; width: 24px; font-style: normal; color: var(--titik-terang); user-select: none; }
+  .b--luar { color: var(--abu); }
+  .b--sorot { background: rgb(247 244 238 / 0.09); border-left-color: var(--krem); transition: background-color 0.2s; }
+  .kode code > .b--sorot:nth-child(4) { padding-top: 6px; }
+  .kode code > .b--sorot:last-child { padding-bottom: 6px; }
+  .sim[data-keadaan="1"] .b--sorot { background: rgb(247 244 238 / 0.02); border-left-color: var(--garis); }
+  .sim[data-keadaan="2"] .b--sorot, .sim[data-keadaan="3"] .b--sorot { background: rgb(255 75 51 / 0.14); border-left-color: var(--koral); }
+  .sim__ket { margin: 0; font-size: 14px; line-height: 21px; color: var(--abu); }
+  @media (max-width: 767.98px) { .b--luar { display: none; } }
+
+  @media (min-width: 768px) {
+    .sim { grid-template-columns: minmax(0, 636fr) minmax(0, 564fr); grid-template-rows: auto 1fr; min-height: 628px; padding: 0; gap: 0; }
+    .sim::before { content: ""; grid-column: 2; grid-row: 1 / -1; z-index: -1; background: rgb(14 14 17 / 0.55); border-left: 1px solid var(--garis); border-radius: 0 28px 28px 0; }
+    .sim__tanya { grid-column: 1; grid-row: 1 / -1; padding: 88px 48px 44px 44px; display: flex; flex-direction: column; }
+    .sim__set { flex: 1 1 auto; justify-content: space-between; gap: 16px; }
+    .sim__topik { margin: 0 0 16px; gap: 10px; }
+    .sim__soal { font-size: 28px; line-height: 36px; letter-spacing: -0.025em; }
+    .sim__opsi { gap: 10px; }
+    .opsi { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 35px 0 19px; }
+    .opsi__bulat { margin-top: 0; flex: none; }
+    .opsi__teks { flex: 1 1 0; }
+    .opsi__isian { min-height: 31px; }
+    .sim__kode { grid-column: 2; grid-row: 1; align-self: start; padding: 40px 36px 0; border-top: 0; gap: 12px; }
+    .sim__tanggapan { grid-column: 2; grid-row: 2; align-self: end; padding: 24px 36px 44px; }
+    .tanggapan { min-height: 212px; padding: 19px 19px 19px 21px; }
+    .tanggapan[data-tanggapan="2"], .tanggapan[data-tanggapan="3"] { padding: 18.5px 18.5px 18.5px 20.5px; }
+    .tanggapan__isi { font-size: 16px; line-height: 25px; letter-spacing: -0.01em; }
+    .tanggapan__kaki { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .kode { padding: 12px 0; }
+  }
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .sim__tanya { padding: 80px 24px 28px; }
+    .sim__kode { padding-inline: 24px; }
+    .sim__tanggapan { padding-inline: 24px; }
+    .sim__soal { font-size: 24px; line-height: 31px; }
+    .opsi { padding-right: 20px; }
+  }
+  @media (max-width: 767.98px) {
+    .sim__opsi { margin-top: 20px; }
+    .sim__soal, .tanggapan__isi { text-wrap: balance; }
+    .sim__tanggapan { padding: 0; }
+    .sim__kode { padding-top: 20px; }
+  }
+
+  .poin { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+  .poin__item { display: flex; gap: 14px; align-items: flex-start; margin: 0; font-size: 16px; line-height: 25px; letter-spacing: -0.01em; color: var(--abu); }
+  .poin__item svg { flex: none; margin-top: 6px; color: var(--krem); }
+  @media (min-width: 768px) { .poin { padding-inline: 44px; } }
+  @media (max-width: 1100px) and (min-width: 768px) { .poin { gap: 24px; padding-inline: 24px; } }
+  @media (max-width: 767.98px) { .poin { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+</style>

@@ -1,0 +1,48 @@
+---
+// Kartu bagian 05: teks (slot "teks") + cuplikan rekaan (slot bawaan).
+// Dasar kartu desain: #17171b + cahaya radial dari bawah, garis gradien (paling terang di bawah).
+interface Props {
+  /** teks-atas: teks di atas cuplikan. demo-atas: cuplikan di atas (desktop). baris: teks kiri, cuplikan kanan (desktop). Ponsel selalu teks dulu. */
+  susunan?: "teks-atas" | "demo-atas" | "baris";
+  class?: string;
+}
+const { susunan = "teks-atas", class: kelas } = Astro.props;
+---
+
+<article class:list={["kartu-periksa", `kartu-periksa--${susunan}`, kelas]}>
+  <p class="kartu-periksa__teks"><slot name="teks" /></p>
+  <div class="kartu-periksa__demo"><slot /></div>
+</article>
+
+<style>
+  .kartu-periksa {
+    --kilau: 0.14;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    padding: 21px 17px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-kartu);
+    background-color: var(--tinta);
+    background-image:
+      radial-gradient(75% 95% at 62% 100%, rgb(247 244 238 / var(--kilau)) 0%, rgb(247 244 238 / 0.051) 45%, rgb(247 244 238 / 0) 100%),
+      linear-gradient(var(--tinta), var(--tinta)),
+      linear-gradient(to top, rgb(247 244 238 / 0.4) 0%, rgb(247 244 238 / 0.122) 35%, rgb(247 244 238 / 0.051) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box, border-box;
+    transition: filter 0.2s;
+  }
+  .kartu-periksa:hover, .kartu-periksa:focus-within { filter: brightness(1.12); }
+  .kartu-periksa__teks { margin: 0; font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; color: var(--abu); }
+  .kartu-periksa__teks :global(strong) { color: var(--krem); font-weight: 600; }
+  .kartu-periksa__demo { min-width: 0; }
+
+  @media (min-width: 768px) {
+    .kartu-periksa { gap: 12px; padding: 27px; justify-content: space-between; height: 100%; box-sizing: border-box; }
+    .kartu-periksa--demo-atas { flex-direction: column-reverse; }
+    .kartu-periksa--baris { flex-direction: row; align-items: center; justify-content: flex-start; gap: 36px; }
+    .kartu-periksa--baris .kartu-periksa__teks { flex: 0 1 264px; }
+    .kartu-periksa--baris .kartu-periksa__demo { flex: 1 1 0; }
+  }
+</style>

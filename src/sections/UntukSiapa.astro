@@ -1,7 +1,70 @@
 ---
-// 08 Untuk siapa
-// Milik: agen bagian ini. Id jangkar `untuk-siapa` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 08 Untuk siapa. Garis Tahap = path persis dari desain (frame 432/446), 340 x 64.
+import KepalaBagian from "../components/KepalaBagian.astro";
+
+const T = 'fill="none" stroke-linecap="round"';
+const cincin = (x: number, y: number) =>
+  `<path transform="translate(${x} ${y})" d="M21.25 11C21.25 16.661 16.661 21.25 11 21.25C5.339 21.25 0.75 16.661 0.75 11C0.75 5.339 5.339 0.75 11 0.75C16.661 0.75 21.25 5.339 21.25 11" fill="none" stroke="#FF4B33" stroke-width="1.5" opacity="0.55"/>` +
+  `<path transform="translate(${x + 6} ${y + 6})" d="M10 5C10 7.761 7.761 10 5 10C2.239 10 0 7.761 0 5C0 2.239 2.239 0 5 0C7.761 0 10 2.239 10 5Z" fill="#FF4B33"/>`;
+const alas = (x: number, y: number) =>
+  `<path transform="translate(${x} ${y})" d="M22 11C22 17.075 17.075 22 11 22C4.925 22 0 17.075 0 11C0 4.925 4.925 0 11 0C17.075 0 22 4.925 22 11Z" fill="#0E0E11"/>`;
+const titik = (x: number, y: number, p: number, warna: string, w: number) =>
+  `<path transform="translate(${x} ${y})" d="M0 0L${p + 0.5} 0" ${T} stroke="${warna}" stroke-width="${w}" stroke-dasharray="0 24"/>`;
+
+const garis = [
+  // Pemilik usaha: gerbang rilis, lalu cabang perubahan dengan titik yang diperiksa
+  titik(5, 40, 312, "#F7F4EE", 6) +
+    `<path transform="translate(65 2)" d="M0 62L0 24C0 10.745 10.745 0 24 0" ${T} stroke="#9A9AA8" stroke-width="1.5"/>` +
+    `<path transform="translate(197 13)" d="M0 23L0 22C0 9.85 9.85 0 22 0L74 0C86.15 0 96 9.85 96 22L96 23" ${T} stroke="#9A9AA8" stroke-width="1.5"/>` +
+    alas(234, 2) + cincin(234, 2),
+  // Agensi: lengkung serah terima menuju wadah klien
+  `<path transform="translate(203 22)" d="M0.75 18C0.75 8.473 8.473 0.75 18 0.75L114 0.75C123.527 0.75 131.25 8.473 131.25 18L131.25 18C131.25 27.527 123.527 35.25 114 35.25L18 35.25C8.473 35.25 0.75 27.527 0.75 18Z" fill="none" stroke="#9A9AA8" stroke-width="1.5"/>` +
+    titik(221, 40, 96, "#9A9AA8", 7) + titik(221, 40, 96, "#0E0E11", 4) + titik(5, 40, 144, "#F7F4EE", 6) +
+    `<path transform="translate(173 2)" d="M0 22C0 9.85 9.85 0 22 0L26 0C36.31 -0.051 44.969 7.742 46 18" ${T} stroke="#9A9AA8" stroke-width="1.5"/>` +
+    cincin(162, 29),
+  // Tim produk kecil: gerbang rilis tepat setelah titik yang diperiksa
+  titik(245, 40, 72, "#9A9AA8", 7) + titik(245, 40, 72, "#0E0E11", 4) + titik(5, 40, 192, "#F7F4EE", 6) +
+    `<path transform="translate(237 2)" d="M0 62L0 24C0 10.745 10.745 0 24 0" ${T} stroke="#9A9AA8" stroke-width="1.5"/>` +
+    cincin(210, 29),
+];
+
+const baris = [
+  { judul: "Pemilik usaha", tahap: "Sudah dipakai, baru berubah", situasi: "Anda ingin tahu apakah aplikasi aman dipakai dan berjalan sesuai aturan usaha.", manfaat: "Kami jelaskan temuannya dalam bahasa usaha, jadi Anda tahu apa yang perlu didahulukan." },
+  { judul: "Agensi", tahap: "Akan diserahterimakan", situasi: "Anda akan menyerahkan aplikasi, dan klien ingin tahu apa saja yang sudah diperiksa.", manfaat: "Kami siapkan rapor untuk disertakan saat serah terima. Klien juga bisa diundang untuk mengonfirmasi aturan usahanya." },
+  { judul: "Tim produk kecil", tahap: "Akan rilis", situasi: "Anda akan merilis aplikasi, tetapi belum punya pemeriksa keamanan sendiri.", manfaat: "Kami tunjukkan lokasi kode dan cara mengulang temuannya, lalu mengaudit ulang setelah diperbaiki." },
+];
 ---
 
-<section id="untuk-siapa" class="bagian">
+<section id="untuk-siapa" class="bagian" aria-labelledby="untuk-siapa-judul">
+  <KepalaBagian idJudul="untuk-siapa-judul">Kami memeriksa aplikasi baru <br class="desk" />maupun yang sudah berjalan</KepalaBagian>
+  <ul class="daftar">
+    {baris.map((b, i) => (
+      <li class="baris">
+        <div class="kiri">
+          <h3 class="judul t-judul-lajur w-krem">{b.judul}</h3>
+          <p class="tahap t-isi w-abu">{b.tahap}</p>
+          <svg class="garis" viewBox="0 0 340 64" width="340" height="64" aria-hidden="true" focusable="false" set:html={garis[i]} />
+        </div>
+        <p class="situasi t-isi-besar w-abu">{b.situasi}</p>
+        <p class="manfaat t-isi-besar w-krem">{b.manfaat}</p>
+      </li>
+    ))}
+  </ul>
 </section>
+
+<style>
+  .daftar { list-style: none; margin: 0; padding: 0; width: 100%; }
+  .baris { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); gap: 40px; padding: 48px 0 56px; border-top: 1px solid var(--garis); }
+  .kiri { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .kiri p, .kiri h3 { margin: 0; }
+  .garis { display: block; width: 100%; max-width: 340px; height: auto; overflow: visible; }
+  .situasi, .manfaat { margin: 0; max-width: 320px; }
+  @media (max-width: 767.98px) {
+    .baris { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 28px 0 36px; }
+    .baris:last-child { padding-bottom: 0; }
+    .kiri { gap: 4px; }
+    .judul { font-size: 22px; line-height: 29px; letter-spacing: -0.025em; }
+    .situasi, .manfaat { max-width: none; font-size: 16px; line-height: 25px; }
+    .desk { display: none; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+// Jalur dan titik. Tiga SVG (satu per tata letak), hanya satu yang tampil. Satuan di dalamnya px desain.
+import { JALUR, TITIK, UKURAN, type NamaJalur, type NamaTitik, type Tata } from "./data";
+
+interface Props {
+  /** "utama": di bawah simpul. "tanya": di atas tabir, di bawah Agen aturan bisnis. */
+  lapisan: "utama" | "tanya";
+}
+const { lapisan } = Astro.props;
+const semuaTata = Object.keys(UKURAN) as Tata[];
+const milikTanya = (n: string) => n === "pertanyaan" || n === "jawaban" || n === "tanya";
+const pilih = (n: string) => milikTanya(n) === (lapisan === "tanya");
+const PUTAR = { kanan: 0, bawah: 90, kiri: 180, atas: 270 };
+---
+
+{
+  semuaTata.map((tata) => (
+    <svg class:list={["pg-jalur", `pg-jalur--${lapisan}`]} data-tata={tata} viewBox={`0 0 ${UKURAN[tata].join(" ")}`} fill="none" aria-hidden="true" focusable="false">
+      {(Object.keys(JALUR[tata]) as NamaJalur[]).filter(pilih).map((nama) => {
+        const j = JALUR[tata][nama];
+        return (
+          <g class="pg-lintas" data-jalur={nama}>
+            <path class="pg-lintas__dasar" d={j.d} />
+            {!j.tanpaAlas && <path class="pg-lintas__alas" d={j.d} />}
+            <path class="pg-lintas__nyala" d={j.d} />
+            <path class="pg-lintas__panah" d="M0 0L-8-4.5V4.5Z" transform={`translate(${j.ujung[0]} ${j.ujung[1]}) rotate(${PUTAR[j.ujung[2]]})`} />
+          </g>
+        );
+      })}
+      {(Object.keys(TITIK[tata]) as NamaTitik[]).filter(pilih).map((nama) => (
+        <g class="pg-titik" data-titik={nama} style={TITIK[tata][nama].map(([x, y], i) => `--t${i + 1}:translate(${x}px,${y}px)`).join(";")}>
+          <circle class="pg-titik__halo" r="12" />
+          <circle class="pg-titik__inti" r="4.25" />
+        </g>
+      ))}
+    </svg>
+  ))
+}

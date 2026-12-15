@@ -1,7 +1,108 @@
 ---
-// 12 Penutup. Wajib memuat kolom alamat dengan id="alamat-aplikasi" (CTA utama di seluruh halaman menuju /#alamat-aplikasi).
-// Milik: agen bagian ini. Id jangkar `penutup` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 12 Penutup. Nilai dari frame 436 (desktop) dan 450 (ponsel).
+import MedanTitik from "../components/MedanTitik.astro";
+import PenutupDekor from "../components/penutup/PenutupDekor.astro";
 ---
 
-<section id="penutup" class="bagian bagian--bebas">
+<section id="penutup" class="bagian bagian--bebas penutup" aria-labelledby="penutup-judul">
+  <div class="bingkai">
+    <div class="medan"><MedanTitik ukuran="penutup" /></div>
+    <PenutupDekor />
+    <div class="isi-penutup">
+      <div class="kepala">
+        <h2 id="penutup-judul" class="t-kalimat-besar w-krem">Masukkan alamat webnya, <br class="desk" />kami mulai dari sana</h2>
+        <p class="t-isi-besar w-abu kalimat">Kami memeriksa apa yang terlihat dari luar, lalu menyusunnya dalam rapor ringkas. Gratis, dan Anda belum perlu membuka kode.</p>
+      </div>
+      <form data-formulir novalidate>
+        <label for="alamat-aplikasi" class="t-kecil-tebal w-krem">Alamat web aplikasi</label>
+        <div class="kolom">
+          <input id="alamat-aplikasi" name="alamat" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://aplikasianda.example" class="t-kode-kolom" aria-invalid="false" aria-describedby="alamat-pesan alamat-catatan" />
+          <button type="submit" class="kirim t-tombol">Coba Audit Surface gratis</button>
+        </div>
+        <p id="alamat-pesan" class="pesan t-kecil" data-pesan role="status" aria-live="polite"></p>
+        <p id="alamat-catatan" class="t-kecil w-abu catatan">
+          <span class="desk">Layanan masih dalam masa pilot. Pemeriksaan awal hanya membaca halaman publik. Rincian rapor terbuka setelah kepemilikan aplikasi diverifikasi.</span>
+          <span class="pon">Layanan masih dalam masa pilot. Rincian rapor terbuka setelah kepemilikan aplikasi diverifikasi.</span>
+        </p>
+      </form>
+    </div>
+  </div>
 </section>
+
+<script>
+  import "../scripts/formulir";
+</script>
+
+<style>
+  .penutup { padding: 0 24px 24px; }
+  .bingkai {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-bingkai) var(--radius-bingkai) 0 var(--radius-bingkai);
+    background: var(--cahaya-bingkai);
+    min-height: max(640px, calc((100vw - 48px) * 0.4598));
+    padding: 121px 96px 122px;
+  }
+  .medan {
+    position: absolute;
+    inset: 100px 0 12px;
+    z-index: 0;
+    /* Topeng sekitar teks: titik hanya terlihat di luar elips di sekitar teks */
+    -webkit-mask-image: radial-gradient(ellipse 76% 84% at 28% 16%, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 74%, #000 100%);
+    mask-image: radial-gradient(ellipse 76% 84% at 28% 16%, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 74%, #000 100%);
+  }
+  .isi-penutup { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 40px; width: min(680px, calc(48.85% + 94px)); }
+  .kepala { display: flex; flex-direction: column; gap: 20px; }
+  .kepala h2, .kalimat { margin: 0; }
+  .kalimat { max-width: 560px; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  label { margin-bottom: -6px; }
+  .kolom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 72px;
+    padding: 12px 12px 12px 26px;
+    border: 1px solid transparent;
+    border-radius: 36px;
+    background: linear-gradient(var(--latar), var(--latar)) padding-box, linear-gradient(to right, rgb(247 244 238 / 0.251), rgb(247 244 238 / 0.502)) border-box;
+  }
+  .kolom:focus-within { outline: 2px solid var(--fokus); outline-offset: 2px; }
+  .kolom:has([aria-invalid="true"]) { background: linear-gradient(var(--latar), var(--latar)) padding-box, linear-gradient(var(--koral), var(--koral)) border-box; }
+  input { flex: 1; min-width: 0; height: 48px; padding: 0; background: transparent; border: 0; color: var(--krem); outline: none; }
+  input::placeholder { color: var(--abu); opacity: 1; }
+  .kirim { flex: none; height: 48px; padding: 0 24px; border-radius: var(--radius-pil); background: var(--koral); color: var(--tinta); border: 0; cursor: pointer; white-space: nowrap; }
+  .kirim:hover { background: var(--koral-sorot); }
+  .pesan { margin: 0; color: var(--krem); }
+  .pesan:empty { display: none; }
+  .pesan.galat { color: var(--koral-sorot); }
+  .catatan { margin: 0; max-width: 600px; }
+  .pon { display: none; }
+
+  @media (max-width: 1099.98px) {
+    /* Teks memakai seluruh lebar dan berhenti di atas dekor (tinggi dekor = 37,36% lebar panggung) */
+    .bingkai { padding: 121px 48px calc((100vw - 48px) * 0.3736 + 24px); }
+    .isi-penutup { width: min(680px, 100%); }
+  }
+  @media (max-width: 767.98px) {
+    .penutup { padding: 0 12px 12px; }
+    .bingkai { min-height: 848px; padding: 48px 20px 40px; }
+    .isi-penutup { width: 100%; }
+    .medan {
+      inset: auto 0 0;
+      height: 480px;
+      -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 50%, #000 85%);
+      mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 50%, #000 85%);
+    }
+    .isi-penutup { width: 100%; max-width: 326px; gap: 28px; }
+    .kepala { gap: 16px; }
+    .kalimat { font-size: 16px; line-height: 25px; text-wrap: balance; }
+    .desk { display: none; }
+    .pon { display: inline; }
+    .kolom { flex-direction: column; align-items: stretch; gap: 4px; height: auto; padding: 8px; border-radius: 32px; }
+    input { flex: none; padding: 0 16px; }
+    .kirim { width: 100%; }
+    .catatan { max-width: 272px; }
+  }
+</style>

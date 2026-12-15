@@ -1,7 +1,325 @@
 ---
-// 05 Yang diperiksa
-// Milik: agen bagian ini. Id jangkar `yang-diperiksa` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 05 Yang diperiksa. Urutan DOM kartu 1-7; susunan desktop lewat penempatan grid.
+import KepalaBagian from "../components/KepalaBagian.astro";
+import Ikon from "../components/Ikon.astro";
+import KartuPeriksa from "../components/periksa/KartuPeriksa.astro";
+import Jendela from "../components/periksa/Jendela.astro";
+import Cek from "../components/periksa/Cek.astro";
 ---
 
-<section id="yang-diperiksa" class="bagian">
+<section id="yang-diperiksa" class="bagian" aria-labelledby="yang-diperiksa-judul">
+  <KepalaBagian rata="sebaris" idJudul="yang-diperiksa-judul">
+    Kami memeriksa data, akses, <br class="br-desktop" />dan aturan usaha aplikasi Anda
+    <Fragment slot="isi">Ketujuh area ini diperiksa mulai Audit Medium, untuk aplikasi Next.js dan Supabase yang kodenya ada di GitHub. Tidak yakin aplikasi Anda memakai itu? Tanyakan kepada pembuatnya.</Fragment>
+  </KepalaBagian>
+
+  <div class="isi-kisi">
+    <div class="kisi">
+      <!-- 1 -->
+      <KartuPeriksa class="k1">
+        <Fragment slot="teks"><strong>Akses data.</strong> Kami memeriksa siapa saja yang bisa membaca dan mengubah data di aplikasi Anda.</Fragment>
+        <Jendela>
+          <Fragment slot="judul">Tabel di skema <code>public</code></Fragment>
+          <ul class="daftar daftar--tabel">
+            <li class="tabel tabel--bahaya">
+              <span class="tabel__nama"><Ikon nama="Basis Data" ukuran={20} /><code>users</code></span>
+              <span class="rls"><span class="sakelar sakelar--mati" aria-hidden="true"></span><span class="rls__teks">RLS mati</span></span>
+              <span class="ket"><span class="titik" aria-hidden="true"></span><span class="ket__teks">Dapat dibaca tanpa login</span></span>
+            </li>
+            <li class="tabel">
+              <span class="tabel__nama"><Ikon nama="Basis Data" ukuran={20} /><code>pesanan</code></span>
+              <span class="rls"><span class="sakelar" aria-hidden="true"></span><span class="rls__teks">RLS aktif</span></span>
+              <span class="ket"><Cek /><span class="ket__teks">Hanya milik sendiri</span></span>
+            </li>
+            <li class="tabel">
+              <span class="tabel__nama"><Ikon nama="Basis Data" ukuran={20} /><code>pengembalian_dana</code></span>
+              <span class="rls"><span class="sakelar" aria-hidden="true"></span><span class="rls__teks">RLS aktif</span></span>
+              <span class="ket"><Cek /><span class="ket__teks">Hanya staf</span></span>
+            </li>
+            <li class="tabel">
+              <span class="tabel__nama"><Ikon nama="Basis Data" ukuran={20} /><code>produk</code></span>
+              <span class="rls"><span class="sakelar" aria-hidden="true"></span><span class="rls__teks">RLS aktif</span></span>
+              <span class="ket"><Cek /><span class="ket__teks">Terbuka sesuai tujuan</span></span>
+            </li>
+          </ul>
+        </Jendela>
+      </KartuPeriksa>
+
+      <!-- 2 -->
+      <KartuPeriksa susunan="demo-atas" class="k2">
+        <Fragment slot="teks"><strong>Kunci rahasia.</strong> Kami mencari kunci yang ikut terkirim ke browser atau tertinggal di riwayat kode.</Fragment>
+        <div class="env">
+          <p class="env__tab"><Ikon nama="Kunci" ukuran={16} /><code>.env.production</code></p>
+          <div class="env__isi">
+            <pre class="env__kode"><code><span class="l1"><span class="merah">NEXT_PUBLIC_</span>SUPABASE_SERVICE_ROLE_KEY=</span><span class="l2 redup">eyJh••••••••••••</span></code></pre>
+            <p class="env__temuan"><span class="titik titik--sejajar" aria-hidden="true"></span><span>Awalan NEXT_PUBLIC_ membuat nilai ini terbaca di peramban</span></p>
+            <p class="env__kaki"><Ikon nama="Gembok" ukuran={16} /><span>Nilai kunci disamarkan di rapor</span></p>
+          </div>
+        </div>
+      </KartuPeriksa>
+
+      <!-- 3 -->
+      <KartuPeriksa class="k3">
+        <Fragment slot="teks"><strong>Login dan hak akses.</strong> Kami mengecek apakah setiap orang hanya bisa membuka data yang menjadi haknya.</Fragment>
+        <Jendela judul="Pemeriksaan di server">
+          <ul class="daftar daftar--rute">
+            <li class="rute">
+              <span class="rute__ikon"><Ikon nama="Gembok" ukuran={18} /></span>
+              <span class="rute__teks"><code>/akun/pesanan</code><small>Sesi dicek</small></span>
+              <Cek />
+            </li>
+            <li class="rute rute--bahaya">
+              <span class="rute__ikon"><Ikon nama="Peringatan" ukuran={18} /></span>
+              <span class="rute__teks"><code>/api/pesanan/[id]</code><small>Pemilik data tidak dicek</small></span>
+              <span class="titik" aria-hidden="true"></span>
+            </li>
+            <li class="rute rute--bahaya">
+              <span class="rute__ikon"><Ikon nama="Peringatan" ukuran={18} /></span>
+              <span class="rute__teks"><code>hapusAlamat()</code><small>Sesi tidak dicek</small></span>
+              <span class="titik" aria-hidden="true"></span>
+            </li>
+          </ul>
+        </Jendela>
+      </KartuPeriksa>
+
+      <!-- 4 -->
+      <KartuPeriksa susunan="baris" class="k4">
+        <Fragment slot="teks"><strong>Data dari user.</strong> Kami <br class="br-lebar" />mengecek apakah server <br class="br-lebar" />memeriksa ulang data dari <br class="br-lebar" />browser sebelum memakainya.</Fragment>
+        <div class="berkas">
+          <p class="berkas__nama"><Ikon nama="Kode" ukuran={16} /><code>app/api/pesanan/route.ts</code></p>
+          <pre class="kode"><code><span class="baris">const &#123; produkId, <b class="merah">harga</b> &#125; =<span class="d"> </span><span class="m">{"\n  "}</span>await request.json()</span><span class="baris baris--redup">await supabase.from('pesanan')</span><span class="baris baris--sorot">  .insert(&#123;<span class="d"> </span><span class="m">{"\n    "}</span>produk_id: produkId,<span class="d"> </span><span class="m">{"\n    "}</span>total: <b class="merah">harga</b> &#125;)</span></code></pre>
+          <p class="berkas__temuan"><span class="titik" aria-hidden="true"></span>Total pesanan memakai harga dari peramban</p>
+        </div>
+      </KartuPeriksa>
+
+      <!-- 5 -->
+      <KartuPeriksa class="k5">
+        <Fragment slot="teks"><strong>Komponen luar.</strong> Kami mencocokkan versi paket kode Anda dengan catatan celah yang sudah diketahui.</Fragment>
+        <Jendela judul="Paket terpasang">
+          <ul class="daftar daftar--paket">
+            <li class="paket paket--bahaya">
+              <span class="paket__nama"><code>contoh-olah-gambar</code><small class="ket ket--bahaya"><span class="titik" aria-hidden="true"></span>Ada kerentanan</small></span>
+              <code class="versi versi--bahaya">1.4.2</code>
+            </li>
+            <li class="paket">
+              <span class="paket__nama"><code>contoh-ekspor-pdf</code><small class="ket"><Cek />Tidak ada catatan</small></span>
+              <code class="versi">0.9.0</code>
+            </li>
+            <li class="paket">
+              <span class="paket__nama"><code>contoh-format-rupiah</code><small class="ket"><Cek />Tidak ada catatan</small></span>
+              <code class="versi">2.0.1</code>
+            </li>
+          </ul>
+        </Jendela>
+      </KartuPeriksa>
+
+      <!-- 6 -->
+      <KartuPeriksa susunan="demo-atas" class="k6">
+        <Fragment slot="teks"><strong>Aturan usaha.</strong> Kami membaca <br class="br-lebar br-ponsel" />aturan yang berjalan di kode, <br class="br-lebar br-ponsel" />lalu mencocokkannya <br class="br-lebar br-ponsel" />dengan jawaban Anda.</Fragment>
+        <Jendela judul="Dugaan dari kode">
+          <ul class="daftar daftar--aturan">
+            <li class="aturan aturan--tunggu">
+              <span class="aturan__teks aturan__teks--tebal">Semua staf menyetujui pengembalian dana</span>
+              <small class="ket ket--terang"><span class="cincin" aria-hidden="true"></span>Menunggu jawaban</small>
+            </li>
+            <li class="aturan">
+              <span class="aturan__teks">Diskon kasir paling tinggi 10 persen</span>
+              <small class="ket"><Cek />Dikonfirmasi</small>
+            </li>
+            <li class="aturan aturan--garis">
+              <span class="aturan__teks">Pesanan batal hanya sebelum dikirim</span>
+              <small class="ket"><Cek />Dikonfirmasi</small>
+            </li>
+          </ul>
+        </Jendela>
+      </KartuPeriksa>
+
+      <!-- 7 -->
+      <KartuPeriksa susunan="demo-atas" class="k7">
+        <Fragment slot="teks"><strong>Data pribadi.</strong> Kami mengaitkan temuan dengan UU PDP sebagai indikasi teknis. Tafsir hukumnya tetap untuk ahli hukum.</Fragment>
+        <Jendela judul="UU No. 27 Tahun 2022">
+          <ul class="daftar daftar--pasal">
+            <li class="pasal pasal--awal"><span class="pasal__no">Pasal 36</span><span class="rel" aria-hidden="true"></span><span class="pasal__isi"><span class="pasal__judul">Nomor telepon muncul di log</span><small>Ada indikasi</small></span></li>
+            <li class="pasal"><span class="pasal__no">Pasal 39</span><span class="rel" aria-hidden="true"></span><span class="pasal__isi"><span class="pasal__judul">Tabel <code>users</code> tanpa RLS</span><small>Ada indikasi</small></span></li>
+            <li class="pasal pasal--akhir"><span class="pasal__no">Pasal 43</span><span class="rel rel--terang" aria-hidden="true"></span><span class="pasal__isi"><span class="pasal__judul">Fitur hapus akun</span><small>Ditemukan</small></span></li>
+          </ul>
+        </Jendela>
+      </KartuPeriksa>
+    </div>
+
+    <p class="t-kecil w-abu catatan">Cuplikan di kartu adalah contoh rekaan yang berdiri sendiri, termasuk nama paketnya.</p>
+  </div>
 </section>
+
+<style>
+  .br-lebar { display: none; }
+  @media (min-width: 1360px) { .br-lebar { display: inline; } .kisi :global(.k4 .kartu-periksa__teks), .kisi :global(.k6 .kartu-periksa__teks) { text-wrap: wrap; } }
+  @media (max-width: 767.98px) { .br-ponsel { display: inline; } .kisi :global(.k6 .kartu-periksa__teks) { text-wrap: wrap; } }
+  .br-desktop { display: none; }
+  @media (min-width: 768px) { .br-desktop { display: inline; } }
+  #yang-diperiksa :global(.kepala-bagian__judul) { text-wrap: wrap; }
+
+  .isi-kisi { display: flex; flex-direction: column; gap: 16px; }
+  .kisi { display: flex; flex-direction: column; gap: 16px; }
+  .catatan { margin: 0; }
+
+  /* Desktop: tiga kolom sama lebar, baris mengikuti desain (388/110/308/138/270 dengan celah 20). Kartu 1 dan 4 mengisi dua kolom. */
+  @media (min-width: 768px) {
+    .isi-kisi { gap: 28px; }
+    .kisi {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(388px, auto) 20px minmax(110px, auto) 20px minmax(308px, auto) 20px minmax(138px, auto) 20px minmax(270px, auto);
+      column-gap: 20px;
+      row-gap: 0;
+    }
+    .kisi :global(.k1) { grid-column: 1 / 3; grid-row: 1 / 4; }
+    .kisi :global(.k2) { grid-column: 3; grid-row: 1; }
+    .kisi :global(.k3) { grid-column: 1; grid-row: 5 / 8; }
+    .kisi :global(.k4) { grid-column: 1 / 3; grid-row: 9; }
+    .kisi :global(.k5) { grid-column: 3; grid-row: 3 / 6; }
+    .kisi :global(.k6) { grid-column: 2; grid-row: 5 / 8; }
+    .kisi :global(.k7) { grid-column: 3; grid-row: 7 / 10; }
+    .kisi :global(.k1 .kartu-periksa__teks) { max-width: 600px; font-size: 24px; line-height: 31px; font-weight: 500; letter-spacing: -0.025em; }
+    .kisi :global(.k1 .kartu-periksa__teks strong) { font-weight: 600; }
+  }
+  @media (min-width: 768px) {
+    .kisi :global(.k1) { --kilau: 0.18; }
+    .kisi :global(.k1) { padding: 31px 27px 39px; }
+    .kisi :global(.k1 .kartu-periksa__demo) { padding-bottom: 15px; }
+  }
+
+  /* Desain memakai pembungkusan seimbang pada kartu 4 dan 6 */
+  .kisi :global(.k4 .kartu-periksa__teks), .kisi :global(.k6 .kartu-periksa__teks) { text-wrap: balance; }
+
+  /* Cuplikan umum */
+  code, pre { font-family: var(--font-kode); }
+  .daftar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .titik { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--koral); }
+  .cincin { flex: none; display: inline-block; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 1.2px dashed currentColor; }
+  small { font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu); }
+  .ket { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu); }
+  .ket--bahaya { color: var(--krem); font-weight: 600; }
+  .ket--terang { color: var(--krem); }
+
+  /* 1 Tabel. Desktop: kolom 232/148/sisa, baris 56 px; baris temuan menjorok 30 px keluar jendela. */
+  .tabel { display: grid; grid-template-columns: 232px 148px minmax(0, 1fr); align-items: center; box-sizing: border-box; height: 56px; border-bottom: 1px solid var(--garis); font-size: 14px; line-height: 21px; color: var(--abu); }
+  .tabel:last-child { border-bottom: 0; }
+  .tabel__nama { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--krem); }
+  .tabel__nama code { font-size: 13px; overflow-wrap: anywhere; }
+  .tabel__nama :global(svg) { flex: none; color: var(--abu); }
+  .rls { display: inline-flex; align-items: center; gap: 10px; }
+  .sakelar { position: relative; flex: none; width: 29px; height: 18px; border-radius: 9px; background: var(--krem); }
+  .sakelar::after { content: ""; position: absolute; top: 3px; left: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--tinta); }
+  .sakelar--mati { background: none; box-shadow: inset 0 0 0 1.5px var(--koral); }
+  .sakelar--mati::after { left: 3px; background: var(--koral); }
+  .tabel .ket { gap: 12px; font-size: 14px; line-height: 21px; font-weight: 400; }
+  .tabel--bahaya { height: 76px; margin: 1px -30px 3px; padding: 0 30px; border: 0; box-shadow: inset 0 0 0 1.5px var(--koral); border-radius: 16px; background: linear-gradient(to right, #33262a, #2a2a32); color: var(--krem); }
+  .tabel--bahaya .tabel__nama code { font-size: 17px; }
+  .tabel--bahaya .tabel__nama :global(svg) { color: var(--krem); }
+  .tabel--bahaya .rls__teks { font-weight: 600; color: var(--krem); }
+  .tabel--bahaya .ket { color: var(--krem); }
+  .tabel--bahaya .ket__teks { font-size: 16px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }
+  .tabel--bahaya .titik { width: 9px; height: 9px; }
+
+  /* 2 Berkas .env */
+  .env { display: flex; flex-direction: column; }
+  .env__tab { display: flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0; padding: 10px 16px 10px 14px; border-radius: 14px 14px 0 0; background: var(--permukaan); font-size: 12px; line-height: 19px; color: var(--krem); }
+  .env__isi { border-radius: 0 16px 16px 16px; background: var(--permukaan); overflow: hidden; }
+  .env__kode { margin: 0; padding: 14px 16px; font-size: 12px; line-height: 19px; color: var(--krem); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .env__kode code { display: block; }
+  .env__kode .l1, .env__kode .l2 { display: block; }
+  .env__kode .l2 { margin-top: 2px; }
+  .merah { color: var(--koral); font-weight: 400; }
+  .redup { color: var(--abu); }
+  .env__temuan span:last-child { text-wrap: balance; }
+  .env__temuan { display: flex; gap: 10px; margin: 0; padding: 12px 16px; background: rgb(255 75 51 / 0.122); font-size: 12px; line-height: 17px; font-weight: 600; color: var(--krem); }
+  .titik--sejajar { margin-top: 5px; }
+  .env__kaki { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px 14px; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--abu); }
+  .env__kaki :global(svg) { flex: none; }
+
+  /* 3 Rute */
+  .daftar--rute { gap: 8px; padding: 10px 0 4px; }
+  .rute { display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 61px; padding: 10px 14px 10px 10px; border: 1px solid var(--garis); border-radius: 14px; background: rgb(255 255 255 / 0.031); color: var(--abu); }
+  .rute__ikon { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; border-radius: 50%; background: var(--garis); color: var(--krem); }
+  .rute--bahaya .rute__ikon { background: none; border: 1.5px solid var(--koral); color: var(--koral); }
+  .rute__teks { flex: 1 1 0; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rute__teks code { font-size: 13px; line-height: 21px; color: var(--krem); overflow-wrap: anywhere; }
+  .rute--bahaya small { font-weight: 600; color: var(--krem); }
+  .rute :global(.cek), .rute .titik { margin-right: 1px; }
+
+  /* 4 Berkas route.ts */
+  .berkas { overflow: hidden; border: 1px solid transparent; border-radius: 16px; background-color: var(--permukaan); background-image: linear-gradient(var(--permukaan), var(--permukaan)), linear-gradient(180deg, rgb(247 244 238 / 0.349) 0%, rgb(247 244 238 / 0.141) 30%, rgb(247 244 238 / 0.031) 85%); background-origin: border-box; background-clip: padding-box, border-box; }
+  .berkas__nama { display: flex; align-items: center; gap: 8px; margin: 0; padding: 11px 16px 12px 14px; font-size: 12px; line-height: 19px; color: var(--abu); border-bottom: 1px solid var(--garis); }
+  .berkas__nama :global(svg) { flex: none; }
+  .kode { margin: 0; padding: 12px 0; font-size: 13px; line-height: 21px; color: var(--krem); }
+  .kode code { display: block; }
+  .kode .baris { display: block; box-sizing: border-box; padding: 4px 18px 4px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kode .baris--redup { color: var(--abu); }
+  .kode .baris--sorot { padding-left: 14px; border-left: 2px solid var(--koral); background: rgb(255 75 51 / 0.12); }
+  .kode b { font-weight: 700; }
+  .kode .m { display: none; }
+  .berkas__temuan { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px 13px; border-top: 1px solid var(--garis); font-size: 12px; line-height: 17px; font-weight: 600; color: var(--krem); }
+
+  /* 5 Paket */
+  .daftar--paket > li { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; min-height: 62px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .daftar--paket > li:last-child { border-bottom: 0; min-height: 61px; }
+  .paket__nama { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--abu); }
+  .paket__nama code { font-size: 13px; line-height: 21px; overflow-wrap: anywhere; }
+  .paket--bahaya .paket__nama code { color: var(--krem); }
+  .versi { flex: none; box-sizing: border-box; padding: 4px 9px; border-radius: 8px; background: var(--garis); color: var(--abu); font-size: 12px; line-height: 19px; }
+  .versi--bahaya { background: none; border: 1px solid var(--koral); padding: 3px 8px; color: var(--krem); }
+
+  /* 6 Aturan */
+  .daftar--aturan { gap: 10px; padding: 10px 0 2px; }
+  .aturan { display: flex; flex-direction: column; gap: 3px; padding: 0 14px; }
+  .aturan__teks { font-size: 14px; line-height: 21px; color: var(--krem); }
+  .aturan__teks--tebal { font-weight: 600; text-wrap: balance; }
+  .aturan--tunggu { gap: 6px; padding: 12px 14px; border: 1px dashed var(--abu); border-radius: 14px; background: rgb(255 255 255 / 0.039); }
+  .aturan--garis { position: relative; margin-top: 11px; }
+  .aturan--garis::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 1px; background: var(--garis); }
+  .aturan--garis { padding-top: 0; }
+
+  /* 7 Pasal */
+  .daftar--pasal { padding-top: 8px; }
+  .pasal { display: flex; align-items: flex-start; gap: 12px; min-height: 64px; }
+  .pasal--akhir { min-height: 50px; }
+  .pasal__no { flex: none; box-sizing: border-box; width: 58px; padding: 8px 0 0 8px; font-size: 12px; line-height: 17px; font-weight: 600; color: var(--krem); }
+  .rel { position: relative; flex: none; align-self: stretch; width: 9px; }
+  .rel::before { content: ""; position: absolute; left: 4px; width: 1px; top: 0; bottom: 0; background: var(--titik); }
+  .pasal--awal .rel::before { top: 16px; }
+  .pasal--akhir .rel::before { bottom: auto; height: 16px; }
+  .rel::after { content: ""; position: absolute; left: 0; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--koral); }
+  .rel--terang::after { background: var(--krem); }
+  .pasal__isi { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding-top: 6px; }
+  .pasal__judul { font-size: 14px; line-height: 21px; color: var(--krem); }
+  .pasal__judul code { font-size: 13px; }
+
+  @media (max-width: 767.98px) {
+    #yang-diperiksa :global(.kepala-bagian) { gap: 20px; }
+    #yang-diperiksa :global(.kepala-bagian__isi) { text-wrap: balance; }
+    .tabel { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nama rls" "ket ket"; align-items: center; row-gap: 2px; height: auto; padding: 10px 0; }
+    .tabel:last-child { padding-bottom: 10px; }
+    .tabel__nama { grid-area: nama; gap: 8px; }
+    .tabel__nama :global(svg) { display: none; }
+    .rls { grid-area: rls; gap: 8px; }
+    .rls__teks { font-size: 12px; line-height: 17px; font-weight: 500; }
+    .tabel .ket { grid-area: ket; font-size: 12px; line-height: 17px; font-weight: 500; }
+    .tabel .ket :global(.cek) { display: none; }
+    .tabel--bahaya { grid-template-areas: "nama rls" "ket ket"; row-gap: 8px; height: auto; margin: 10px 0 2px; padding: 13.5px 15.5px; border-radius: 14px; background: #33262a; }
+    .tabel--bahaya .tabel__nama :global(svg) { display: block; }
+    .tabel--bahaya .tabel__nama code { font-size: 15px; }
+    .tabel--bahaya .rls__teks { font-size: 12px; line-height: 17px; }
+    .tabel--bahaya .ket { gap: 10px; }
+    .tabel--bahaya .ket__teks { font-size: 14px; line-height: 21px; letter-spacing: 0; }
+    .tabel__nama :global(svg) { display: block; }
+    .tabel:not(.tabel--bahaya) .tabel__nama :global(svg) { display: none; }
+    .tabel:not(.tabel--bahaya) .tabel__nama { gap: 0; }
+    .rute { min-height: 61px; }
+    .pasal { gap: 9px; }
+    .pasal__no { width: 49px; }
+    .kode .d { display: none; }
+    .kode .m { display: inline; }
+    .env__kode { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+  }
+</style>

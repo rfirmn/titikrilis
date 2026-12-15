@@ -1,7 +1,117 @@
 ---
-// 11 Tanya jawab
-// Milik: agen bagian ini. Id jangkar `tanya-jawab` tetap. Boleh menambah <style>, skrip, dan komponen sendiri; jangan ubah token/komponen bersama.
+// 11 Tanya jawab. Tanpa JavaScript semua jawaban terbaca; tinggi panel siap dianimasikan (grid 0fr/1fr).
+import KepalaBagian from "../components/KepalaBagian.astro";
+import Ikon from "../components/Ikon.astro";
+const faq = [
+  ["Apakah saya harus membuka kode?", "Untuk Audit Surface, tidak. Audit Medium butuh akses baca ke repositori GitHub yang Anda pilih, dan akses itu tidak bisa dipakai untuk mengubah kode. Audit Mendalam juga butuh lingkungan uji."],
+  ["Apa yang saya dapat dari audit gratis?", "Anda mendapat rapor ringkas tentang bagian yang terlihat dari luar, misalnya HTTPS, header keamanan, dan berkas JavaScript publik. Kode dan aturan usaha belum diperiksa. Rincian rapor terbuka setelah Anda membuktikan aplikasi itu milik Anda, misalnya lewat DNS."],
+  ["Apakah data saya dikirim ke AI?", "Audit Surface tidak memakai agen AI. Mulai Audit Medium, data pribadi dan kunci rahasia disamarkan sebelum dikirim ke penyedia AI yang Anda setujui. Masa simpan dan penghapusan kode disepakati sebelum audit; lokasi penyimpanan dan pemrosesannya belum kami tetapkan."],
+  ["Kalau sudah diaudit, apakah aplikasi saya pasti aman?", "Tidak ada audit yang bisa menjanjikan itu. Rapor berlaku untuk satu versi dan mencantumkan area yang sudah dan belum diperiksa. Indikasi UU PDP juga tidak menggantikan pendapat ahli hukum."],
+  ["Aplikasi seperti apa yang didukung?", "Audit yang membaca kode baru mendukung Next.js dan Supabase di GitHub. Teknologi berikutnya dipilih dari permintaan selama pilot. Aplikasi seluler belum termasuk."],
+  ["Aplikasi saya sudah dipakai user. Masih bisa diaudit?", "Bisa, misalnya setelah fitur, hak akses, atau pembayaran berubah. Uji serangan pada Audit Mendalam hanya dijalankan di lingkungan uji, dengan data buatan dan izin tertulis. Data di aplikasi yang sedang dipakai user tidak diubah."],
+  ["Siapa yang memperbaiki temuannya?", "Pada Audit Medium, Anda atau pengembang memperbaikinya dengan rencana dari rapor, lalu memakai satu audit ulang. Pada Audit Mendalam, AI menyiapkan perubahan kode yang baru diterapkan setelah Anda setuju."],
+  ["Apa artinya masa pilot?", "TitikRilis masih tahap awal, jadi harga dan cakupannya bisa berubah. Audit Mendalam belum dibuka. Selama pilot, hasil AI pada sedikitnya dua proyek akan dibandingkan dengan pemeriksaan auditor manusia."],
+];
 ---
 
-<section id="tanya-jawab" class="bagian">
+<section id="tanya-jawab" class="bagian" aria-labelledby="tanya-jawab-judul">
+  <div class="dua">
+    <span class="cahaya" aria-hidden="true"></span>
+    <KepalaBagian idJudul="tanya-jawab-judul">Yang perlu Anda tahu <br class="desk" />sebelum kami mulai</KepalaBagian>
+    <div class="faq" data-faq>
+      {faq.map(([t, j], i) => (
+        <div class:list={["butir", { buka: i === 0 }]} data-butir>
+          <h3 class="butir__t">
+            <button type="button" class="butir__tombol" id={`faq-t-${i}`} aria-controls={`faq-j-${i}`} data-tombol>
+              <span class="butir__tanya">{t}</span>
+              <span class="ik" aria-hidden="true"><Ikon nama="Tambah" ukuran={20} class="plus" /><Ikon nama="Kurang" ukuran={20} class="minus" /></span>
+            </button>
+          </h3>
+          <div class="butir__panel" id={`faq-j-${i}`} role="region" aria-labelledby={`faq-t-${i}`}>
+            <div class="butir__dalam"><p class="t-isi w-abu">{j}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
+
+<script>
+  import "../scripts/tanya-jawab";
+</script>
+
+<style>
+  /* Nilai dari frame 435 (desktop) dan 449 (ponsel) */
+  #tanya-jawab { overflow-x: clip; }
+  .dua { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 660px); gap: 48px; width: 100%; align-items: start; }
+  .cahaya {
+    position: absolute;
+    left: 300px;
+    top: -60px;
+    width: 1020px;
+    height: 760px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(247 244 238 / 0.161) 0%, rgb(247 244 238 / 0.051) 50%, rgb(247 244 238 / 0) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dua > :global(.kepala-bagian), .faq { position: relative; z-index: 1; }
+  .faq { display: flex; flex-direction: column; gap: 12px; }
+  .butir {
+    position: relative;
+    border-radius: 20px;
+    background: rgb(23 23 27 / 0.902);
+    box-shadow: inset 0 0 0 1px var(--garis);
+  }
+  .butir.buka { background: rgb(28 28 33 / 0.949); box-shadow: none; }
+  .butir.buka::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(ellipse 80% 160% at 100% 0%, rgb(247 244 238 / 0.8) 0%, rgb(247 244 238 / 0.302) 50%, rgb(247 244 238 / 0.141) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .butir__t { margin: 0; }
+  .butir__tombol {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 24px;
+    text-align: left;
+    color: var(--krem);
+    background: none;
+    border: 0;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  .butir__tanya { text-wrap: balance; font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; }
+  .butir.buka .butir__tombol { padding-bottom: 0; }
+  .butir__panel { display: grid; grid-template-rows: 1fr; }
+  .butir__dalam { overflow: hidden; min-height: 0; padding: 12px 68px 26px 24px; }
+  .butir__dalam p { margin: 0; }
+  :global(html.js) .butir:not(.buka) .butir__tombol { padding-bottom: 23px; }
+  :global(html.js) .butir:not(.buka) .butir__panel { grid-template-rows: 0fr; visibility: hidden; }
+  :global(html.js) .butir:not(.buka) .butir__dalam { padding-top: 0; padding-bottom: 0; }
+  .ik { display: grid; flex: none; }
+  .ik > :global(*) { grid-area: 1 / 1; }
+  .butir.buka .ik :global(.plus), .butir:not(.buka) .ik :global(.minus) { display: none; }
+  :global(html:not(.js)) .ik { display: none; }
+  @media (max-width: 767.98px) {
+    .dua { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .cahaya { display: none; }
+    .faq { gap: 10px; }
+    .butir.buka::before { background: radial-gradient(ellipse 100% 120% at 100% 0%, rgb(247 244 238 / 0.8) 0%, rgb(247 244 238 / 0.302) 50%, rgb(247 244 238 / 0.141) 100%); }
+    .butir__tombol { gap: 16px; padding: 18px 18px 18px 20px; }
+    .butir__tanya { font-size: 16px; line-height: 25px; letter-spacing: -0.01em; }
+    .butir__dalam { padding: 10px 26px 22px 20px; }
+    :global(html.js) .butir:not(.buka) .butir__tombol { padding-bottom: 19px; }
+    .desk { display: none; }
+  }
+</style>
