@@ -48,18 +48,23 @@ const atribut = tujuan ? { href: tujuan, "data-cta": cta ? "" : undefined } : { 
   .tombol--penuh { display: flex; width: 100%; }
   .tombol__teks { text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 
+  /* Sorot: 180 ms easeOut, hanya perangkat dengan hover */
+  .tombol { transition: background-color 180ms ease-out, border-color 180ms ease-out; }
+  .tombol__teks { text-decoration-line: underline; text-decoration-color: transparent; transition: text-decoration-color 180ms ease-out; }
+  @media (prefers-reduced-motion: reduce) { .tombol, .tombol__teks { transition: none; } }
+
   .tombol--utama { background: var(--koral); color: var(--tinta); }
-  .tombol--utama:hover { background: var(--koral-sorot); }
+  @media (hover: hover) { .tombol--utama:hover { background: var(--koral-sorot); } }
 
   .tombol--kedua { background: var(--permukaan); color: var(--krem); border: 1px solid var(--garis); padding: 0 23px; }
-  .tombol--kedua:hover { background: var(--permukaan-sorot); border-color: var(--titik); }
+  @media (hover: hover) { .tombol--kedua:hover { background: var(--permukaan-sorot); border-color: var(--titik); } }
 
   .tombol--teks { background: transparent; color: var(--krem); padding: 0 12px; }
-  .tombol--teks:hover .tombol__teks { text-decoration-line: underline; }
+  @media (hover: hover) { .tombol--teks:hover .tombol__teks { text-decoration-color: currentColor; } }
 
   .tombol--kedua-krem { background: var(--krem-redup); color: var(--tinta); border: 1px solid var(--garis-terang); padding: 0 23px; --fokus: var(--tinta); }
-  .tombol--kedua-krem:hover { background: var(--garis-terang); }
+  @media (hover: hover) { .tombol--kedua-krem:hover { background: var(--garis-terang); } }
 
   .tombol--teks-krem { background: transparent; color: var(--tinta); padding: 0 12px; --fokus: var(--tinta); }
-  .tombol--teks-krem:hover .tombol__teks { text-decoration-line: underline; }
+  @media (hover: hover) { .tombol--teks-krem:hover .tombol__teks { text-decoration-color: currentColor; } }
 </style>

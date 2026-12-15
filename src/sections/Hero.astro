@@ -8,6 +8,8 @@
 //     .hero__temuan     6 titik koral, tiap satu: .hero__temuan[data-temuan="1..6"] (cincin + titik)
 //     .hero__penanda    papan nama bertambat pada temuan 1 dan 2 (data-temuan="1|2")
 // Id jangkar `hero` tetap.
+// Motion: CSS murni (tanpa skrip), hanya di bawah html.js, dari keadaan 2 ke 3 (500 ms easeIn) lalu 4 (600 ms easeOut).
+// Tanpa JS atau gerak dikurangi: langsung keadaan akhir (4). Desain: desktop 1111, ponsel 21191.
 import Tombol from "../components/Tombol.astro";
 import TakikTepi from "../components/TakikTepi.astro";
 import LabelBagian from "../components/LabelBagian.astro";
@@ -114,6 +116,52 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
     overflow: hidden;
   }
   .hanya-pons { display: none; }
+
+  /* Motion sapuan. Keadaan 2 -> 3 = 0-45,4545% (500 ms easeIn), 3 -> 4 = sisanya (600 ms easeOut). Skala dihitung dari ukuran lingkaran di desain. */
+  .hero__sapuan { --lk0: 0.2; --lk1: 0.66667; --gl0: 0.07442; --gl1: 0.62016; --geser: -12px; }
+  @media (max-width: 767.98px) {
+    .hero__sapuan { --lk0: 0.27273; --lk1: 0.63636; --gl0: 0.15; --gl1: 0.625; --geser: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .hero__gelombang { animation: hero-gelombang 1100ms linear both; }
+    :global(html.js) .hero__lengkung-isi { animation: hero-lengkung 1100ms linear both; }
+    :global(html.js) .hero__titik-menyala { animation: hero-titik 1100ms linear both; }
+    :global(html.js) .hero__temuan { animation: hero-temuan-akhir 1100ms linear both; }
+    :global(html.js) .hero__temuan[data-temuan="3"], :global(html.js) .hero__temuan[data-temuan="4"] { animation-name: hero-temuan-awal; }
+    :global(html.js) .hero__penanda { animation: hero-penanda 1100ms linear both; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+    :global(html.js) .hero__temuan[data-temuan="1"] { animation-name: hero-temuan-awal; }
+    :global(html.js) .hero__temuan[data-temuan="3"], :global(html.js) .hero__temuan[data-temuan="4"] { animation-name: hero-temuan-akhir; }
+  }
+  @keyframes hero-gelombang {
+    0% { scale: var(--gl0); animation-timing-function: ease-in; }
+    45.4545% { scale: var(--gl1); animation-timing-function: ease-out; }
+    100% { scale: 1; }
+  }
+  @keyframes hero-lengkung {
+    0% { scale: var(--lk0); animation-timing-function: ease-in; }
+    45.4545% { scale: var(--lk1); animation-timing-function: ease-out; }
+    100% { scale: 1; }
+  }
+  /* Titik menyala tidak ikut mengecil: hanya lingkaran pemotongnya yang tumbuh */
+  @keyframes hero-titik {
+    0% { clip-path: circle(calc(var(--lk0) * 50%) at 50% 50%); animation-timing-function: ease-in; }
+    45.4545% { clip-path: circle(calc(var(--lk1) * 50%) at 50% 50%); animation-timing-function: ease-out; }
+    100% { clip-path: circle(50% at 50% 50%); }
+  }
+  @keyframes hero-temuan-awal {
+    0% { opacity: 0; animation-timing-function: ease-in; }
+    45.4545%, 100% { opacity: 1; }
+  }
+  @keyframes hero-temuan-akhir {
+    0%, 45.4545% { opacity: 0; animation-timing-function: ease-out; }
+    100% { opacity: 1; }
+  }
+  @keyframes hero-penanda {
+    0%, 45.4545% { opacity: 0; translate: var(--geser) 0; animation-timing-function: ease-out; }
+    100% { opacity: 1; translate: 0 0; }
+  }
 
   /* Lapisan sorotan */
   .hero__sorotan { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }

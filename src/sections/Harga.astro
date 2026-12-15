@@ -22,7 +22,7 @@ const mailto = (n: string) => `mailto:firmanrio59@gmail.com?subject=${encodeURIC
   <div class="pilihan">
     <div class="tiga">
       {paket.map((p) => (
-        <article class={`kartu kartu--${p.kunci}`}>
+        <article class={`kartu kartu--${p.kunci} kartu-sorot`}>
           <div class="kepala">
             <h3 class="t-judul-kartu w-krem">{p.nama}</h3>
             <p class="harga"><span class="t-harga w-krem">{p.harga}</span><span class="t-isi w-abu">{p.satuan}</span></p>
@@ -45,7 +45,7 @@ const mailto = (n: string) => `mailto:firmanrio59@gmail.com?subject=${encodeURIC
       ))}
     </div>
 
-    <article class="kartu kartu--langganan">
+    <article class="kartu kartu--langganan kartu-sorot">
       <div class="kepala">
         <h3 class="t-judul-kartu w-krem">{langganan.nama}</h3>
         <p class="harga"><span class="t-harga w-krem">{langganan.harga}</span><span class="t-isi w-abu">{langganan.satuan}</span></p>
@@ -125,7 +125,7 @@ const mailto = (n: string) => `mailto:firmanrio59@gmail.com?subject=${encodeURIC
   .wadah-tombol { display: flex; }
   .wadah-tombol > :global(.tombol) { width: 100%; }
   .kartu :global(.tombol-medium) { background: var(--permukaan-sorot); border-color: var(--krem); }
-  .kartu :global(.tombol-medium:hover) { border-color: var(--krem); }
+  @media (hover: hover) { .kartu :global(.tombol-medium:hover) { border-color: var(--krem); } }
   .daftar { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .daftar li { text-wrap: pretty; display: flex; gap: 12px; align-items: flex-start; }
   .centang { flex: none; display: flex; align-items: center; justify-content: center; width: 18px; height: 25px; }

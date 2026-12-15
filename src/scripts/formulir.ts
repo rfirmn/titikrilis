@@ -1,3 +1,5 @@
+import { gerakDikurangi } from "./gerak";
+
 // Formulir alamat: hanya validasi. Tanpa jaringan, tanpa penyimpanan.
 const KOSONG = "Masukkan alamat web aplikasi Anda.";
 const FORMAT = "Alamat belum lengkap. Contoh: https://aplikasianda.example";
@@ -25,6 +27,8 @@ if (form) {
     input.setAttribute("aria-invalid", galat ? "true" : "false");
     pesan.textContent = galat || BENAR;
     pesan.classList.toggle("galat", !!galat);
+    // Pesan muncul 180 ms easeOut (gerak dikurangi: seketika)
+    if (!gerakDikurangi()) pesan.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
     if (galat) input.focus();
   });
   input.addEventListener("input", () => {

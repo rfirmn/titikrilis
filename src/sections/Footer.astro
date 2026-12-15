@@ -51,7 +51,9 @@ const grup = [
   .kelompok h2 { margin: 0; }
   .kelompok ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .kelompok a { display: flex; align-items: center; height: 36px; }
-  .kelompok a:hover { color: var(--krem); }
+  .kelompok a { transition: color 180ms ease-out; }
+  @media (hover: hover) { .kelompok a:hover { color: var(--krem); } }
+  @media (prefers-reduced-motion: reduce) { .kelompok a { transition: none; } }
   .bawah { display: flex; justify-content: space-between; gap: 24px; padding-top: 28px; box-shadow: inset 0 1px 0 var(--garis); }
   .bawah p { margin: 0; }
 

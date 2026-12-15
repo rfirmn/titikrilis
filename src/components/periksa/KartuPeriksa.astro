@@ -9,7 +9,7 @@ interface Props {
 const { susunan = "teks-atas", class: kelas } = Astro.props;
 ---
 
-<article class:list={["kartu-periksa", `kartu-periksa--${susunan}`, kelas]}>
+<article class:list={["kartu-periksa", "kartu-sorot", `kartu-periksa--${susunan}`, kelas]}>
   <p class="kartu-periksa__teks"><slot name="teks" /></p>
   <div class="kartu-periksa__demo"><slot /></div>
 </article>
@@ -31,9 +31,7 @@ const { susunan = "teks-atas", class: kelas } = Astro.props;
       linear-gradient(to top, rgb(247 244 238 / 0.4) 0%, rgb(247 244 238 / 0.122) 35%, rgb(247 244 238 / 0.051) 100%);
     background-origin: border-box;
     background-clip: padding-box, padding-box, border-box;
-    transition: filter 0.2s;
   }
-  .kartu-periksa:hover, .kartu-periksa:focus-within { filter: brightness(1.12); }
   .kartu-periksa__teks { margin: 0; font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; color: var(--abu); }
   .kartu-periksa__teks :global(strong) { color: var(--krem); font-weight: 600; }
   .kartu-periksa__demo { min-width: 0; }

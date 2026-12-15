@@ -62,9 +62,16 @@ const faq = [
     border-radius: 20px;
     background: rgb(23 23 27 / 0.902);
     box-shadow: inset 0 0 0 1px var(--garis);
+    transition: background-color 300ms ease-out, box-shadow 300ms ease-out;
   }
-  .butir.buka { background: rgb(28 28 33 / 0.949); box-shadow: none; }
-  .butir.buka::before {
+  .butir.buka { background: rgb(28 28 33 / 0.949); box-shadow: inset 0 0 0 1px transparent; }
+  /* Sorot (desktop, 150 ms easeOut): tutup #202026 dengan garis krem 35%; buka #222228 */
+  @media (hover: hover) {
+    .butir { transition-duration: 150ms; }
+    .butir:not(.buka):hover { background: #202026; box-shadow: inset 0 0 0 1px rgb(247 244 238 / 0.349); }
+    .butir.buka:hover { background: rgb(34 34 40 / 0.949); }
+  }
+  .butir::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -75,7 +82,10 @@ const faq = [
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
   }
+  .butir.buka::before { opacity: 1; }
   .butir__t { margin: 0; }
   .butir__tombol {
     display: flex;
@@ -93,16 +103,24 @@ const faq = [
   }
   .butir__tanya { text-wrap: balance; font-size: 20px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; }
   .butir.buka .butir__tombol { padding-bottom: 0; }
+  /* Tinggi jawaban dan ikon: 300 ms easeOut */
   .butir__panel { display: grid; grid-template-rows: 1fr; }
   .butir__dalam { overflow: hidden; min-height: 0; padding: 12px 68px 26px 24px; }
   .butir__dalam p { margin: 0; }
+  :global(html.js) .butir__tombol { transition: padding-bottom 300ms ease-out; }
+  :global(html.js) .butir__panel { transition: grid-template-rows 300ms ease-out, visibility 0s linear 0s; }
+  :global(html.js) .butir__dalam { transition: padding 300ms ease-out; }
   :global(html.js) .butir:not(.buka) .butir__tombol { padding-bottom: 23px; }
-  :global(html.js) .butir:not(.buka) .butir__panel { grid-template-rows: 0fr; visibility: hidden; }
+  :global(html.js) .butir:not(.buka) .butir__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 300ms ease-out, visibility 0s linear 300ms; }
   :global(html.js) .butir:not(.buka) .butir__dalam { padding-top: 0; padding-bottom: 0; }
   .ik { display: grid; flex: none; }
-  .ik > :global(*) { grid-area: 1 / 1; }
-  .butir.buka .ik :global(.plus), .butir:not(.buka) .ik :global(.minus) { display: none; }
+  .ik > :global(*) { grid-area: 1 / 1; transition: opacity 300ms ease-out, rotate 300ms ease-out; }
+  .butir.buka .ik :global(.plus) { opacity: 0; rotate: 90deg; }
+  .butir:not(.buka) .ik :global(.minus) { opacity: 0; rotate: -90deg; }
   :global(html:not(.js)) .ik { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .butir, .butir::before, .ik > :global(*), :global(html.js) .butir__tombol, :global(html.js) .butir__panel, :global(html.js) .butir__dalam, :global(html.js) .butir:not(.buka) .butir__panel { transition: none; }
+  }
   @media (max-width: 1099.98px) {
     .dua { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .cahaya { display: none; }

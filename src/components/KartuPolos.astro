@@ -7,7 +7,7 @@ const { latar = "gelap", class: kelas } = Astro.props;
 ---
 
 <!-- 387x240 pada desain. Slot bawaan = Isi, padding 28, gap 8. -->
-<div class:list={["kartu-polos", `kartu-polos--${latar}`, { "latar-krem": latar === "krem" }, kelas]}>
+<div class:list={["kartu-polos", "kartu-sorot", `kartu-polos--${latar}`, { "latar-krem": latar === "krem" }, kelas]}>
   <slot />
 </div>
 

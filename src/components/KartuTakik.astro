@@ -12,7 +12,7 @@ const { label, latar = "latar", class: kelas } = Astro.props;
 ---
 
 <!-- 387x460 pada desain. Tinggi minimum lewat --kartu-tinggi (bawaan 460 px). Slot bawaan = Isi (padding 64/28/28/28, rata bawah). -->
-<div class:list={["kartu-takik", kelas]}>
+<div class:list={["kartu-takik", "kartu-sorot", kelas]}>
   <TakikLabel latar={latar}>{label}</TakikLabel>
   <div class="kartu-takik__isi"><slot /></div>
 </div>

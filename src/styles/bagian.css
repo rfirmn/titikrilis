@@ -69,5 +69,16 @@ section[id], footer[id], [data-jangkar] { scroll-margin-top: var(--jangkar-offse
   width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 
-/* Tanpa JavaScript, isi tetap tampil. Gaya "sembunyi dulu" hanya di bawah html.js. */
-/* Contoh (dipakai agen motion): html.js [data-muncul] { opacity: 0; transform: translateY(28px); } */
+/* Tanpa JavaScript, isi tetap tampil. Kelas .m-tunggu hanya dipasang oleh src/scripts/muncul.ts (kemunculan bagian). */
+@media screen {
+  html.js .m-tunggu { opacity: 0; transform: translateY(28px); }
+}
+
+/* Sorot kartu (desain 905 dan 3631): garis tepi dan cahaya tipis, 250 ms easeOut, kartu tidak bergeser. Hanya perangkat dengan hover. */
+.kartu-sorot { transition: box-shadow 250ms ease-out; }
+@media (hover: hover) {
+  .kartu-sorot:hover { box-shadow: inset 0 0 0 1px rgb(247 244 238 / 0.24), 0 0 28px rgb(247 244 238 / 0.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-sorot { transition: none; }
+}
