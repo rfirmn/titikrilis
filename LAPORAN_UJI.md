@@ -19,9 +19,27 @@
 | Galat konsol dan 404 | Tidak ada | Landing di 1440 dan 390 |
 | Checksum desain | Tidak berubah | `d533e47c12e6c48dd476cc95e9c679e7d44cf908` |
 
+## Pemeriksaan lead
+
+15 Desember 2026, pada hasil `pnpm build`. Mesin: Chromium, WebKit (mesin Safari), dan Firefox lewat Playwright, tanpa jendela.
+
+| Butir | Hasil | Cara memeriksa |
+| --- | --- | --- |
+| Teks dan COPY.md | Cocok | Dibandingkan terprogram. Tidak tampil: awalan opsional "Dicek di Audit Medium" serta tiga keterangan simpul (Aplikasi, Orkestrator, Rapor) yang digantikan teks status |
+| Desktop dan ponsel terhadap desain | Susunan sama | Halaman disandingkan dengan frame 424 dan 438. Tinggi bagian ponsel sama, kecuali 03 (+40 px) dan 04 (+4 px) |
+| Tiga mesin peramban | Tanpa galat | 1440 dan 390: tidak bergulir mendatar, tanpa cookie, tanpa permintaan ke luar |
+| Satu putaran panggung | Lolos | Chromium dan WebKit di 1440 dan 390, Firefox di 1440. Sekitar 27 detik, lalu kembali ke Langkah 1 |
+| "3 terulang, 1 tidak" | Lolos | Muncul sekitar 2,4 detik setelah Langkah 5 dimulai, di semua mesin yang diuji |
+| Panggung di luar layar | Berhenti | Langkah tidak berganti selama 6 detik |
+| Fokus papan tik | Terlihat di semua kontrol | Tab dari awal sampai akhir halaman di Chromium: 43 perhentian desktop, 37 ponsel |
+| Asesmen, FAQ, formulir lewat papan tik | Lolos | Spasi, panah, dan Enter |
+| Gerak dikurangi saat halaman terbuka | Lolos | Panggung pindah ke Langkah 6, tidak ada animasi berjalan, FAQ berganti seketika |
+| JavaScript mati | Seluruh isi landing terbaca | Tangkapan halaman penuh, 1440 |
+| Halaman ketentuan | Cocok dengan `konten/` | Dibandingkan terprogram, 1440 dan 390 |
+
+Perbaikan: atribut `name` pada kolom alamat dihapus. Sebelumnya, bila JavaScript mati, alamat yang diisi ikut terkirim di URL.
+
 ## Belum diuji
 
-- Safari dan Firefox, perangkat sentuh sungguhan, dan pembaca layar.
-- Gerak dikurangi yang diubah saat halaman terbuka, selain di panggung (dicek pembangunnya).
-- Semua kontrol lewat papan tik satu per satu; yang dicoba hanya navigasi dan pengiriman formulir.
-- Pencocokan seluruh teks dengan COPY.md secara terprogram.
+- Safari asli, perangkat sentuh sungguhan, dan pembaca layar.
+- Firefox di ukuran ponsel untuk panggung dan kontrol (tampilannya sudah).
