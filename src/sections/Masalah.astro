@@ -1,13 +1,13 @@
 ---
 // 02 Masalah. Angka samar 182/200, kalimat besar, 200 titik (182 koral, 18 kosong), keterangan dan sumber.
-// Keadaan akhir tanpa motion. Lapisan untuk motion: .masalah__titik > span (urut 1..200), .masalah__titik [data-kosong].
+// Angka samar bergulir sekali saat terlihat: scripts/angka-gulir.ts. Lapisan untuk motion: .masalah__titik > span (urut 1..200), .masalah__titik [data-kosong].
 // Id jangkar `masalah` tetap.
 const titik = Array.from({ length: 200 }, (_, i) => i >= 182);
 ---
 
 <section id="masalah" class="bagian masalah" aria-labelledby="masalah-judul">
   <div class="masalah__kepala">
-    <p class="masalah__samar" aria-hidden="true"><span>182</span><span>/200</span></p>
+    <p class="masalah__samar" aria-hidden="true" data-angka-gulir><span>182</span><span>/200</span></p>
     <h2 id="masalah-judul" class="t-kalimat-besar masalah__kalimat">
       <span class="masalah__baris">Dari 200 aplikasi buatan AI dalam satu studi,</span> <span class="masalah__baris">182 punya celah keamanan.</span>
     </h2>
@@ -32,6 +32,10 @@ const titik = Array.from({ length: 200 }, (_, i) => i >= 182);
   </div>
 </section>
 
+<script>
+  import "../scripts/angka-gulir";
+</script>
+
 <style>
   .masalah { overflow: clip; }
   .hanya-pons { display: none; }
@@ -42,19 +46,35 @@ const titik = Array.from({ length: 200 }, (_, i) => i >= 182);
     left: -8.333cqw; /* -100 / 1200 */
     top: -0.667cqw;
     width: 117.6cqw;
-    margin: 0;
+    /* Ruang di kiri supaya masker tidak memotong angka lebar yang lewat di tempat angka 1 */
+    box-sizing: content-box;
+    padding-left: 0.3em;
+    margin: 0 0 0 -0.3em;
     font-size: 31cqw; /* 372 / 1200 */
     line-height: 1;
     font-weight: 600;
     letter-spacing: -0.04em;
     white-space: nowrap;
-    color: transparent;
-    background: linear-gradient(to bottom, rgb(247 244 238 / 0.22) 12%, rgb(247 244 238 / 0) 80%);
-    -webkit-background-clip: text;
-    background-clip: text;
+    /* Gradasi lewat masker, bukan background-clip: text, supaya tetap diam saat angkanya bergulir */
+    color: var(--krem);
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.22) 12%, rgb(0 0 0 / 0) 80%);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.22) 12%, rgb(0 0 0 / 0) 80%);
     user-select: none;
     pointer-events: none;
   }
+  /* Lapisan bergulir, dibuat dan dibuang oleh skrip */
+  .masalah__samar.bergulir > span:not(:global(.gulir)) { visibility: hidden; }
+  .masalah__samar :global(.gulir) { position: absolute; inset: 0; opacity: 0; }
+  .masalah__samar :global(.gulir__jendela) {
+    position: absolute;
+    height: var(--baris);
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--pudar), #000 calc(100% - var(--pudar)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--pudar), #000 calc(100% - var(--pudar)), transparent);
+  }
+  .masalah__samar :global(.gulir__pita) { display: block; padding: 0 var(--ruang); will-change: transform; }
+  .masalah__samar :global(.gulir__sel) { display: flex; justify-content: center; height: var(--jarak); line-height: var(--baris); white-space: pre; }
+  .masalah__samar :global(.gulir__sel:last-child) { justify-content: flex-start; }
   .masalah__kalimat { position: relative; margin: 16.333cqw 0 0; text-align: center; color: var(--krem); text-wrap: balance; }
   .masalah__baris { display: block; }
 
@@ -81,7 +101,7 @@ const titik = Array.from({ length: 200 }, (_, i) => i >= 182);
     .hanya-desk { display: none; }
     .hanya-pons { display: inline; }
     .masalah__samar { left: -1.429cqw; top: 2.286cqw; width: 110cqw; font-size: 42.857cqw; line-height: 0.84; white-space: normal; }
-    .masalah__samar span { display: block; }
+    .masalah__samar > span { display: block; }
     .masalah__kalimat { margin-top: 42.286cqw; text-align: left; text-wrap: wrap; }
     .masalah__baris { display: inline; }
     .masalah__titik { --kol: 20; --dia: 6px; }

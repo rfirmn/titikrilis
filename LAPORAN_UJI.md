@@ -36,6 +36,7 @@
 | Gerak dikurangi saat halaman terbuka | Lolos | Panggung pindah ke Langkah 6, tidak ada animasi berjalan, FAQ berganti seketika |
 | JavaScript mati | Seluruh isi landing terbaca | Tangkapan halaman penuh, 1440 |
 | Halaman ketentuan | Cocok dengan `konten/` | Dibandingkan terprogram, 1440 dan 390 |
+| Angka 182/200 bergulir (tambahan 16 Desember 2026) | Lolos | Chromium, WebKit, Firefox di 1440 dan 390: keadaan akhir sama dengan versi diam, sekali jalan, diam bila gerak dikurangi |
 
 Perbaikan: atribut `name` pada kolom alamat dihapus. Sebelumnya, bila JavaScript mati, alamat yang diisi ikut terkirim di URL.
 
