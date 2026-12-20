@@ -1,72 +1,24 @@
 ---
-// 01 Hero, keadaan akhir sapuan (desain 1176 / 21236), tanpa motion.
-// Lapisan untuk tahap motion (semua di .hero__sorotan, urutan z dari bawah):
-//   .hero__medan        Medan Titik (komponen bersama)
-//   .hero__sapuan       pembungkus Sapuan audit; keadaan 2 (diam) -> 4 (akhir) dianimasikan di sini dan anak-anaknya
-//     .hero__gelombang  lengkung tipis yang sudah terlewati (pusat di pojok kanan bawah bingkai)
-//     .hero__lengkung   lengkung Singkap (cincin + isi); anak: .hero__lengkung-isi (garis), .hero__titik-menyala (titik terang di dalamnya)
-//     .hero__temuan     6 titik koral, tiap satu: .hero__temuan[data-temuan="1..6"] (cincin + titik)
-//     .hero__penanda    papan nama bertambat pada temuan 1 dan 2 (data-temuan="1|2")
-// Id jangkar `hero` tetap.
-// Motion: CSS murni (tanpa skrip), hanya di bawah html.js, dari keadaan 2 ke 3 (500 ms easeIn) lalu 4 (600 ms easeOut).
-// Tanpa JS atau gerak dikurangi: langsung keadaan akhir (4). Desain: desktop 1111, ponsel 21191.
+// 01 Hero. Latar antariksa dari komponen Langit (bintang, meteor, komet, satelit, planet, bulan) di .hero__sorotan.
+// Id jangkar `hero` tetap. CSS murni, tanpa skrip.
 import Tombol from "../components/Tombol.astro";
 import TakikTepi from "../components/TakikTepi.astro";
 import LabelBagian from "../components/LabelBagian.astro";
-import MedanTitik from "../components/MedanTitik.astro";
+import Langit from "../components/Langit.astro";
 
 const area = ["Akses data", "Kunci rahasia", "Login dan hak akses", "Data dari user", "Komponen luar", "Aturan usaha", "Data pribadi"];
-// Posisi temuan (x, y dari kiri-atas bingkai 1392x816 pada desain desktop); label hanya untuk 1 dan 2.
-const temuan = [
-  { n: 1, x: 1176, y: 480, label: "Akses data" },
-  { n: 2, x: 1104, y: 624, label: "Aturan usaha" },
-  { n: 3, x: 1320, y: 576 },
-  { n: 4, x: 1248, y: 720 },
-  { n: 5, x: 144, y: 600 },
-  { n: 6, x: 240, y: 696 },
+const meteor = [
+  { x: 82, y: 4, p: 620, d: 9, t: 2 },
+  { x: 52, y: 2, p: 480, d: 13, t: 5.5 },
+  { x: 99, y: 34, p: 540, d: 11, t: 8.5 },
+  { x: 36, y: 6, p: 400, d: 17, t: 12 },
 ];
-const W = 1392;
-const H = 816;
-const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
 ---
 
 <section id="hero" class="bagian bagian--bebas hero" aria-labelledby="hero-judul">
-  <div class="hero__bingkai">
+  <div class="hero__bingkai garis-bingkai">
     <div class="hero__sorotan" aria-hidden="true">
-      <MedanTitik ukuran="hero" class="hero__medan" />
-      <div class="hero__sapuan">
-        <div class="hero__gelombang">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-            <defs><radialGradient id="hero-g-gelombang" cx="0.1" cy="0.22" r="0.35"><stop offset="0" stop-color="#F7F4EE" stop-opacity="0.5" /><stop offset="1" stop-color="#F7F4EE" stop-opacity="0" /></radialGradient></defs>
-            <circle cx="50" cy="50" r="49.9" fill="none" stroke="url(#hero-g-gelombang)" stroke-width="1" vector-effect="non-scaling-stroke" />
-          </svg>
-        </div>
-        <div class="hero__lengkung">
-          <div class="hero__lengkung-isi">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-              <defs><radialGradient id="hero-g-lengkung" cx="0.146" cy="0.146" r="0.5"><stop offset="0" stop-color="#F7F4EE" stop-opacity="1" /><stop offset="0.5" stop-color="#F7F4EE" stop-opacity="0.5" /><stop offset="1" stop-color="#F7F4EE" stop-opacity="0.08" /></radialGradient></defs>
-              <circle cx="50" cy="50" r="49.8" fill="none" stroke="url(#hero-g-lengkung)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-            </svg>
-          </div>
-          <div class="hero__titik-menyala"></div>
-        </div>
-        {
-          temuan.map((t) => (
-            <span class="hero__temuan" data-temuan={t.n} style={`--x:${pct(t.x, W)};--y:${pct(t.y, H)};--n:${t.n}`}>
-              <span class="hero__temuan-cincin"></span>
-              <span class="hero__temuan-titik"></span>
-            </span>
-          ))
-        }
-        {
-          temuan.filter((t) => t.label).map((t) => (
-            <span class="hero__penanda" data-temuan={t.n} style={`--x:${pct(t.x, W)};--y:${pct(t.y, H)}`}>
-              <span class="hero__penanda-garis"></span>
-              <span class="hero__penanda-papan t-mikro">{t.label}</span>
-            </span>
-          ))
-        }
-      </div>
+      <Langit class="hero__langit" meteor={meteor} komet satelit planet bulan />
     </div>
 
     <TakikTepi arah="atas" class="hero__takik-atas"><span class="hero__takik-lebar"></span></TakikTepi>
@@ -94,11 +46,11 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
       </div>
     </div>
 
-    <TakikTepi arah="bawah" class="hero__takik-bawah">
+    <div class="hero__area-wadah">
       <ul class="hero__area" aria-label="Area yang diperiksa di Audit Medium">
         {area.map((a) => <li>{a}</li>)}
       </ul>
-    </TakikTepi>
+    </div>
   </div>
 </section>
 
@@ -115,140 +67,51 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
     background: var(--cahaya-bingkai);
     overflow: hidden;
   }
+  /* Langit memudar sebelum tepi, tidak terpotong di garis bingkai */
+  .hero__sorotan {
+    -webkit-mask-image: linear-gradient(to right, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px)), linear-gradient(to bottom, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px)), linear-gradient(to bottom, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px));
+    mask-composite: intersect;
+  }
   .hanya-pons { display: none; }
 
-  /* Motion sapuan. Keadaan 2 -> 3 = 0-45,4545% (500 ms easeIn), 3 -> 4 = sisanya (600 ms easeOut). Skala dihitung dari ukuran lingkaran di desain. */
-  .hero__sapuan { --lk0: 0.2; --lk1: 0.66667; --gl0: 0.07442; --gl1: 0.62016; --geser: -12px; }
-  @media (max-width: 767.98px) {
-    .hero__sapuan { --lk0: 0.27273; --lk1: 0.63636; --gl0: 0.15; --gl1: 0.625; --geser: 10px; }
-  }
+  /* Pembuka: langit muncul pelan saat halaman dimuat */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .hero__gelombang { animation: hero-gelombang 1100ms linear both; }
-    :global(html.js) .hero__lengkung-isi { animation: hero-lengkung 1100ms linear both; }
-    :global(html.js) .hero__titik-menyala { animation: hero-titik 1100ms linear both; }
-    :global(html.js) .hero__temuan { animation: hero-temuan-akhir 1100ms linear both; }
-    :global(html.js) .hero__temuan[data-temuan="3"], :global(html.js) .hero__temuan[data-temuan="4"] { animation-name: hero-temuan-awal; }
-    :global(html.js) .hero__penanda { animation: hero-penanda 1100ms linear both; }
+    :global(html.js) .hero__sorotan { animation: hero-muncul 1200ms ease-out both; }
   }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
-    :global(html.js) .hero__temuan[data-temuan="1"] { animation-name: hero-temuan-awal; }
-    :global(html.js) .hero__temuan[data-temuan="3"], :global(html.js) .hero__temuan[data-temuan="4"] { animation-name: hero-temuan-akhir; }
+  @keyframes hero-muncul {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
-  @keyframes hero-gelombang {
-    0% { scale: var(--gl0); animation-timing-function: ease-in; }
-    45.4545% { scale: var(--gl1); animation-timing-function: ease-out; }
-    100% { scale: 1; }
-  }
-  @keyframes hero-lengkung {
-    0% { scale: var(--lk0); animation-timing-function: ease-in; }
-    45.4545% { scale: var(--lk1); animation-timing-function: ease-out; }
-    100% { scale: 1; }
-  }
-  /* Titik menyala tidak ikut mengecil: hanya lingkaran pemotongnya yang tumbuh */
-  @keyframes hero-titik {
-    0% { clip-path: circle(calc(var(--lk0) * 50%) at 50% 50%); animation-timing-function: ease-in; }
-    45.4545% { clip-path: circle(calc(var(--lk1) * 50%) at 50% 50%); animation-timing-function: ease-out; }
-    100% { clip-path: circle(50% at 50% 50%); }
-  }
-  @keyframes hero-temuan-awal {
-    0% { opacity: 0; animation-timing-function: ease-in; }
-    45.4545%, 100% { opacity: 1; }
-  }
-  @keyframes hero-temuan-akhir {
-    0%, 45.4545% { opacity: 0; animation-timing-function: ease-out; }
-    100% { opacity: 1; }
-  }
-  @keyframes hero-penanda {
-    0%, 45.4545% { opacity: 0; translate: var(--geser) 0; animation-timing-function: ease-out; }
-    100% { opacity: 1; translate: 0 0; }
+
+  /* Planet di ponsel lebih besar dan naik dari bawah */
+  @media (max-width: 767.98px) {
+    .hero :global(.hero__langit) { --planet-lebar: 96%; --planet-kiri: 52%; --planet-atas: auto; --planet-bawah: -150px; --bulan-lebar: 22px; --bulan-kiri: 9%; --bulan-atas: 14%; }
   }
 
   /* Lapisan sorotan */
   .hero__sorotan { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-  .hero__sapuan { position: absolute; inset: 0; }
-
-  /* Gelombang yang sudah terlewati: lingkaran 2580 berpusat di pojok kanan bawah bingkai */
-  .hero__gelombang {
-    position: absolute;
-    width: 185.345%; /* 2580 / 1392 */
-    aspect-ratio: 1;
-    left: 7.328%; /* 102 / 1392 */
-    top: -58.088%; /* -474 / 816 */
-    border-radius: 50%;
-  }
-  .hero__gelombang svg, .hero__lengkung-isi svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-
-  /* Lengkung Singkap: lingkaran 960 di pojok kanan bawah */
-  .hero__lengkung {
-    position: absolute;
-    width: 68.966%; /* 960 / 1392 */
-    aspect-ratio: 1;
-    left: 65.517%; /* 912 / 1392 */
-    top: 41.176%; /* 336 / 816 */
-    border-radius: 50%;
-    overflow: hidden;
-  }
-  .hero__lengkung-isi {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle closest-side, rgb(247 244 238 / 0.004) 0%, rgb(247 244 238 / 0.012) 60%, rgb(247 244 238 / 0.04) 88%, rgb(247 244 238 / 0.09) 100%);
-  }
-  /* Titik yang sudah menyala di dalam lengkung: lebih terang ke arah garis, redup di pojok kanan bawah */
-  .hero__titik-menyala {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 50% 50%, var(--krem) 1px, transparent 1.6px);
-    background-size: 24px 24px;
-    background-position: -11px -8px;
-    -webkit-mask-image: radial-gradient(35% 35% at 100.9% 101.5%, rgb(0 0 0 / 0.3) 0%, #000 100%);
-    mask-image: radial-gradient(35% 35% at 100.9% 101.5%, rgb(0 0 0 / 0.3) 0%, #000 100%);
-  }
-
-  /* Temuan: cincin 24 px + titik 8 px koral */
-  .hero__temuan {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: 24px;
-    height: 24px;
-  }
-  .hero__temuan-cincin {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: rgb(255 75 51 / 0.12);
-    box-shadow: inset 0 0 0 1px rgb(255 75 51 / 0.8);
-  }
-  .hero__temuan-titik { position: absolute; inset: 8px; border-radius: 50%; background: var(--koral); }
-
-  /* Penanda: garis tambat 28 px + papan nama, di kanan temuan */
-  .hero__penanda {
-    position: absolute;
-    left: calc(var(--x) + 24px);
-    top: calc(var(--y) - 1px);
-    display: flex;
-    align-items: center;
-    height: 27px;
-    white-space: nowrap;
-  }
-  .hero__penanda-garis { flex: none; width: 4px; height: 1px; background: var(--koral); margin-right: 0; }
-  .hero__penanda-papan {
-    display: inline-flex;
-    align-items: center;
-    height: 27px;
-    padding: 0 10px;
-    border-radius: 8px;
-    background: var(--tinta);
-    border: 1px solid var(--titik);
-    color: var(--krem);
-  }
 
   /* Takik */
   .hero :global(.hero__takik-atas) { position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 2; }
   .hero__takik-lebar { display: block; width: 220px; }
-  .hero :global(.hero__takik-bawah) { position: absolute; bottom: 0; left: 50%; translate: -50% 0; z-index: 2; max-width: calc(100% - 48px); }
-  .hero :global(.hero__takik-bawah .takik-tepi__badan) { overflow: hidden; padding: 0 40px; }
+  /* Daftar area: pil kaca mengambang di dalam bingkai */
+  .hero__area-wadah {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    max-width: calc(100% - 48px);
+    padding: 11px 28px;
+    border-radius: var(--radius-pil);
+    background: rgb(14 14 17 / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(247 244 238 / 0.08), inset 0 1px 0 rgb(247 244 238 / 0.06);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
   .hero__area {
     display: flex;
     align-items: center;
@@ -298,13 +161,14 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
   @media (max-width: 1023.98px) {
     .hero__isi { padding: 96px 48px; }
   }
-  /* 1000-1159: daftar area (824 px) muat bila padding takik dirapatkan */
+  /* 1000-1159: daftar area (824 px) muat bila padding pil dirapatkan */
   @media (min-width: 1000px) and (max-width: 1159.98px) {
-    .hero :global(.hero__takik-bawah .takik-tepi__badan) { padding: 0 24px; }
+    .hero__area-wadah { padding: 11px 20px; }
   }
-  /* 768-999: terlalu sempit untuk tujuh area; pakai perlakuan ponsel (daftar memudar di tepi kanan) */
+  /* 768-999: terlalu sempit untuk tujuh area; daftar memudar di tepi kanan pil */
   @media (min-width: 768px) and (max-width: 999.98px) {
-    .hero :global(.hero__takik-bawah .takik-tepi__badan) { padding: 0 24px; width: min(560px, calc(100vw - 120px)); justify-content: flex-start; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+    .hero__area-wadah { padding: 11px 20px; width: min(560px, calc(100% - 48px)); }
+    .hero__area { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
   }
 
   @media (max-width: 767.98px) {
@@ -321,37 +185,8 @@ const pct = (v: number, t: number) => `${((v / t) * 100).toFixed(3)}%`;
     .hero__tombol :global(.tombol) { width: 100%; }
     .hero__kecil { text-wrap: wrap; }
 
-    /* Lengkung dan temuan ponsel (bingkai 366 lebar; jarak vertikal dari bawah) */
-    .hero__gelombang {
-      width: 218.579%; /* 800 / 366 */
-      left: -9.29%; /* -34 / 366 */
-      top: auto;
-      bottom: -400px;
-    }
-    .hero__lengkung {
-      width: 120.219%; /* 440 / 366 */
-      left: 39.891%; /* 146 / 366 */
-      top: auto;
-      bottom: -220px;
-    }
-    .hero__titik-menyala { background-position: -11px -8px; }
-    .hero__temuan { top: auto; bottom: calc(var(--b) * 1px); left: calc(var(--xm) * 1%); }
-    .hero__temuan[data-temuan="1"] { --b: 120; --xm: 86.066; }
-    .hero__temuan[data-temuan="2"] { --b: 72; --xm: 59.836; }
-    .hero__temuan[data-temuan="3"] { --b: 120; --xm: 13.934; }
-    .hero__temuan[data-temuan="4"] { --b: 72; --xm: 27.049; }
-    .hero__temuan[data-temuan="5"], .hero__temuan[data-temuan="6"], .hero__penanda[data-temuan="2"] { display: none; }
-    .hero__penanda[data-temuan="1"] {
-      top: auto;
-      bottom: 119px;
-      left: auto;
-      right: calc(100% - 86.066% + 0px);
-      flex-direction: row-reverse;
-    }
-    .hero__penanda-garis { width: 14px; }
-
-    .hero :global(.hero__takik-bawah) { max-width: calc(100% - 48px); }
-    .hero :global(.hero__takik-bawah .takik-tepi__badan) { padding: 0 9px; width: 270px; justify-content: flex-start; -webkit-mask-image: linear-gradient(to right, #000 70%, transparent); mask-image: linear-gradient(to right, #000 70%, transparent); }
+    .hero__area-wadah { bottom: 16px; width: calc(100% - 32px); max-width: none; padding: 10px 16px; }
+    .hero__area { -webkit-mask-image: linear-gradient(to right, #000 75%, transparent); mask-image: linear-gradient(to right, #000 75%, transparent); }
     .hero__area { gap: 8px; font-size: 12px; line-height: 17px; }
     .hero__area li + li::before { margin-right: 8px; }
   }

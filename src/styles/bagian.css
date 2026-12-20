@@ -28,7 +28,8 @@ body {
   flex-direction: column;
   gap: var(--bagian-gap);
   padding: var(--bagian-pad-y) var(--pad-x);
-  background: var(--latar);
+  /* Bintang samar dan diam, menyambung suasana antariksa hero ke bagian gelap lain */
+  background: url("/langit-dekat.svg") 0 0 / 1130px 1130px, url("/langit-jauh.svg") 0 0 / 520px 520px, var(--latar);
   scroll-margin-top: var(--jangkar-offset);
 }
 .bagian--krem {
@@ -81,4 +82,38 @@ section[id], footer[id], [data-jangkar] { scroll-margin-top: var(--jangkar-offse
 }
 @media (prefers-reduced-motion: reduce) {
   .kartu-sorot { transition: none; }
+}
+
+/* Garis tepi tipis bingkai gelap (hero, penutup): terang di atas, memudar ke bawah. Bingkai harus position: relative. */
+.garis-bingkai::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgb(247 244 238 / 0.18) 0%, rgb(247 244 238 / 0.06) 35%, rgb(247 244 238 / 0.03) 70%, rgb(247 244 238 / 0.08) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Kaca: kabut gelap berbulu di belakang teks penting yang berdiri tanpa kartu (kepala bagian, paragraf utama),
+   agar tetap jelas di atas bintang. Tanpa tepi atau garis: pinggirnya memudar selebar --kaca-luap.
+   Sengaja tidak dipasang di catatan kecil, tabel, atau daftar pendek supaya tidak terlihat bertambal. */
+.kaca { position: relative; isolation: isolate; --kaca-luap: 32px; }
+.kaca::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--kaca-luap) * -1);
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(14 14 17 / 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--kaca-luap), #000 calc(100% - var(--kaca-luap)), transparent), linear-gradient(to bottom, transparent, #000 var(--kaca-luap), #000 calc(100% - var(--kaca-luap)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--kaca-luap), #000 calc(100% - var(--kaca-luap)), transparent), linear-gradient(to bottom, transparent, #000 var(--kaca-luap), #000 calc(100% - var(--kaca-luap)), transparent);
+  mask-composite: intersect;
 }

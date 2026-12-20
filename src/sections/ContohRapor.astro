@@ -1,5 +1,5 @@
 ---
-// 07 Contoh rapor (latar krem)
+// 07 Contoh rapor. Latar gelap berbintang seperti bagian lain; kertas rapor tetap krem, sedikit diredupkan.
 import KepalaBagian from "../components/KepalaBagian.astro";
 import LabelStatus from "../components/LabelStatus.astro";
 import Cek from "../components/periksa/Cek.astro";
@@ -34,8 +34,8 @@ const langkah = [
 const daun = "M110.031 0.031C110.031 60.782 60.782 110.031 0.031 110.031C-0.672 80.647 10.692 52.258 31.475 31.475C52.258 10.692 80.647 -0.672 110.031 0.031Z";
 ---
 
-<section id="contoh-rapor" class="bagian bagian--krem" aria-labelledby="contoh-rapor-judul">
-  <KepalaBagian rata="sebaris" latar="krem" label="Contoh ilustrasi" idJudul="contoh-rapor-judul">
+<section id="contoh-rapor" class="bagian" aria-labelledby="contoh-rapor-judul">
+  <KepalaBagian rata="sebaris" label="Contoh ilustrasi" idJudul="contoh-rapor-judul">
     Kami jelaskan temuannya, <br class="br-desktop" />lengkap dengan buktinya
     <Fragment slot="isi">Anda membaca dampaknya bagi usaha, pengembang mendapat lokasi kode dan saran perbaikannya. Contoh ini memakai Toko Rasa, aplikasi rekaan, dengan jawaban “harus disetujui manajer” pada simulasi di atas.</Fragment>
   </KepalaBagian>
@@ -200,7 +200,9 @@ const daun = "M110.031 0.031C110.031 60.782 60.782 110.031 0.031 110.031C-0.672 
     --potong: 120px; --sisip: 10px; --notch: 150px;
     position: relative;
     color: var(--tinta);
-    filter: drop-shadow(0 24px 28px rgb(23 23 27 / 0.051));
+    --fokus: var(--tinta);
+    /* Kertas diredupkan agar tidak menyilaukan di antara bagian gelap */
+    filter: brightness(0.86) drop-shadow(0 28px 48px rgb(0 0 0 / 0.5));
   }
   .papan { position: absolute; inset: 0; pointer-events: none; }
   .papan__takik { position: absolute; top: 0; left: 0; overflow: visible; }
@@ -216,7 +218,7 @@ const daun = "M110.031 0.031C110.031 60.782 60.782 110.031 0.031 110.031C-0.672 
   .papan__daun { position: absolute; right: 0; bottom: 0; width: calc(var(--potong) - var(--sisip)); height: calc(var(--potong) - var(--sisip)); }
 
   .rapor > :not(.papan) { position: relative; }
-  .rapor__penanda { position: absolute !important; top: 8px; left: 0; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: -0.01em; }
+  .rapor__penanda { position: absolute !important; top: 8px; left: 0; margin: 0; color: var(--abu); font-size: 14px; line-height: 21px; letter-spacing: -0.01em; }
 
   /* Kepala rapor */
   .rapor__kepala { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 84px 44px 40px; }

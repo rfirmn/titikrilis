@@ -98,7 +98,7 @@ Warna teks: `w-krem w-abu w-tinta w-abu-krem w-koral`. Paragraf dua warna (`**te
 | `TakikTepi` | `arah` `atas`\|`bawah`; slot = isi badan (flex, gap 24, tengah) | Tinggi 48, `width: fit-content`; beri lebar badan lewat isi/`width` pada pembungkus. Warna `--takik` (bawaan `--latar`). Penempatan (absolute/tengah) di pemakai |
 | `KartuTakik` | `label`, `latar`; slot = isi (padding 64/28/28/28, rata bawah) | Tinggi minimum `--kartu-tinggi` (460). Lebar cair |
 | `KartuPolos` | `latar` `gelap`\|`permukaan`\|`krem`; slot = isi | Padding 28, sudut 28 |
-| `MedanTitik` | `ukuran` `hero`\|`penutup` | Tiga lapis CSS murni, modul 24 px; `position:absolute; inset:0` di induk `position:relative`; set masker ponsel otomatis < 768 px |
+| `Langit` | `benih` `jauh` `dekat` `meteor` `komet` `satelit` `planet` `bulan` | Latar antariksa CSS murni (hero, penutup); `position:absolute; inset:0` di induk `position:relative`; posisi planet, bulan, dan elips redup lewat variabel `--planet-*`, `--bulan-*`, `--redup-*` |
 
 Bentuk takik memakai path persis dari desain (bahu kanan 21x20, bahu bawah 28x28, bahu tepi 25x24); cair terhadap lebar.
 

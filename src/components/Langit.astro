@@ -1,0 +1,315 @@
+---
+// Latar antariksa bersama (hero, penutup). CSS murni, tanpa skrip.
+// Mengisi pembungkus terdekat yang position: relative (absolute, inset 0).
+// Lapisan dari bawah: nebula, bintang (dua lapis, bergeser ke kiri), satelit, meteor, komet, planet, bulan.
+// Posisi diatur pemakai lewat variabel CSS pada kelas yang diberikan:
+//   --planet-lebar, --planet-kiri, --planet-atas | --planet-bawah
+//   --bulan-lebar, --bulan-kiri, --bulan-atas
+//   --redup-x, --redup-y, --redup-rx, --redup-ry   (elips tempat bintang diredam, di belakang teks)
+// Gerak dikurangi: bintang, planet, dan bulan diam; meteor, komet, satelit disembunyikan.
+interface Meteor { x: number; y: number; p: number; d: number; t: number }
+interface Props {
+  benih?: number;
+  jauh?: number;
+  dekat?: number;
+  meteor?: Meteor[];
+  komet?: boolean;
+  satelit?: boolean;
+  planet?: boolean;
+  bulan?: boolean;
+  class?: string;
+}
+const {
+  benih: benihAwal = 20261221,
+  jauh = 120,
+  dekat = 50,
+  meteor = [],
+  komet = false,
+  satelit = false,
+  planet = false,
+  bulan = false,
+  class: kelas,
+} = Astro.props;
+
+// Posisi bintang acak tapi tetap sama tiap build (PRNG berbenih).
+let benih = benihAwal;
+const acak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+const r2 = (v: number) => Math.round(v * 100) / 100;
+// Tiap lapis 200% lebar: bintang di separuh kiri lalu disalin ke separuh kanan, jadi geseran -50% berulang tanpa sambungan.
+const buatBintang = (n: number, dekat: boolean) =>
+  Array.from({ length: n }, () => {
+    const u = acak();
+    const terang = dekat && u < 0.16;
+    return {
+      x: r2(acak() * 50),
+      y: r2(acak() * 100),
+      s: terang ? 2.6 : dekat ? 1.8 : u < 0.4 ? 1.4 : 1.1,
+      o: r2(terang ? 1 : 0.4 + acak() * 0.5),
+      d: r2(2.5 + acak() * 5),
+      t: r2(-acak() * 8),
+      terang,
+    };
+  });
+const lapis = [
+  { nama: "jauh", bintang: buatBintang(jauh, false) },
+  { nama: "dekat", bintang: buatBintang(dekat, true) },
+];
+---
+
+<div class:list={["langit", kelas]} aria-hidden="true">
+  <div class="langit__nebula"></div>
+  <div class="langit__bintang-bintang">
+    {
+      lapis.map((l) => (
+        <div class={`langit__lapis langit__lapis--${l.nama}`}>
+          {[0, 50].flatMap((geser) =>
+            l.bintang.map((b) => (
+              <span class="langit__bintang" data-terang={b.terang || undefined} style={`--x:${r2(b.x + geser)}%;--y:${b.y}%;--s:${b.s}px;--o:${b.o};--d:${b.d}s;--t:${b.t}s`} />
+            )),
+          )}
+        </div>
+      ))
+    }
+    {satelit && <span class="langit__satelit" />}
+    {meteor.map((m) => <span class="langit__meteor" style={`--x:${m.x}%;--y:${m.y}%;--p:${m.p};--d:${m.d}s;--t:${m.t}s`} />)}
+    {komet && <span class="langit__komet"><span class="langit__komet-ekor" /></span>}
+  </div>
+  {planet && <div class="langit__planet" />}
+  {bulan && <div class="langit__bulan" />}
+</div>
+
+<style>
+  .langit {
+    --planet-lebar: 46%; --planet-kiri: 74%; --planet-atas: 58%; --planet-bawah: auto;
+    --bulan-lebar: 34px; --bulan-kiri: 11%; --bulan-atas: 19%;
+    --redup-x: 50%; --redup-y: 48%; --redup-rx: 42%; --redup-ry: 40%;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    container-type: inline-size;
+  }
+  .langit__nebula, .langit__bintang-bintang { position: absolute; inset: 0; }
+  .langit__nebula {
+    inset: -10%;
+    background:
+      radial-gradient(32% 28% at 22% 30%, rgb(255 75 51 / 0.06) 0%, rgb(255 75 51 / 0) 70%),
+      radial-gradient(30% 26% at 68% 18%, rgb(247 244 238 / 0.05) 0%, rgb(247 244 238 / 0) 70%),
+      radial-gradient(24% 22% at 45% 70%, rgb(154 154 168 / 0.05) 0%, rgb(154 154 168 / 0) 70%);
+  }
+  /* Bintang diredam di belakang teks supaya isi tetap bersih */
+  .langit__bintang-bintang {
+    -webkit-mask-image: radial-gradient(var(--redup-rx) var(--redup-ry) at var(--redup-x) var(--redup-y), rgb(0 0 0 / 0.35) 0%, #000 100%);
+    mask-image: radial-gradient(var(--redup-rx) var(--redup-ry) at var(--redup-x) var(--redup-y), rgb(0 0 0 / 0.35) 0%, #000 100%);
+  }
+
+  /* Bintang */
+  .langit__lapis { position: absolute; top: 0; left: 0; width: 200%; height: 100%; }
+  .langit__bintang {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--krem);
+    opacity: var(--o);
+  }
+  .langit__bintang[data-terang] { box-shadow: 0 0 8px 2px rgb(247 244 238 / 0.5); }
+  /* Kilau empat arah pada bintang terang */
+  .langit__bintang[data-terang]::before, .langit__bintang[data-terang]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 15px;
+    height: 1px;
+    translate: -50% -50%;
+    background: linear-gradient(to right, rgb(247 244 238 / 0), rgb(247 244 238 / 0.7), rgb(247 244 238 / 0));
+  }
+  .langit__bintang[data-terang]::after { rotate: 90deg; }
+
+  /* Satelit: titik kecil yang berjalan lurus dan berkedip pelan */
+  .langit__satelit {
+    position: absolute;
+    left: -2%;
+    top: 30%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--krem);
+    box-shadow: 0 0 4px 1px rgb(247 244 238 / 0.5);
+    opacity: 0;
+  }
+
+  /* Meteor: garis pendek yang melesat ke kiri bawah */
+  .langit__meteor {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 130px;
+    height: 1.5px;
+    margin-left: -130px;
+    border-radius: 1px;
+    background: linear-gradient(to right, rgb(247 244 238 / 0), rgb(247 244 238 / 0.9));
+    transform-origin: 100% 50%;
+    rotate: 148deg;
+    opacity: 0;
+    display: none;
+  }
+  .langit__meteor::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 50%;
+    background: var(--krem);
+    box-shadow: 0 0 8px 2px rgb(247 244 238 / 0.6);
+  }
+
+  /* Komet: kepala bercahaya, ekor panjang meruncing, melintas pelan dari kanan atas */
+  .langit__komet {
+    position: absolute;
+    left: 104%;
+    top: 6%;
+    width: 300px;
+    height: 4px;
+    margin: -2px 0 0 -300px;
+    transform-origin: 100% 50%;
+    rotate: 170deg;
+    opacity: 0;
+    display: none;
+  }
+  .langit__komet-ekor {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(247 244 238 / 0), rgb(247 244 238 / 0.18) 55%, rgb(255 214 200 / 0.75));
+    clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+  }
+  .langit__komet::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 160px;
+    height: 14px;
+    margin-top: -7px;
+    background: radial-gradient(100% 50% at 100% 50%, rgb(255 75 51 / 0.22), rgb(255 75 51 / 0) 70%);
+  }
+  .langit__komet::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgb(247 244 238 / 0.7), 0 0 26px 8px rgb(255 75 51 / 0.25);
+  }
+
+  /* Planet: diterangi dari kiri atas, tepi atmosfer tipis */
+  .langit__planet, .langit__bulan { position: absolute; aspect-ratio: 1; border-radius: 50%; }
+  .langit__planet {
+    width: var(--planet-lebar);
+    left: var(--planet-kiri);
+    top: var(--planet-atas);
+    bottom: var(--planet-bawah);
+    background:
+      radial-gradient(circle at 30% 26%, rgb(247 244 238 / 0.10) 0%, rgb(247 244 238 / 0) 38%),
+      repeating-linear-gradient(-24deg, rgb(247 244 238 / 0) 0 22px, rgb(247 244 238 / 0.018) 22px 34px, rgb(247 244 238 / 0) 34px 60px),
+      radial-gradient(circle at 32% 28%, #33333c 0%, #1d1d23 42%, #111115 70%, #0c0c0f 100%);
+    box-shadow:
+      inset 3px 4px 10px rgb(247 244 238 / 0.10),
+      inset -40px -50px 80px rgb(0 0 0 / 0.55),
+      0 0 70px 6px rgb(247 244 238 / 0.05);
+  }
+  /* Garis atmosfer: terang di sisi yang terkena cahaya */
+  .langit__planet::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    padding: 1.5px;
+    background: conic-gradient(from 200deg, rgb(247 244 238 / 0) 0deg, rgb(247 244 238 / 0.55) 90deg, rgb(255 75 51 / 0.35) 130deg, rgb(247 244 238 / 0) 200deg, rgb(247 244 238 / 0) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .langit__bulan {
+    width: var(--bulan-lebar);
+    left: var(--bulan-kiri);
+    top: var(--bulan-atas);
+    background: radial-gradient(circle at 34% 30%, #6a6a76 0%, #34343c 45%, #18181d 80%);
+    box-shadow: inset -5px -6px 10px rgb(0 0 0 / 0.5), 0 0 18px 2px rgb(247 244 238 / 0.06);
+  }
+
+  @media (max-width: 767.98px) {
+    .langit__bintang:nth-child(2n) { display: none; }
+    .langit__meteor { width: 90px; margin-left: -90px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .langit__lapis--jauh { animation: langit-geser 240s linear infinite; }
+    .langit__lapis--dekat { animation: langit-geser 110s linear infinite; }
+    .langit__bintang { animation: langit-kelip var(--d) ease-in-out var(--t) infinite; }
+    .langit__satelit { animation: langit-satelit 48s linear 6s infinite; }
+    .langit__meteor { display: block; animation: langit-meteor var(--d) linear var(--t) infinite; }
+    .langit__komet { display: block; animation: langit-komet 36s linear 3s infinite; }
+    .langit__nebula { animation: langit-nebula 40s ease-in-out infinite alternate; }
+    .langit__planet { animation: langit-melayang 24s ease-in-out infinite alternate; }
+    .langit__planet::after { animation: langit-atmosfer 8s ease-in-out infinite alternate; }
+    .langit__bulan { animation: langit-orbit 30s ease-in-out infinite alternate; }
+  }
+  @keyframes langit-geser {
+    from { translate: 0 0; }
+    to { translate: -50% 0; }
+  }
+  @keyframes langit-kelip {
+    0%, 100% { opacity: var(--o); scale: 1; }
+    50% { opacity: calc(var(--o) * 0.2); scale: 0.6; }
+  }
+  @keyframes langit-satelit {
+    0% { opacity: 0; translate: 0 0; }
+    3% { opacity: 0.8; }
+    50% { opacity: 0.35; }
+    62% { opacity: 0.8; }
+    97% { opacity: 0.6; }
+    100% { opacity: 0; translate: 104cqw -12cqw; }
+  }
+  /* Meteor melintas dalam 8% putaran, lalu menunggu putaran berikutnya */
+  @keyframes langit-meteor {
+    0% { opacity: 0; translate: 0 0; scale: 0.2 1; }
+    1.5% { opacity: 1; scale: 1 1; }
+    8% { opacity: 0; translate: calc(var(--p) * -0.848px) calc(var(--p) * 0.53px); scale: 1 1; }
+    100% { opacity: 0; translate: calc(var(--p) * -0.848px) calc(var(--p) * 0.53px); }
+  }
+  /* Komet melintas selama 45% putaran (16 s), lalu menghilang sampai putaran berikutnya */
+  @keyframes langit-komet {
+    0% { opacity: 0; translate: 0 0; }
+    4% { opacity: 1; }
+    40% { opacity: 1; }
+    45%, 100% { opacity: 0; translate: -133cqw 23.5cqw; }
+  }
+  @keyframes langit-nebula {
+    from { translate: 0 0; scale: 1; }
+    to { translate: -3% 2%; scale: 1.08; }
+  }
+  @keyframes langit-melayang {
+    from { translate: 0 0; }
+    to { translate: -10px -14px; }
+  }
+  @keyframes langit-atmosfer {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+  @keyframes langit-orbit {
+    from { translate: 0 0; }
+    to { translate: 40px 12px; }
+  }
+</style>

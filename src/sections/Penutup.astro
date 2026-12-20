@@ -1,13 +1,15 @@
 ---
-// 12 Penutup. Nilai dari frame 436 (desktop) dan 450 (ponsel).
-import MedanTitik from "../components/MedanTitik.astro";
-import PenutupDekor from "../components/penutup/PenutupDekor.astro";
+// 12 Penutup. Tata letak dari frame 436 (desktop) dan 450 (ponsel); latar antariksa sama dengan hero (komponen Langit).
+import Langit from "../components/Langit.astro";
+const meteor = [
+  { x: 70, y: 6, p: 520, d: 12, t: 3 },
+  { x: 96, y: 24, p: 440, d: 15, t: 9 },
+];
 ---
 
 <section id="penutup" class="bagian bagian--bebas penutup" aria-labelledby="penutup-judul">
-  <div class="bingkai">
-    <div class="medan"><MedanTitik ukuran="penutup" /></div>
-    <PenutupDekor />
+  <div class="bingkai garis-bingkai">
+    <div class="langit-wadah"><Langit class="penutup__langit" benih={1407} jauh={100} dekat={40} meteor={meteor} satelit planet bulan /></div>
     <div class="isi-penutup">
       <div class="kepala">
         <h2 id="penutup-judul" class="t-kalimat-besar w-krem">Masukkan alamat webnya, <br class="desk" />kami mulai dari sana</h2>
@@ -39,18 +41,27 @@ import PenutupDekor from "../components/penutup/PenutupDekor.astro";
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: var(--radius-bingkai) var(--radius-bingkai) 0 var(--radius-bingkai);
+    border-radius: var(--radius-bingkai);
     background: var(--cahaya-bingkai);
     min-height: max(640px, calc((100vw - 48px) * 0.4598));
     padding: 121px 96px 122px;
   }
-  .medan {
+  /* Langit memudar sebelum tepi bingkai; planet di kanan, bintang diredam di belakang teks kiri */
+  .langit-wadah {
     position: absolute;
-    inset: 100px 0 12px;
+    inset: 0;
     z-index: 0;
-    /* Topeng sekitar teks: titik hanya terlihat di luar elips di sekitar teks */
-    -webkit-mask-image: radial-gradient(ellipse 76% 84% at 28% 16%, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 74%, #000 100%);
-    mask-image: radial-gradient(ellipse 76% 84% at 28% 16%, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 74%, #000 100%);
+    border-radius: inherit;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px)), linear-gradient(to bottom, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px)), linear-gradient(to bottom, transparent 4px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 4px));
+    mask-composite: intersect;
+  }
+  .langit-wadah :global(.penutup__langit) {
+    --planet-lebar: 44%; --planet-kiri: 66%; --planet-atas: 34%;
+    --bulan-lebar: 26px; --bulan-kiri: 60%; --bulan-atas: 16%;
+    --redup-x: 28%; --redup-y: 50%; --redup-rx: 38%; --redup-ry: 60%;
   }
   .isi-penutup { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 40px; width: min(680px, calc(48.85% + 94px)); }
   .kepala { display: flex; flex-direction: column; gap: 20px; }
@@ -86,20 +97,16 @@ import PenutupDekor from "../components/penutup/PenutupDekor.astro";
   .pon { display: none; }
 
   @media (max-width: 1099.98px) {
-    /* Teks memakai seluruh lebar dan berhenti di atas dekor (tinggi dekor = 37,36% lebar panggung) */
-    .bingkai { padding: 121px 48px calc((100vw - 48px) * 0.3736 + 24px); }
+    /* Teks memakai seluruh lebar; planet naik dari bawah di bawah teks */
+    .bingkai { padding: 121px 48px 300px; }
+    .langit-wadah :global(.penutup__langit) { --planet-lebar: 58%; --planet-kiri: 50%; --planet-atas: auto; --planet-bawah: -200px; --redup-x: 50%; --redup-y: 35%; --redup-rx: 60%; --redup-ry: 45%; }
     .isi-penutup { width: min(680px, 100%); }
   }
   @media (max-width: 767.98px) {
     .penutup { padding: 0 12px 12px; }
-    .bingkai { min-height: 848px; padding: 48px 20px 40px; }
+    .bingkai { min-height: 848px; padding: 48px 20px 240px; }
     .isi-penutup { width: 100%; }
-    .medan {
-      inset: auto 0 0;
-      height: 480px;
-      -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 50%, #000 85%);
-      mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 50%, #000 85%);
-    }
+    .langit-wadah :global(.penutup__langit) { --planet-lebar: 110%; --planet-kiri: 34%; --planet-bawah: -210px; --bulan-lebar: 20px; --bulan-kiri: 80%; --bulan-atas: 5%; --redup-x: 50%; --redup-y: 35%; --redup-rx: 80%; --redup-ry: 40%; }
     .isi-penutup { width: 100%; max-width: 326px; gap: 28px; }
     .kepala { gap: 16px; }
     .kalimat { font-size: 16px; line-height: 25px; text-wrap: balance; }

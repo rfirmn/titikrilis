@@ -20,7 +20,7 @@ const Judul = `h${tingkat}` as "h2" | "h3";
 const adaIsi = Astro.slots.has("isi");
 ---
 
-<div class:list={["kepala-bagian", `kepala-bagian--${rata}`, { "latar-krem": latar === "krem" }, kelas]}>
+<div class:list={["kepala-bagian", "kaca", `kepala-bagian--${rata}`, { "latar-krem": latar === "krem" }, kelas]}>
   {label && <LabelBagian latar={latar}>{label}</LabelBagian>}
   <Judul class:list={["kepala-bagian__judul", "t-h2", "teks-seimbang"]} id={idJudul}><slot /></Judul>
   {adaIsi && <div class:list={["kepala-bagian__isi", "isi-abu", isiBesar ? "t-isi-besar" : "t-isi"]}><slot name="isi" /></div>}
